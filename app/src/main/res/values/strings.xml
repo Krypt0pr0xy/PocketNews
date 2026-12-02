@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">PocketNews</string>
+    <string name="widget_title">PocketNews · Top-News</string>
+    <string name="widget_desc">Die 5 wichtigsten Meldungen</string>
+    <string name="widget_empty">App öffnen, um News zu laden</string>
+</resources>

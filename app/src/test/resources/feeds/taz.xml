@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title><![CDATA[taz.de - taz.de]]></title>
+    <link><![CDATA[https://taz.de/!p4608/]]></link>
+    <description><![CDATA[Aktuelle Nachrichten - taz.de]]></description>
+    <language>de</language>
+    <pubDate>2 Dec 2026 18:31:18 +0100</pubDate>
+    <image>
+      <title><![CDATA[taz.de - taz.de]]></title>
+      <width>88</width>
+      <height>88</height>
+      <link><![CDATA[https://taz.de/!p4608/]]></link>
+      <url><![CDATA[https://taz.de/fileadmin/templates/neu/images/logo_tazde_rss_2.gif]]></url>
+    </image>
+    <ttl>30</ttl>
+    <copyright><![CDATA[TAZ Verlags- und Vertriebs GmbH]]></copyright>
+    <atom:link rel="self" href="https://taz.de/!p4608;rss/" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Ministerpräsident in Sachsen-Anhalt: Eine Kandidatur mit Risiko]]></title>
+      <description><![CDATA[Bei der Wahl des Ministerpräsidenten soll jemand gegen AfD-Mann Siegmund kandidieren. Nur wer? SPD und Grüne erklären, warum die Suche so schwer fällt. <a href="https://taz.de/Ministerpraesident-in-Sachsen-Anhalt/!6234863/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8898211/948/Sachsen-Anhalt-Ministerpraesident-Gegenkandidatur.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Ministerpraesident-in-Sachsen-Anhalt/!6234863/]]></link>
+      <guid>https://taz.de/!6234863/</guid>
+      <pubDate>2 Dec 2026 17:44:00 +0100</pubDate>
+      <dc:creator>David Muschenich</dc:creator>
+      <atom:link href="https://taz.de/Ministerpraesident-in-Sachsen-Anhalt/!6234863/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Treffen der Nato-Außenminister: Rubio warnt vor Ausweitung des Ukrainekriegs]]></title>
+      <description><![CDATA[Russische Raketen und Drohnen über ukrainischem Gebiet abschießen, bevor sie Nato-Gebiet erreichen? Das Militärbündnis ist sich darüber uneins. <a href="https://taz.de/Treffen-der-Nato-Aussenminister/!6235207/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8901244/948/42627162.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Treffen-der-Nato-Aussenminister/!6235207/]]></link>
+      <guid>https://taz.de/!6235207/</guid>
+      <pubDate>2 Dec 2026 18:25:00 +0100</pubDate>
+      <dc:creator>Eric Bonse</dc:creator>
+      <atom:link href="https://taz.de/Treffen-der-Nato-Aussenminister/!6235207/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Siedlergewalt im Westjordanland: Keine schöne Bescherung]]></title>
+      <description><![CDATA[Im christlichen Dorf Taibeh im Westjordanland haben offenbar radikale israelische Siedler eine Kirche in Brand gesteckt. So geht es jetzt den Bewohner:innen. <a href="https://taz.de/Siedlergewalt-im-Westjordanland/!6235150/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900810/948/42679844.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Siedlergewalt-im-Westjordanland/!6235150/]]></link>
+      <guid>https://taz.de/!6235150/</guid>
+      <pubDate>2 Dec 2026 17:58:00 +0100</pubDate>
+      <dc:creator>Serena Bilanceri</dc:creator>
+      <atom:link href="https://taz.de/Siedlergewalt-im-Westjordanland/!6235150/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Innenministerkonferenz in Hamburg: Länder wollen obdachlose EU-Bürger abschieben]]></title>
+      <description><![CDATA[Die Länder wollen hart gegen Menschen vorgehen, die auf der Straße leben. Doch selbst einer zuständigen Ministerin scheint das nicht zu behagen. <a href="https://taz.de/Innenministerkonferenz-in-Hamburg/!6235074/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900394/948/40920551.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Innenministerkonferenz-in-Hamburg/!6235074/]]></link>
+      <guid>https://taz.de/!6235074/</guid>
+      <pubDate>2 Dec 2026 17:56:00 +0100</pubDate>
+      <dc:creator>Frederik Eikmanns</dc:creator>
+      <atom:link href="https://taz.de/Innenministerkonferenz-in-Hamburg/!6235074/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Absturz von russischer Drohne: Deutsche Botschaft in Kyjiw beschädigt]]></title>
+      <description><![CDATA[Die Explosion lässt Scheiben zerbersten, vor der Oper brennen Autos. Während Retter gegen die Flammen kämpfen, droht bereits der nächste Angriff. <a href="https://taz.de/Absturz-von-russischer-Drohne/!6235271/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8901895/948/42689717.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Absturz-von-russischer-Drohne/!6235271/]]></link>
+      <guid>https://taz.de/!6235271/</guid>
+      <pubDate>2 Dec 2026 17:36:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Absturz-von-russischer-Drohne/!6235271/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Spaziergang am Stadtrand: Auf dem Weg]]></title>
+      <description><![CDATA[Trampelpfade sind Gemeinschaftswerke: Sie entstehen, wenn Menschen einander folgen. Ein Landschaftsplaner erklärt, wann man auf einem guten Weg ist. <a href="https://taz.de/Spaziergang-am-Stadtrand/!6217521/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8778230/948/42625894.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Spaziergang-am-Stadtrand/!6217521/]]></link>
+      <guid>https://taz.de/!6217521/</guid>
+      <pubDate>2 Dec 2026 17:11:00 +0100</pubDate>
+      <dc:creator>Eiken Bruhn</dc:creator>
+      <atom:link href="https://taz.de/Spaziergang-am-Stadtrand/!6217521/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Theaterstück „The Pelicot Trial“: Fragmente eines Prozesses]]></title>
+      <description><![CDATA[Das Londoner Theater Young Vic zeigt Milo Raus „The Pelicot Trial“, im Stream und mit Star-Ensemble. Unklar bleibt, wohin Rau mit dem Ansatz steuert. <a href="https://taz.de/Theaterstueck-The-Pelicot-Trial-in-London-und-per-Livestream-Fragmente-eines-Prozesses/!6235060/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900256/948/42689559.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Theaterstueck-The-Pelicot-Trial-in-London-und-per-Livestream-Fragmente-eines-Prozesses/!6235060/]]></link>
+      <guid>https://taz.de/!6235060/</guid>
+      <pubDate>2 Dec 2026 17:54:00 +0100</pubDate>
+      <dc:creator>Konrad Muschick</dc:creator>
+      <atom:link href="https://taz.de/Theaterstueck-The-Pelicot-Trial-in-London-und-per-Livestream-Fragmente-eines-Prozesses/!6235060/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Düngerecht: Grünen-Klage gegen Agrarminister unzulässig]]></title>
+      <description><![CDATA[Das Bundesverfassungsgericht verwarf mit knapper Mehrheit eine Organklage der Grünen-Fraktion gegen Agrarminister Rainer. Er plant ein neues Düngegesetz. <a href="https://taz.de/Duengerecht/!6235105/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900570/948/42689895.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Duengerecht/!6235105/]]></link>
+      <guid>https://taz.de/!6235105/</guid>
+      <pubDate>2 Dec 2026 17:34:00 +0100</pubDate>
+      <dc:creator>Christian Rath</dc:creator>
+      <atom:link href="https://taz.de/Duengerecht/!6235105/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Freiwilliges Gesellschaftsjahr: Die Gen Z packt doch mit an]]></title>
+      <description><![CDATA[Ein Pilotprojekt will Freiwilligendienste für junge Menschen attraktiver machen. Ohne Pflicht, dafür mit mehr Geld und Beratung. Offenbar klappt das. <a href="https://taz.de/Freiwilliges-Gesellschaftsjahr/!6235188/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8901064/948/42689781.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Freiwilliges-Gesellschaftsjahr/!6235188/]]></link>
+      <guid>https://taz.de/!6235188/</guid>
+      <pubDate>2 Dec 2026 17:30:00 +0100</pubDate>
+      <dc:creator>Celine Hog</dc:creator>
+      <atom:link href="https://taz.de/Freiwilliges-Gesellschaftsjahr/!6235188/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[SPD in Sachsen-Anhalt: Ein Bus voller Helden]]></title>
+      <description><![CDATA[SPD-Bundestagsabgeordnete fahren mit Sonderbussen nach Magdeburg, um dort gegen die AfD zu protestieren. Ein schlechterer Einfall ist kaum vorstellbar. <a href="https://taz.de/SPD-in-Sachsen-Anhalt/!6235165/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900872/948/42689393.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/SPD-in-Sachsen-Anhalt/!6235165/]]></link>
+      <guid>https://taz.de/!6235165/</guid>
+      <pubDate>2 Dec 2026 17:10:00 +0100</pubDate>
+      <dc:creator>Lukas Wallraff</dc:creator>
+      <atom:link href="https://taz.de/SPD-in-Sachsen-Anhalt/!6235165/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Neue Ausreiseregelung für Obdachlose: Hamburg wirbt für Herzlosigkeit]]></title>
+      <description><![CDATA[Bei der Innenministerkonferenz bringt Hamburg einen Antrag ein, durch den osteuropäische Obdachlose leichter abgeschoben werden sollen. <a href="https://taz.de/Neue-Ausreiseregelung-fuer-Obdachlose/!6235125/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900692/948/obdachlos-polen-hamburgMarkus-Scholz.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Neue-Ausreiseregelung-fuer-Obdachlose/!6235125/]]></link>
+      <guid>https://taz.de/!6235125/</guid>
+      <pubDate>2 Dec 2026 16:54:00 +0100</pubDate>
+      <dc:creator>Lotta Drügemöller</dc:creator>
+      <atom:link href="https://taz.de/Neue-Ausreiseregelung-fuer-Obdachlose/!6235125/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Neuübersetzung von „Les Misérables“: Archetypen auf den Barrikaden]]></title>
+      <description><![CDATA[Während in Frankreich die Barrikaden brennen, erscheint Victor Hugos Buch „Les Misérables“ von 1862 erstmals in vollständiger Neuübersetzung. <a href="https://taz.de/Neuuebersetzung-von-Les-Miserables/!6234840/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8898075/948/42589008.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Neuuebersetzung-von-Les-Miserables/!6234840/]]></link>
+      <guid>https://taz.de/!6234840/</guid>
+      <pubDate>2 Dec 2026 17:14:00 +0100</pubDate>
+      <dc:creator>David Hinzmann</dc:creator>
+      <atom:link href="https://taz.de/Neuuebersetzung-von-Les-Miserables/!6234840/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Grand-Prix-Finale im Eiskunstlauf: Überraschung für sich selbst]]></title>
+      <description><![CDATA[Im deutschen Eiskunstlauf stechen gerade die Leistungen zweier Paare hervor. Nicht nur die Weltmeister Hase/Wolodin sind schon erstaunlich früh in Form. <a href="https://taz.de/Grand-Prix-Finale-im-Eiskunstlauf/!6235083/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900444/948/imago1086589484h.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Grand-Prix-Finale-im-Eiskunstlauf/!6235083/]]></link>
+      <guid>https://taz.de/!6235083/</guid>
+      <pubDate>2 Dec 2026 17:12:00 +0100</pubDate>
+      <dc:creator>Marina Mai</dc:creator>
+      <atom:link href="https://taz.de/Grand-Prix-Finale-im-Eiskunstlauf/!6235083/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Jüdisches Leben in der islamischen Welt: Fiktive Agenten, reale Fluchten]]></title>
+      <description><![CDATA[Ein israelisch-iranischer Abend mit Shahrzad Eden Osterer und Liraz Charhi zur Vertreibung der jüdischen Bevölkerung aus arabischen Ländern und Iran. <a href="https://taz.de/Juedisches-Leben-in-der-islamischen-Welt/!6234998/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8899543/948/42689442.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Juedisches-Leben-in-der-islamischen-Welt/!6234998/]]></link>
+      <guid>https://taz.de/!6234998/</guid>
+      <pubDate>2 Dec 2026 17:13:00 +0100</pubDate>
+      <dc:creator>Andreas Fanizadeh</dc:creator>
+      <atom:link href="https://taz.de/Juedisches-Leben-in-der-islamischen-Welt/!6234998/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Neue Intendantin beim Deutschlandfunk: Nadja Scholz soll's richten]]></title>
+      <description><![CDATA[Die aktuelle Deutschlandfunk-Reform sorgt für Unmut. Gut für die neue Intendantin Scholz, dass sie die beim ÖRR so beliebte „Ich war’s nicht“-Karte ziehen kann. <a href="https://taz.de/Neue-Intendantin-beim-Deutschlandfunk/!6235163/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900864/948/41662254.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Neue-Intendantin-beim-Deutschlandfunk/!6235163/]]></link>
+      <guid>https://taz.de/!6235163/</guid>
+      <pubDate>2 Dec 2026 16:22:00 +0100</pubDate>
+      <dc:creator>Steffen Grimberg</dc:creator>
+      <atom:link href="https://taz.de/Neue-Intendantin-beim-Deutschlandfunk/!6235163/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Frankreichs Grüne unterstützen LFI: Wer erst Mélenchon wählt, wählt am Ende Le Pen]]></title>
+      <description><![CDATA[Die Grünen treten bei der französischen Präsidentschaftswahl für Jean-Luc Mélenchon an. Dabei machen sie eine doppelte Fehlkalkulation. <a href="https://taz.de/Frankreichs-Gruene-unterstuetzen-LFI/!6235145/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900792/948/42505745.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Frankreichs-Gruene-unterstuetzen-LFI/!6235145/]]></link>
+      <guid>https://taz.de/!6235145/</guid>
+      <pubDate>2 Dec 2026 15:05:00 +0100</pubDate>
+      <dc:creator>Peter Unfried</dc:creator>
+      <atom:link href="https://taz.de/Frankreichs-Gruene-unterstuetzen-LFI/!6235145/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Schumer bleibt Fraktionsführer in USA: Machtkampf mit Nachspiel bei den Demokraten]]></title>
+      <description><![CDATA[Urgestein Schumer konnte sich in den USA im parteiinternen Kampf der Demokraten durchsetzen. Doch seine Stellung und die Machtposition der Partei stehen infrage. <a href="https://taz.de/Schumer-bleibt-Fraktionsfuehrer-in-USA/!6235149/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900802/948/42685809.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Schumer-bleibt-Fraktionsfuehrer-in-USA/!6235149/]]></link>
+      <guid>https://taz.de/!6235149/</guid>
+      <pubDate>2 Dec 2026 15:39:00 +0100</pubDate>
+      <dc:creator>Hansjürgen Mai</dc:creator>
+      <atom:link href="https://taz.de/Schumer-bleibt-Fraktionsfuehrer-in-USA/!6235149/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Justiz in den USA: Trump-Regierung feuert Richterin wegen Selfie mit Joan Baez]]></title>
+      <description><![CDATA[Die Richterin Victoria Levin war erstaunt, als Popikone und Politaktivistin Joan Baez in ihrem Gerichtssaal in Arizona stand. Jetzt ist sie ihren Job los. <a href="https://taz.de/Justiz-in-den-USA/!6235153/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900821/948/Victoria-Levin-Umarmung-Richterin-Joan-Baez.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Justiz-in-den-USA/!6235153/]]></link>
+      <guid>https://taz.de/!6235153/</guid>
+      <pubDate>2 Dec 2026 16:11:00 +0100</pubDate>
+      <dc:creator>Sebastian Moll</dc:creator>
+      <atom:link href="https://taz.de/Justiz-in-den-USA/!6235153/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Schauspieler Michael Caine verstorben: Der unvergessliche Blick]]></title>
+      <description><![CDATA[Seine Rollen in „The Ipcress File“ und „Alfie“ machten Michael Caine weltbekannt. Er stand für eine Zeit, in der Männerfiguren nicht „schwach“ waren. <a href="https://taz.de/Schauspieler-Michael-Caine-verstorben/!6235059/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900252/948/Caine-Nachruf.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Schauspieler-Michael-Caine-verstorben/!6235059/]]></link>
+      <guid>https://taz.de/!6235059/</guid>
+      <pubDate>2 Dec 2026 15:13:00 +0100</pubDate>
+      <dc:creator>Jenni Zylka</dc:creator>
+      <atom:link href="https://taz.de/Schauspieler-Michael-Caine-verstorben/!6235059/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Verkehrspolitik in Großstädten: Mamdani sucht weltweit Rad]]></title>
+      <description><![CDATA[New Yorks Bürgermeister bittet in einem Instagram-Video Bürgermeister:in­nen weltweit um Tipps für sichere Verkehrspolitik. Die liefern einen ganzen Katalog. <a href="https://taz.de/Mamdani-bittet-Buergermeister-weltweit-um-sichere-Verkehrspolitik-Tipps-Die-liefern-einen-ganzen-Katalog/!6235164/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900869/948/42689197.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Mamdani-bittet-Buergermeister-weltweit-um-sichere-Verkehrspolitik-Tipps-Die-liefern-einen-ganzen-Katalog/!6235164/]]></link>
+      <guid>https://taz.de/!6235164/</guid>
+      <pubDate>2 Dec 2026 15:11:00 +0100</pubDate>
+      <dc:creator>Gereon Asmuth</dc:creator>
+      <atom:link href="https://taz.de/Mamdani-bittet-Buergermeister-weltweit-um-sichere-Verkehrspolitik-Tipps-Die-liefern-einen-ganzen-Katalog/!6235164/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Senegal schockiert nach Flüchtlingsdrama: Auf dem Weg nach Europa verhungert und verdurstet]]></title>
+      <description><![CDATA[Auf einem überladenen Boot auf dem Weg aus Senegal zu den Kanaren gingen Flüchtenden vor Mauretanien Wasser und Lebensmittel aus. Hunderte sind gestorben. <a href="https://taz.de/Senegal-schockiert-nach-Fluechtlingsdrama/!6235155/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900830/948/34943551.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Senegal-schockiert-nach-Fluechtlingsdrama/!6235155/]]></link>
+      <guid>https://taz.de/!6235155/</guid>
+      <pubDate>2 Dec 2026 15:55:00 +0100</pubDate>
+      <dc:creator>Helena Kreiensiek</dc:creator>
+      <atom:link href="https://taz.de/Senegal-schockiert-nach-Fluechtlingsdrama/!6235155/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Investitionen in Kernfusion: EU-Kommission will den Weg für Kernfusion ebnen]]></title>
+      <description><![CDATA[Bis 2030 will Brüssel einen Rechtsrahmen für Kernfusion vorlegen, um Investoren Sicherheit zu geben. Schon 2034 sollen die ersten Kraftwerke in Betrieb gehen. <a href="https://taz.de/Investitionen-in-Kernfusion/!6235205/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8901236/948/EU-Kommission-Kernenergie.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Investitionen-in-Kernfusion/!6235205/]]></link>
+      <guid>https://taz.de/!6235205/</guid>
+      <pubDate>2 Dec 2026 15:08:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Investitionen-in-Kernfusion/!6235205/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Internationale Vermittlungen: Sudan-Quartett schrumpft zum Trio]]></title>
+      <description><![CDATA[Die Vereinigten Arabischen Emirate steigen aus den Sudan-Friedensbemühungen aus. Sie sind der Hauptverbündete von Sudans aufständischer RSF-Miliz. <a href="https://taz.de/Internationale-Vermittlungen/!6235174/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900989/948/0117.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Internationale-Vermittlungen/!6235174/]]></link>
+      <guid>https://taz.de/!6235174/</guid>
+      <pubDate>2 Dec 2026 14:51:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Internationale-Vermittlungen/!6235174/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Deutsches Ex-Kolonalgebiet im Südpazifik: Keine Unabhängigkeit für Bougainville]]></title>
+      <description><![CDATA[Papua-Neuguineas Parlament stimmt gegen die Unabhängigkeit des rohstoffreichen Bougainville. Dessen Bevölkerung hatte sich klar dafür ausgesprochen. <a href="https://taz.de/Deutsches-Ex-Kolonalgebiet-im-Suedpazifik/!6232818/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8884410/948/24253723.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Deutsches-Ex-Kolonalgebiet-im-Suedpazifik/!6232818/]]></link>
+      <guid>https://taz.de/!6232818/</guid>
+      <pubDate>2 Dec 2026 14:29:00 +0100</pubDate>
+      <dc:creator>Urs Wälterlin</dc:creator>
+      <atom:link href="https://taz.de/Deutsches-Ex-Kolonalgebiet-im-Suedpazifik/!6232818/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[NS-Doku-Drama „Block 10“: Der Schrecken auf der Netzhaut]]></title>
+      <description><![CDATA[Das Doku-Drama „Block 10“ zeigt die Folter an Jüdinnen in Auschwitz schonungslos. Die drastische Gewalt wirft ethische und ästhetische Fragen auf. <a href="https://taz.de/Doku-Drama-Block-10-zeigt-Folter-an-Juedinnen-in-Auschwitz-schonungslos-Das-wirft-ethische-und-aesthetische-Fragen-auf/!6234752/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897486/948/05-BLOCK-10-AnneWilk.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Doku-Drama-Block-10-zeigt-Folter-an-Juedinnen-in-Auschwitz-schonungslos-Das-wirft-ethische-und-aesthetische-Fragen-auf/!6234752/]]></link>
+      <guid>https://taz.de/!6234752/</guid>
+      <pubDate>2 Dec 2026 13:52:00 +0100</pubDate>
+      <dc:creator>Hilka Dirks</dc:creator>
+      <atom:link href="https://taz.de/Doku-Drama-Block-10-zeigt-Folter-an-Juedinnen-in-Auschwitz-schonungslos-Das-wirft-ethische-und-aesthetische-Fragen-auf/!6234752/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Gehackte Behördendaten: Immer mehr junge Menschen in Russland nehmen sich das Leben]]></title>
+      <description><![CDATA[Seit Beginn des Angriffskriegs sind in Russland die Todeszahlen durch Alkohol- und Drogenkonsum explodiert. In der Ukraine stirbt alle fünf Minuten ein russischer Soldat. <a href="https://taz.de/Immer-mehr-junge-Menschen-in-Russland-nehmen-sich-das-Leben/!6234800/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897830/948/42688541.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Immer-mehr-junge-Menschen-in-Russland-nehmen-sich-das-Leben/!6234800/]]></link>
+      <guid>https://taz.de/!6234800/</guid>
+      <pubDate>2 Dec 2026 14:25:00 +0100</pubDate>
+      <dc:creator>Tigran Petrosyan</dc:creator>
+      <atom:link href="https://taz.de/Immer-mehr-junge-Menschen-in-Russland-nehmen-sich-das-Leben/!6234800/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Ausstellungen von Tanja Ostojić: Mit vollem Körpereinsatz]]></title>
+      <description><![CDATA[Furor gegen Diskriminierung und Wertschätzung weiblicher Solidarität: Zwei Berliner Ausstellungen würdigen die feministische Performancekünstlerin Tanja Ostojić. <a href="https://taz.de/Ausstellungen-von-Tanja-Ostojic/!6230926/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8870540/948/6.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Ausstellungen-von-Tanja-Ostojic/!6230926/]]></link>
+      <guid>https://taz.de/!6230926/</guid>
+      <pubDate>2 Dec 2026 14:07:00 +0100</pubDate>
+      <dc:creator>Tom Mustroph</dc:creator>
+      <atom:link href="https://taz.de/Ausstellungen-von-Tanja-Ostojic/!6230926/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Spritpreisdeckel verabschiedet: Aus Rabatt wird Deckel]]></title>
+      <description><![CDATA[Der Spritpreisdeckel ist im Kabinett nun beschlossene Sache. Ab Januar soll er Entlastung bringen. Ökonomen zweifeln an der Wirkung. <a href="https://taz.de/Spritpreisdeckel-verabschiedet/!6235152/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900817/948/Spritdeckel-Bundesregierung.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Spritpreisdeckel-verabschiedet/!6235152/]]></link>
+      <guid>https://taz.de/!6235152/</guid>
+      <pubDate>2 Dec 2026 16:13:00 +0100</pubDate>
+      <dc:creator>Hannes Koch</dc:creator>
+      <atom:link href="https://taz.de/Spritpreisdeckel-verabschiedet/!6235152/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Festnahme wegen Terrorverdacht: Mann soll Messerangriff mit Liveübertragung geplant haben]]></title>
+      <description><![CDATA[Ein Mann soll geplant haben, einen Angriff im Netz zu übertragen. Laut Bundesanwaltschaft war er online bei rechtsextremen Foren und der sadistischen COM-Szene aktiv. <a href="https://taz.de/Festnahme-wegen-Terrorverdacht/!6235107/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900601/948/42646587.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Festnahme-wegen-Terrorverdacht/!6235107/]]></link>
+      <guid>https://taz.de/!6235107/</guid>
+      <pubDate>2 Dec 2026 13:45:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Festnahme-wegen-Terrorverdacht/!6235107/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Burda vor Gericht: Der Boulevard ringt um Aufmerksamkeit]]></title>
+      <description><![CDATA[Es wirkte wie ein Hochzeitsbild: Jörg Pilawa und Julia Klöckner. Pilawa zog gegen den Burda-Verlag und die Fotomontage vor Gericht. <a href="https://taz.de/Joerg-Pilawa-gegen-Burda-Verlag-Gericht-entscheidet-ueber-irrefuehrende-Fotomontage/!6234813/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897938/948/42681096.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Joerg-Pilawa-gegen-Burda-Verlag-Gericht-entscheidet-ueber-irrefuehrende-Fotomontage/!6234813/]]></link>
+      <guid>https://taz.de/!6234813/</guid>
+      <pubDate>2 Dec 2026 09:51:00 +0100</pubDate>
+      <dc:creator>Steffen Grimberg</dc:creator>
+      <atom:link href="https://taz.de/Joerg-Pilawa-gegen-Burda-Verlag-Gericht-entscheidet-ueber-irrefuehrende-Fotomontage/!6234813/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Bürgerrechtsbewegung in den USA: Ein Traubenboykott gegen Hungerlöhne]]></title>
+      <description><![CDATA[In den 1960er-Jahren herrschten in der Landwirtschaft in den USA schlimme Bedingungen. Einige Ar­bei­te­r:in­nen organisierten sich mit Erfolg. <a href="https://taz.de/Buergerrechtsbewegung-in-den-USA/!6224502/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8883613/948/42638488.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Buergerrechtsbewegung-in-den-USA/!6224502/]]></link>
+      <guid>https://taz.de/!6224502/</guid>
+      <pubDate>2 Dec 2026 10:14:00 +0100</pubDate>
+      <dc:creator>Lara Wagner</dc:creator>
+      <atom:link href="https://taz.de/Buergerrechtsbewegung-in-den-USA/!6224502/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Das Wirtschaftssystem und seine Folgen: Sozialismus oder Apokalypse]]></title>
+      <description><![CDATA[Die Gleichung des Kapitalismus geht nicht auf – das wird immer offensichtlicher. Ihn abzuschaffen ist die zentrale Menschheitsaufgabe unserer Zeit. <a href="https://taz.de/Das-Wirtschaftssystem-und-seine-Folgen/!6234761/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897520/948/42682985.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Das-Wirtschaftssystem-und-seine-Folgen/!6234761/]]></link>
+      <guid>https://taz.de/!6234761/</guid>
+      <pubDate>2 Dec 2026 13:49:00 +0100</pubDate>
+      <dc:creator>Georg Seeßlen</dc:creator>
+      <atom:link href="https://taz.de/Das-Wirtschaftssystem-und-seine-Folgen/!6234761/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Rüstungsexporte an Israel: Deutschland liefert weiter Waffen]]></title>
+      <description><![CDATA[Im vergangenen Quartal lieferte Deutschland Rüstungsgüter im Wert von über 100 Millionen Euro an Israel. Das zeigt die Antwort auf eine Anfrage der Linken. <a href="https://taz.de/Ruestungsexporte-an-Israel/!6235079/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900425/948/42688711.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Ruestungsexporte-an-Israel/!6235079/]]></link>
+      <guid>https://taz.de/!6235079/</guid>
+      <pubDate>2 Dec 2026 14:04:00 +0100</pubDate>
+      <dc:creator>Yossi Bartal</dc:creator>
+      <atom:link href="https://taz.de/Ruestungsexporte-an-Israel/!6235079/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Debüt-EP des Berliner Sängers Trüstedt: Gut ist, was gut ist]]></title>
+      <description><![CDATA[Mit warm timbrierter Stimme singt der Arzt Michael Trüstedt auf seiner ersten EP „Zucker“ von den dunklen Seiten des Lebens. Ab und zu bricht dabei das Licht hervor. <a href="https://taz.de/Debuet-EP-des-Berliner-Saengers-Truestedt/!6231526/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8875723/948/IMG-8153.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Debuet-EP-des-Berliner-Saengers-Truestedt/!6231526/]]></link>
+      <guid>https://taz.de/!6231526/</guid>
+      <pubDate>2 Dec 2026 09:57:00 +0100</pubDate>
+      <dc:creator>Anna Schors</dc:creator>
+      <atom:link href="https://taz.de/Debuet-EP-des-Berliner-Saengers-Truestedt/!6231526/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Ende des Fonds Sexueller Missbrauch: „Sie wurden einfach überhört“]]></title>
+      <description><![CDATA[Der Bund stellt 2027 kein Geld bereit für den „Fonds Sexueller Missbrauch“. Lena Jensen ist selbst Betroffene und weiß, wie schwer es ist, nach Hilfe zu fragen. <a href="https://taz.de/Ende-des-Fonds-Sexueller-Missbrauch/!6232841/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8890608/948/42645524.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Ende-des-Fonds-Sexueller-Missbrauch/!6232841/]]></link>
+      <guid>https://taz.de/!6232841/</guid>
+      <pubDate>2 Dec 2026 10:42:00 +0100</pubDate>
+      <dc:creator>Nicole Opitz</dc:creator>
+      <atom:link href="https://taz.de/Ende-des-Fonds-Sexueller-Missbrauch/!6232841/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Debatte über ein Böllerverbot: Volkes Wille]]></title>
+      <description><![CDATA[Jedes Jahr flammt die Debatte über ein Böllerverbot wieder auf. Und man fragt sich jedes Jahr erneut, warum eigentlich. <a href="https://taz.de/Debatte-um-ein-Boellerverbot/!6234802/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897837/948/42682978.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Debatte-um-ein-Boellerverbot/!6234802/]]></link>
+      <guid>https://taz.de/!6234802/</guid>
+      <pubDate>2 Dec 2026 07:14:00 +0100</pubDate>
+      <dc:creator>Anton Opitz</dc:creator>
+      <atom:link href="https://taz.de/Debatte-um-ein-Boellerverbot/!6234802/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[US-Richterin klagt gegen Entlassung: Nach Umarmung mit Joan Baez gefeuert]]></title>
+      <description><![CDATA[Eine Einwanderungsrichterin wurde entlassen, nachdem sie mit der US-Folksängerin und Aktivistin fotografiert wurde. Nun verklagt die Richterin die Bundesregierung. <a href="https://taz.de/US-Richterin-klagt-gegen-Entlassung/!6235040/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900098/948/42235862.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/US-Richterin-klagt-gegen-Entlassung/!6235040/]]></link>
+      <guid>https://taz.de/!6235040/</guid>
+      <pubDate>2 Dec 2026 09:33:00 +0100</pubDate>
+      <atom:link href="https://taz.de/US-Richterin-klagt-gegen-Entlassung/!6235040/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Kompromiss beim Spritpreis: Regierung macht den Drei-Faktor-Deckel drauf]]></title>
+      <description><![CDATA[Das Kabinett will am Mittwoch einen Spritpreisdeckel beschließen. Ein Kompromiss wurde offenbar gefunden. Er ist, soweit bekannt, … komplex. <a href="https://taz.de/Kompromiss-beim-Spritpreis/!6235037/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900079/948/42686138.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Kompromiss-beim-Spritpreis/!6235037/]]></link>
+      <guid>https://taz.de/!6235037/</guid>
+      <pubDate>2 Dec 2026 08:06:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Kompromiss-beim-Spritpreis/!6235037/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Verteidigungsetat im Bundeshaushalt: Wenn der Geldabfluss verstopft ist]]></title>
+      <description><![CDATA[Im Verteidigungsministerium ist das Problem aufgetreten, dass zu wenig Geld ausgegeben wurde. Gut, dass es bald noch mehr Mittel zum Durchspülen gibt. <a href="https://taz.de/Verteidigungsetat-im-Bundeshaushalt/!6234741/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897416/948/42681685.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Verteidigungsetat-im-Bundeshaushalt/!6234741/]]></link>
+      <guid>https://taz.de/!6234741/</guid>
+      <pubDate>2 Dec 2026 09:39:00 +0100</pubDate>
+      <dc:creator>Cem-Odos Güler</dc:creator>
+      <atom:link href="https://taz.de/Verteidigungsetat-im-Bundeshaushalt/!6234741/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Studien zum Renteneintritt: Früher in Rente, aber länger in Arbeit]]></title>
+      <description><![CDATA[Hunderttausende arbeiten laut einer Studie auch nach vorzeitigem Eintritt in die Rente weiter. Ausschlaggebend dafür ist das Arbeitsumfeld, zeigt eine weitere Studie. <a href="https://taz.de/Studien-zum-Renteneintritt/!6235053/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900191/948/42521546.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Studien-zum-Renteneintritt/!6235053/]]></link>
+      <guid>https://taz.de/!6235053/</guid>
+      <pubDate>2 Dec 2026 10:10:00 +0100</pubDate>
+      <atom:link href="https://taz.de/Studien-zum-Renteneintritt/!6235053/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Putins Geheimdienstkult: Die Rückkehr des „Eisernen Feliks“]]></title>
+      <description><![CDATA[In Moskau erinnert nun eine Tafel an den Gründer der Geheimpolizei Tscheka. Der Geheimdienst FSB beruft sich damit offen auf deren blutige Tradition. <a href="https://taz.de/Putins-Geheimdienstkult/!6234750/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897478/948/Dzerzhinsky-4-16288.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Putins-Geheimdienstkult/!6234750/]]></link>
+      <guid>https://taz.de/!6234750/</guid>
+      <pubDate>2 Dec 2026 07:46:00 +0100</pubDate>
+      <dc:creator>Irina Scherbakowa</dc:creator>
+      <atom:link href="https://taz.de/Putins-Geheimdienstkult/!6234750/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Rohstoffe im Ozean: US-Auktion von Tiefsee-Abbaulizenzen unrechtmäßig]]></title>
+      <description><![CDATA[Donald Trump wollte Abbaurechte für bestimmte Meeresgebiete im Pazifik versteigern. Warum ein Bundesgericht das für nicht rechtskonform hält.. <a href="https://taz.de/Rohstoffe-im-Ozean/!6234827/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8898009/948/42682688.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Rohstoffe-im-Ozean/!6234827/]]></link>
+      <guid>https://taz.de/!6234827/</guid>
+      <pubDate>2 Dec 2026 07:24:00 +0100</pubDate>
+      <dc:creator>Hansjürgen Mai</dc:creator>
+      <atom:link href="https://taz.de/Rohstoffe-im-Ozean/!6234827/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Schwimmrevolutionär Cameron McEvoy: Der Lohn von weniger Arbeit]]></title>
+      <description><![CDATA[Olympisches Gold holte der australische Schwimmer Cameron McEvoy dank radikal gekürzter Trainingsumfänge. Jetzt verfeinert er seine Methoden. <a href="https://taz.de/Schwimmrevolutionaer-Cameron-McEvoy/!6234784/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897673/948/imago1074615831h.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Schwimmrevolutionaer-Cameron-McEvoy/!6234784/]]></link>
+      <guid>https://taz.de/!6234784/</guid>
+      <pubDate>2 Dec 2026 08:14:00 +0100</pubDate>
+      <dc:creator>Sebastian Moll</dc:creator>
+      <atom:link href="https://taz.de/Schwimmrevolutionaer-Cameron-McEvoy/!6234784/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Die Wahrheit: Moped im Gegenlicht]]></title>
+      <description><![CDATA[Schurken, die die Welt beherrschen wollen – heute: Ulrich „Siegfried“ Siegmund, Nochnicht-Minipräsident. <a href="https://taz.de/Die-Wahrheit/!6234620/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8896274/948/3zu2WahrSiegmunddpa02122026.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Die-Wahrheit/!6234620/]]></link>
+      <guid>https://taz.de/!6234620/</guid>
+      <pubDate>2 Dec 2026 07:19:00 +0100</pubDate>
+      <dc:creator>Peter Köhler</dc:creator>
+      <atom:link href="https://taz.de/Die-Wahrheit/!6234620/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[SPD-Grundsatzprogramm: Sozis auf Selbstfindung]]></title>
+      <description><![CDATA[Die SPD stellt 111 Thesen zur künftigen Programmatik der kriselnden Partei vor. Manches klingt nach Klassenkampf, anderes nach Kalenderspruch. <a href="https://taz.de/SPD-Grundsatzprogramm/!6234841/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8898089/948/42283141.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/SPD-Grundsatzprogramm/!6234841/]]></link>
+      <guid>https://taz.de/!6234841/</guid>
+      <pubDate>1 Dec 2026 19:53:00 +0100</pubDate>
+      <dc:creator>Rainer Rutz</dc:creator>
+      <atom:link href="https://taz.de/SPD-Grundsatzprogramm/!6234841/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Erneuerbare und Stromnetzausbau: Energiegesetze sollen unter Dach und Fach sein]]></title>
+      <description><![CDATA[Die Koalition einigt sich auf eine Reform von EEG und Netzpaket, eigentlich in letzter Minute. Doch Unions-Fachpolitiker sehen noch Beratungsbedarf. <a href="https://taz.de/Erneuerbare-und-Stromnetzausbau/!6234796/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8897815/948/42681073.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Erneuerbare-und-Stromnetzausbau/!6234796/]]></link>
+      <guid>https://taz.de/!6234796/</guid>
+      <pubDate>1 Dec 2026 19:54:00 +0100</pubDate>
+      <dc:creator>Anja Krüger</dc:creator>
+      <atom:link href="https://taz.de/Erneuerbare-und-Stromnetzausbau/!6234796/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Pressefreiheit in der Ukraine: Verfolgung mit verdeckten Kennzeichen]]></title>
+      <description><![CDATA[Ukrainische Journalisten werfen ihrer Regierung Einschüchterung vor, die die Pressefreiheit einschränke. Ein neuer Erlass bietet dafür neue Hinweise. <a href="https://taz.de/Pressefreiheit-in-der-Ukraine/!6234083/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8893164/948/42550878.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Pressefreiheit-in-der-Ukraine/!6234083/]]></link>
+      <guid>https://taz.de/!6234083/</guid>
+      <pubDate>2 Dec 2026 11:04:00 +0100</pubDate>
+      <dc:creator>Bernhard Clasen</dc:creator>
+      <atom:link href="https://taz.de/Pressefreiheit-in-der-Ukraine/!6234083/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[Untersuchungsausschuss in Niedersachsen: Ex-Justizministerin zeigt auf die Staatsanwaltschaft]]></title>
+      <description><![CDATA[Im Untersuchungsausschuss zum korrupten Staatsanwalt in Hannover sagte die zurückgetretene Kathrin Wahlmann (SPD) aus. Sie zeigt auf dessen Vorgesetzte. <a href="https://taz.de/Untersuchungsausschuss-in-Niedersachsen/!6234932/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8898830/948/kathrin-wahlmann-Julian-Stratenschulte-dpa.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/Untersuchungsausschuss-in-Niedersachsen/!6234932/]]></link>
+      <guid>https://taz.de/!6234932/</guid>
+      <pubDate>1 Dec 2026 17:22:00 +0100</pubDate>
+      <dc:creator>Nadine Conti</dc:creator>
+      <atom:link href="https://taz.de/Untersuchungsausschuss-in-Niedersachsen/!6234932/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[+++ Nachrichten im Ukrainekrieg +++: USA warnen vor Übergreifen des Krieges auf Nato-Staaten ]]></title>
+      <description><![CDATA[Beim Nato-Treffen warnt US-Außenminister vor nahezu unvorstellbaren Gefahren. Polen will bessere Raketenabwehr. Russland kritisiert Bundeswehr in Litauen. <a href="https://taz.de/-Nachrichten-im-Ukraine-Krieg-/!6235078/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8900420/948/42683325.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/-Nachrichten-im-Ukraine-Krieg-/!6235078/]]></link>
+      <guid>https://taz.de/!6235078/</guid>
+      <pubDate>2 Dec 2026 11:41:00 +0100</pubDate>
+      <atom:link href="https://taz.de/-Nachrichten-im-Ukraine-Krieg-/!6235078/" hreflang="de"/>
+    </item>
+    <item>
+      <title><![CDATA[US-Demokraten halten an Schumer fest: Drastischer Wandel vertagt]]></title>
+      <description><![CDATA[Die Demokraten wollen Trump künftig mehr entgegensetzen. Doch mit Chuck Schumer wählen sie einen Mann, dem viele genau das nicht zutrauen. <a href="https://taz.de/US-Demokraten-halten-an-Schumer-fest/!6235029/">mehr...</a>]]></description>
+      <media:content url="https://taz.de/picture/8899918/948/42683183.jpeg" medium="image" type="image/jpeg" width="948" height="474"/>
+      <link><![CDATA[https://taz.de/US-Demokraten-halten-an-Schumer-fest/!6235029/]]></link>
+      <guid>https://taz.de/!6235029/</guid>
+      <pubDate>1 Dec 2026 19:55:00 +0100</pubDate>
+      <dc:creator>Sebastian Moll</dc:creator>
+      <atom:link href="https://taz.de/US-Demokraten-halten-an-Schumer-fest/!6235029/" hreflang="de"/>
+    </item>
+  </channel>
+</rss>

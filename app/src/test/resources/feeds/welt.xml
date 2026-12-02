@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:welt="https://www.welt.de/spec" version="2.0">
+  <channel>
+    <title>Nachrichten - WELT</title>
+    <link>https://www.welt.de/feeds/latest.rss</link>
+    <description>Nachrichten - Aktuelle Nachrichten von WELT</description>
+    <language>de</language>
+    <pubDate>Wed, 02 Dec 2026 17:34:56 GMT</pubDate>
+    <image>
+      <title>Nachrichten - WELT</title>
+      <url>https://www.welt.de/rss-logo.png</url>
+      <link>https://www.welt.de/feeds/latest.rss</link>
+      <width>90</width>
+      <height>36</height>
+      <description>Nachrichten - Aktuelle Nachrichten von WELT</description>
+    </image>
+    <item>
+      <title>Klingbeil distanziert sich von „sozialromantischen Ideen des Gestern“</title>
+      <link>https://www.welt.de/politik/deutschland/article6b1051c4afcf6e398431d445/spd-chef-klingbeil-distanziert-sich-von-sozialromantischen-ideen-des-gestern.html</link>
+      <description>SPD-Chef Lars Klingbeil will Deutschland mit weitreichenden Reformen voranbringen. Dabei rechnet er auch mit politischen Vorstellungen ab, die in Teilen seiner eigenen Partei verbreitet sind.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 17:34:56 GMT</pubDate>
+      <guid isPermaLink="false">6b1051c4afcf6e398431d445</guid>
+      <dc:creator />
+      <dc:source>dpa/coh</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>SPD-Chef</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1051c4afcf6e398431d445/4ff1ebfb1a1dd2ae8e25e198037d416b-master/ci23x11-w1200/dpa-com-261202-936-163193-jpg">
+        <media:credit scheme="urn:ebu">Kay Nietfeld/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1051c4afcf6e398431d445/4ff1ebfb1a1dd2ae8e25e198037d416b-master/ci23x11-w1200/dpa-com-261202-936-163193-jpg" />
+      </media:content>
+      <media:keywords>Steuereinnahmen (ks), Steuern, Klingbeil, Lars, Newsteam, Finanzen</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:34:56.828Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Gladbach verpflichtet Sohn von Sportarzt-Legende Müller-Wohlfahrt</title>
+      <link>https://www.welt.de/sport/fussball/bundesliga/article6b104f1b406e8c051a3bd977/bundesliga-gladbach-verpflichtet-sohn-von-sportarzt-legende-mueller-wohlfahrt.html</link>
+      <description>Borussia Mönchengladbach reagiert auf seine Verletzungskrise und holt Kilian Müller-Wohlfahrt als medizinischen Leiter. Sein Vater machte den Namen im Fußball berühmt.</description>
+      <category>Bundesliga</category>
+      <pubDate>Wed, 02 Dec 2026 17:20:11 GMT</pubDate>
+      <guid isPermaLink="false">6b104f1b406e8c051a3bd977</guid>
+      <dc:creator />
+      <dc:source>SUF mit dpa</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Verletzungskrise</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b104f1b406e8c051a3bd977/8a6292b5fa7ac4cf7ca5ded3c427fd35-master/ci23x11-w1200/dpa-com-261202-935-1782281-jpg">
+        <media:credit scheme="urn:ebu">René Chlopotowski/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b104f1b406e8c051a3bd977/8a6292b5fa7ac4cf7ca5ded3c427fd35-master/ci23x11-w1200/dpa-com-261202-935-1782281-jpg" />
+      </media:content>
+      <media:keywords>FC Bayern München, Sportmedizin (ks), Borussia Mönchengladbach, Müller-Wohlfahrt, Hans-Wilhelm</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:20:11.553Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Der E-Auto-Boom liefert dem Mercedes-Chef das Argument für seinen Verbrenner-Plan</title>
+      <link>https://www.welt.de/wirtschaft/plus6b101346afcf6e398431cc25/der-e-auto-boom-liefert-dem-mercedes-chef-das-argument-fuer-seinen-verbrenner-plan.html</link>
+      <description>Europas E-Auto-Absatz boomt – doch statt ihren Widerstand gegen das Verbrenner-Aus aufzugeben, verschärfen die Konzernchefs ihren Ton. Ausgerechnet im Erfolg der Elektromobilität sehen sie das stärkste Argument gegen die Brüsseler Regeln.</description>
+      <category>Wirtschaft</category>
+      <pubDate>Wed, 02 Dec 2026 17:17:29 GMT</pubDate>
+      <guid isPermaLink="false">6b101346afcf6e398431cc25</guid>
+      <dc:creator>Christoph Kapalschinski</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Ola Källenius</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b101346afcf6e398431cc25/f78ee2005c18b2233dfda31b2b67f2f6-master/ci23x11-w1200/452691868-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dpa/Bernd Weißbrod</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b101346afcf6e398431cc25/f78ee2005c18b2233dfda31b2b67f2f6-master/ci23x11-w1200/452691868-jpg" />
+      </media:content>
+      <media:keywords>Källenius, Ola, Autoindustrie, Elektroautos, Mercedes, Stellantis, KC_Makro</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:17:30.034Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Vermutlich. Ja, definitiv“ – Macron glaubt, er könnte Le Pen erneut besiegen</title>
+      <link>https://www.welt.de/politik/ausland/article6b104ec3406e8c051a3bd96e/frankreich-vermutlich-ja-definitiv-macron-glaubt-er-koennte-le-pen-erneut-besiegen.html</link>
+      <description>Emmanuel Macron darf bei der kommenden Präsidentschaftswahl nicht mehr antreten. Dennoch ist er überzeugt, Marine Le Pen erneut schlagen zu können. Dabei sind seine eigenen Beliebtheitswerte auf einem historischen Tiefstand.</description>
+      <category>Ausland</category>
+      <pubDate>Wed, 02 Dec 2026 17:16:03 GMT</pubDate>
+      <guid isPermaLink="false">6b104ec3406e8c051a3bd96e</guid>
+      <dc:creator />
+      <dc:source>dpa/coh</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Frankreich</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b104ec3406e8c051a3bd96e/4fc76258e985de65031f0586101297b5-master/ci23x11-w1200/dpa-com-261202-935-1782327-jpg">
+        <media:credit scheme="urn:ebu">Manon Cruz/Pool Reuters via AP/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b104ec3406e8c051a3bd96e/4fc76258e985de65031f0586101297b5-master/ci23x11-w1200/dpa-com-261202-935-1782327-jpg" />
+      </media:content>
+      <media:keywords>Pen, Marine Le (Tochter), Frankreich-Politik, Frankreich, Newsteam, Macron, Emmanuel</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:16:03.855Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Kapitän der Nationalmannschaft zieht gegen eigenen Klub vor Gericht</title>
+      <link>https://www.welt.de/sport/handball/article6b1045feafcf6e398431d32d/handball-johannes-golla-zieht-gegen-eigenen-klub-vor-gericht.html</link>
+      <description>Der Streit um eine Ausstiegsklausel eskaliert: Handballer Johannes Golla verklagt seinen Klub Melsungen, um nach Flensburg zurückkehren zu können. Ausgerechnet dort steht nun sein nächstes Ligaspiel an.</description>
+      <category>Handball</category>
+      <pubDate>Wed, 02 Dec 2026 17:02:42 GMT</pubDate>
+      <guid isPermaLink="false">6b1045feafcf6e398431d32d</guid>
+      <dc:creator />
+      <dc:source>SUF mit dpa</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Johannes Golla</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1045feafcf6e398431d32d/342679c3067d50f5a998b72ea9aef9f3-master/ci23x11-w1200/dpa-com-261104-935-1721429-jpg">
+        <media:credit scheme="urn:ebu">Sina Schuldt/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1045feafcf6e398431d32d/342679c3067d50f5a998b72ea9aef9f3-master/ci23x11-w1200/dpa-com-261104-935-1721429-jpg" />
+      </media:content>
+      <media:keywords>SG Flensburg Handewitt, Handball-Bundesliga (Geo: D) (ks), Handball</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:02:42.639Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Schick! Leverkusen führt früh gegen Leipzig</title>
+      <link>https://www.welt.de/sport/fussball/article6b1041d5901e76113b4651ad/dfb-pokal-live-schick-leverkusen-fuehrt-frueh-gegen-leipzig.html</link>
+      <description>Bayer Leverkusen gewann die vergangenen vier Bundesligaspiele in Serie, zuletzt in Dortmund. Nun soll im Pokal-Achtelfinale gegen Leipzig der nächste Sieg her. In Kaiserslautern steht das Duell mit Freiburg an. Unser Liveticker.</description>
+      <category>Fußball</category>
+      <pubDate>Wed, 02 Dec 2026 17:00:12 GMT</pubDate>
+      <guid isPermaLink="false">6b1041d5901e76113b4651ad</guid>
+      <dc:creator>Sven Flohr</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>DFB-Pokal</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1041d5901e76113b4651ad/4d23e027816f25b8f904078c533fae47/ci23x11-w1200/gyi-2307877085-jpg">
+        <media:thumbnail url="https://images.welt.de/6b1041d5901e76113b4651ad/4d23e027816f25b8f904078c533fae47/ci23x11-w1200/gyi-2307877085-jpg" />
+      </media:content>
+      <media:keywords>RB-Leipzig, DFB-Pokal (ks), Liveticker, Bayer 04 Leverkusen</media:keywords>
+      <dcterms:lastModified>2026-12-02T17:24:02.354Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Dann vielleicht auch aufhören, tatsächlich in die Verteidigung zu investieren“</title>
+      <link>https://www.welt.de/mediathek/talk/meinungsfreiheit/video6b103fc3406e8c051a3bd7a5/ganze-folge-meinungsfreiheit-nena-brockhaus-mit-csu-ministerin-michaela-kaniber-apollo-news-chef-max-mannhart-und-welt-journalist-nikolaus-doll.html</link>
+      <description>Steuern, AfD und Deutschlands Sicherheit: In der WELT-Talksendung „Meinungsfreiheit“ diskutiert Nena Brockhaus mit CSU-Ministerin Michaela Kaniber, „Apollo News“-Chef Max Mannhart und WELT-Journalist Nikolaus Doll.</description>
+      <category>Meinungsfreiheit mit Nena Brockhaus</category>
+      <pubDate>Wed, 02 Dec 2026 16:38:12 GMT</pubDate>
+      <guid isPermaLink="false">6b103fc3406e8c051a3bd7a5</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Ganze Folge „Meinungsfreiheit“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="2400" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/89j4iwljriej/rendition/8bcf066f-119f-4817-83d5-62a43cdd9a70/file-v720p.mp4" />
+        <media:content duration="2400" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/89j4iwljriej/rendition/5b1498fd-9d26-4a7b-a716-9f9a96416de1/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103fc3406e8c051a3bd7a5/ace3a5fd47370b49169eca2a51cd4996-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-33-46-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103fc3406e8c051a3bd7a5/ace3a5fd47370b49169eca2a51cd4996-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-33-46-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T16:38:12.860Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Nur noch ein Machtinstrument“ – Mannhardt kritisiert die Brandmauer zur AfD</title>
+      <link>https://www.welt.de/politik/deutschland/video6b103c8b406e8c051a3bd713/mannhardt-kritisiert-die-brandmauer-zur-afd.html</link>
+      <description>Die Brandmauer zur AfD sorgt für Streit. „Apollo News“-Chefredakteur Max Mannhart fordert von der CDU einen Kurswechsel. In der WELT-Talksendung „Meinungsfreiheit“ stößt er damit auf deutlichen Widerspruch.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 16:32:19 GMT</pubDate>
+      <guid isPermaLink="false">6b103c8b406e8c051a3bd713</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>„Meinungsfreiheit“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="478" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/sgvkiaj6k803/rendition/ccc28d8e-a0e0-415f-9e16-16b602485686/file-v720p.mp4" />
+        <media:content duration="478" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/sgvkiaj6k803/rendition/1dc0c721-bc7a-43c9-9e86-be831ab20614/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103c8b406e8c051a3bd713/ba319c568122d396ef040e151d651aa9-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-27-36-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103c8b406e8c051a3bd713/ba319c568122d396ef040e151d651aa9-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-27-36-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T16:32:19.406Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Wenn wir nicht in die Ernährungssouveränität investieren, sollten wir aufhören, in die Verteidigung zu investieren“</title>
+      <link>https://www.welt.de/politik/deutschland/video6b103e7a901e76113b465145/csu-politikerin-michaela-kaniber-fordert-ernaehrungssicherheit-bei-deutschlands-verteidigung-staerker-zu-beruecksichtigen.html</link>
+      <description>Verteidigung ist wichtig, doch was ist mit der Versorgung im eigenen Land? Bayerns CSU-Landwirtschaftsministerin Michaela Kaniber fordert in der WELT-Talksendung „Meinungsfreiheit“ ein Umdenken bei den politischen Prioritäten.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 16:25:46 GMT</pubDate>
+      <guid isPermaLink="false">6b103e7a901e76113b465145</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Michaela Kaniber</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="508" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/qy1snhyhevuc/rendition/223ef373-9718-4608-9437-5716cff64c5f/file-v720p.mp4" />
+        <media:content duration="508" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/qy1snhyhevuc/rendition/d5656d1d-6aa6-46ec-a80d-717b613f5d8a/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103e7a901e76113b465145/573691cd0f29611b823577b527dc4143-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-21-59-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103e7a901e76113b465145/573691cd0f29611b823577b527dc4143-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-21-59-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T16:25:46.290Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Es wird nicht geliefert“ – Nikolaus Doll kritisiert die Politik der Mitte</title>
+      <link>https://www.welt.de/politik/deutschland/video6b103bfc901e76113b4650b0/es-wird-nicht-geliefert-nikolaus-doll-kritisiert-cdu-csu-und-spd.html</link>
+      <description>Seit Jahren versprechen CDU, CSU und SPD Verbesserungen. Doch WELT-Politikredakteur Nikolaus Doll vermisst konkrete Ergebnisse. In der Diskussion mit CSU-Ministerin Michaela Kaniber wird er deutlich: „Wann werdet ihr denn besser?“</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 16:15:57 GMT</pubDate>
+      <guid isPermaLink="false">6b103bfc901e76113b4650b0</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>„Meinungsfreiheit“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="572" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/b9kf3ibp6kau/rendition/daa61084-e315-4836-9235-e4f9885f3d4d/file-v720p.mp4" />
+        <media:content duration="572" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/b9kf3ibp6kau/rendition/a3876bbb-1192-4e82-b491-02ce37a866a2/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103bfc901e76113b4650b0/2f3bd8dd265615e8a8fa3b3a52366fcd-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-13-38-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103bfc901e76113b4650b0/2f3bd8dd265615e8a8fa3b3a52366fcd-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-17-13-38-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T16:15:57.285Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Gericht kippt Grünen-Satzung – Bundesvorstand droht Zwangsgeld</title>
+      <link>https://www.welt.de/politik/deutschland/article6b103d86406e8c051a3bd75a/urteil-in-berlin-gericht-kippt-gruenen-satzung-bundesvorstand-droht-zwangsgeld.html</link>
+      <description>Kurz vor dem Bundesparteitag in Berlin geraten die Grünen unter Druck. Das Landgericht Berlin erklärt ihre Satzungsreform für unwirksam. Weil zahlreiche Anträge nach den neuen Regeln abgelehnt wurden, drohen nun weitreichende Folgen.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 16:14:21 GMT</pubDate>
+      <guid isPermaLink="false">6b103d86406e8c051a3bd75a</guid>
+      <dc:creator />
+      <dc:source>ceb</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Urteil in Berlin</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103d86406e8c051a3bd75a/e80d446dc75d99f6ec0062d258d9224b-master/ci23x11-w1200/503114363-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dpa/Michael Kappeler</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b103d86406e8c051a3bd75a/e80d446dc75d99f6ec0062d258d9224b-master/ci23x11-w1200/503114363-jpg" />
+      </media:content>
+      <media:keywords>Bündnis 90/Die Grünen, Newsteam, Parteien, AfD</media:keywords>
+      <dcterms:lastModified>2026-12-02T16:16:45.583Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„So verhält man sich nicht, wenn man Verantwortung gegenüber einer Familie hat“</title>
+      <link>https://www.welt.de/sport/fussball/bundesliga/fc-bayern-muenchen/article6b1038d8901e76113b465010/manuel-neuer-so-verhaelt-man-sich-nicht-sagt-alicia-andrich.html</link>
+      <description>Alicia Andrich, Ehefrau von Fußballprofi Robert Andrich, kritisiert Manuel Neuer nach der Trennung von dessen Frau öffentlich. Da gebe es nichts schönzureden. Sie fühle mit der verlassenen jungen Mutter.</description>
+      <category>FC Bayern München</category>
+      <pubDate>Wed, 02 Dec 2026 16:11:55 GMT</pubDate>
+      <guid isPermaLink="false">6b1038d8901e76113b465010</guid>
+      <dc:creator />
+      <dc:source>mm</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Alicia Andrich über Manuel Neuer</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1038d8901e76113b465010/07a04f62c48984068e461c3dd6c0113f-master/ci23x11-w1200/gyi-2299569650-jpg">
+        <media:credit scheme="urn:ebu">Alexander Hassenstein/Getty Images</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1038d8901e76113b465010/07a04f62c48984068e461c3dd6c0113f-master/ci23x11-w1200/gyi-2299569650-jpg" />
+      </media:content>
+      <media:keywords>Neuer, Manuel, FC Bayern München, Andrich, Robert, Wochenbettdepression, Deutschland Fußballnationalmannschaft</media:keywords>
+      <dcterms:lastModified>2026-12-02T16:13:40.563Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Union und SPD endlich einig – „Last Christmas“ wird verboten</title>
+      <link>https://www.welt.de/satire/article6b0ff6fe1d165dda82edc57b/union-und-spd-endlich-mal-einig-last-christmas-wird-in-deutschland-verboten.html</link>
+      <description>Von wegen: Die Bundesregierung kann sich auf nichts mehr zum nachhaltigen Wohle des Volkes verständigen! Zur Verbesserung der Lebensqualität in Deutschland soll ab sofort ein Hit der Gruppe Wham! nicht mehr zu hören sein.</description>
+      <category>Satire</category>
+      <pubDate>Wed, 02 Dec 2026 16:11:00 GMT</pubDate>
+      <guid isPermaLink="false">6b0ff6fe1d165dda82edc57b</guid>
+      <dc:creator>Jean Gnatzig</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Durchbruch bei Verhandlungen</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>satire</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0ff6fe1d165dda82edc57b/ea2d0ec83a58d7c3bb61bb64995cf5f7-master/ci23x11-w1200/579893234-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/Visually/Selwyn</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b0ff6fe1d165dda82edc57b/ea2d0ec83a58d7c3bb61bb64995cf5f7-master/ci23x11-w1200/579893234-jpg" />
+      </media:content>
+      <media:keywords>Satire, Michael, George, Merz, Friedrich (CDU), Klingbeil, Lars, Balken-Inbox, Weihnachten, Rente, Advent (ks)</media:keywords>
+      <dcterms:lastModified>2026-12-02T16:11:56.790Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Das ist eine Farce“ – Nena Brockhaus empört über Abzüge bei Azubis</title>
+      <link>https://www.welt.de/mediathek/talk/meinungsfreiheit/video6b103baa901e76113b46509b/meinungsfreiheit-nena-brockhaus-empoert-ueber-abzuege-bei-azubis.html</link>
+      <description>Von 630 Euro Weihnachtsgeld bleiben einer Auszubildenden laut ihrem Lohnzettel nur 390 Euro. Für Nena Brockhaus ist das nicht hinnehmbar. In der Diskussion fordert sie ein Umdenken bei der Besteuerung.</description>
+      <category>Meinungsfreiheit mit Nena Brockhaus</category>
+      <pubDate>Wed, 02 Dec 2026 16:06:41 GMT</pubDate>
+      <guid isPermaLink="false">6b103baa901e76113b46509b</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>„Meinungsfreiheit“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="668" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/iwvoepdhbfnr/rendition/06a75a0d-443c-456b-9d12-db541881242f/file-v720p.mp4" />
+        <media:content duration="668" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/iwvoepdhbfnr/rendition/2cd8056f-b130-408e-93af-8e5de5eae6e4/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103baa901e76113b46509b/0944111fa5f8f0d4e11d1fa91b80cb5a-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-16-51-01-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103baa901e76113b46509b/0944111fa5f8f0d4e11d1fa91b80cb5a-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-16-51-01-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T16:06:41.681Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Nasa-Satelliten zeichnen Hinweise auf riesige Höhlen unter der Mondoberfläche auf</title>
+      <link>https://www.welt.de/wissenschaft/article6b0fdfec2b2d12c57f5d37c7/mond-nasa-satelliten-zeichnen-hinweise-auf-riesige-hoehlen-unter-der-mondoberflaeche-auf.html</link>
+      <description>Forscher haben eine erstaunliche Entdeckung gemacht: Hunderte Meter unter der Oberfläche durchziehen gigantische Tunnelsysteme den Mond. Die detaillierten Animationen werfen viele Fragen auf. Die Nasa sieht Potenzial für Missionen.</description>
+      <category>Wissenschaft</category>
+      <pubDate>Wed, 02 Dec 2026 15:57:09 GMT</pubDate>
+      <guid isPermaLink="false">6b0fdfec2b2d12c57f5d37c7</guid>
+      <dc:creator>Louis Polczynski</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Verborgene Unterwelt</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0ffa5ad732f4e951de4968/1ad7794e21ccc870c51fe7009c779cb6/ci16x9-w1200/news10-png">
+        <media:thumbnail url="https://images.welt.de/6b0ffa5ad732f4e951de4968/1ad7794e21ccc870c51fe7009c779cb6/ci16x9-w1200/news10-png" />
+      </media:content>
+      <media:keywords>NASA (National Aeronautics and Space Administration) (ks), Planeten, Astronomie, Raumfahrt, Mond</media:keywords>
+      <dcterms:lastModified>2026-12-02T16:01:56.752Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Mega-Panne, eine prominente Kündigung und ein brisantes Eingeständnis im „Autohaus König“</title>
+      <link>https://www.welt.de/wirtschaft/plus6b102adfe6ba4d813bba2b38/autohaus-koenig-mega-panne-eine-prominente-kuendigung-und-ein-brisantes-eingestaendnis.html</link>
+      <description>Seit 1. Dezember gilt beim „Autohaus König“ das reguläre Insolvenzverfahren. Auf einer Mitarbeiterversammlung gab es jetzt einige pikante neue Details.</description>
+      <category>Wirtschaft</category>
+      <pubDate>Wed, 02 Dec 2026 15:50:55 GMT</pubDate>
+      <guid isPermaLink="false">6b102adfe6ba4d813bba2b38</guid>
+      <dc:creator>Lars Petersen</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Interne Besprechung</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b102adfe6ba4d813bba2b38/b25b265dbc0fa5ccd85112c63b0a082b-master/ci23x11-w1200/dscf6202-jpeg">
+        <media:credit scheme="urn:ebu">Martin U. K. Lengemann/WELT</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b102adfe6ba4d813bba2b38/b25b265dbc0fa5ccd85112c63b0a082b-master/ci23x11-w1200/dscf6202-jpeg" />
+      </media:content>
+      <media:keywords>Autohandel (ks), Insolvenzen (ks), Betrug, Investigation, Renault</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:53:03.118Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Der Superzyklus ist intakt“ – Warum die Kurse trotzdem fallen</title>
+      <link>https://www.welt.de/wirtschaft/video6b103205afcf6e398431d09c/rheinmetall-aktie-schwaechelt-business-insider-chefredakteur-moritz-seifert-erklaert-die-gruende-und-die-aussichten-an-der-boerse.html</link>
+      <description>Europas Staaten investieren Milliarden in ihre Verteidigung. Trotzdem bleibt die erhoffte Börsenrally aus. Business-Insider-Chefredakteur Moritz Seyffahrth betont: „Der Staat ist eben auch manchmal ein nicht so besonders zuverlässiger Kunde.“</description>
+      <category>Wirtschaft</category>
+      <pubDate>Wed, 02 Dec 2026 15:48:09 GMT</pubDate>
+      <guid isPermaLink="false">6b103205afcf6e398431d09c</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Rheinmetall-Aktie</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="358" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/9lfe2qyhn9d2/rendition/d136b6af-54ea-46b7-bea4-d2da39d4966a/file-v720p.mp4" />
+        <media:content duration="358" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/9lfe2qyhn9d2/rendition/df8cdbc6-f8df-4dce-8652-310dace9887a/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b103205afcf6e398431d09c/0be80913c7a11e046ccdb67e8cf4b129/ci16x9-w1200/bildschirmfoto-2026-12-02-um-16-03-46-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b103205afcf6e398431d09c/0be80913c7a11e046ccdb67e8cf4b129/ci16x9-w1200/bildschirmfoto-2026-12-02-um-16-03-46-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T15:56:34.057Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Dynamo Dresden löscht Quiz mit brisantem Lösungswort</title>
+      <link>https://www.welt.de/sport/fussball/article6b1034d7901e76113b464fc1/hoechst-ungluecklich-dynamo-dresden-loescht-quiz-mit-brisantem-loesungswort.html</link>
+      <description>Dynamo Dresden veranstaltet auf Instagram regelmäßig ein Spieltags-Quiz. Das Lösungswort in dieser Woche lässt wenig Interpretationsspielraum zu, auch wenn der Klub versucht, alle Absicht von sich zu weisen.</description>
+      <category>Fußball</category>
+      <pubDate>Wed, 02 Dec 2026 15:33:11 GMT</pubDate>
+      <guid isPermaLink="false">6b1034d7901e76113b464fc1</guid>
+      <dc:creator />
+      <dc:source>dpa/SUF</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>„Höchst unglücklich“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1034d7901e76113b464fc1/9375ec4c9372d3a499e94709d233d90d/ci23x11-w1200/dpa-com-261202-935-1781844-jpg">
+        <media:credit scheme="urn:ebu">Robert Michael/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1034d7901e76113b464fc1/9375ec4c9372d3a499e94709d233d90d/ci23x11-w1200/dpa-com-261202-935-1781844-jpg" />
+      </media:content>
+      <media:keywords>Polizeigewerkschaften (ks), SG Dynamo Dresden</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:35:31.436Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Immer wieder Luftabwehrfeuer auch im Zentrum“ – Drohne stürzt vor deutscher Botschaft in Kiew ab</title>
+      <link>https://www.welt.de/politik/ausland/video6b10364dafcf6e398431d12a/christoph-wanner-immer-wieder-luftabwehrfeuer-auch-im-zentrum-drohne-stuerzt-vor-deutscher-botschaft-in-kiew-ab.html</link>
+      <description>Bei russischen Angriffen auf Kiew sind mehrere Menschen getötet worden. Unweit der deutschen Botschaft schlagen offenbar Trümmer einer abgeschossenen Drohne ein. Christoph Wanner berichtet aus der ukrainischen Hauptstadt.</description>
+      <category>Ausland</category>
+      <pubDate>Wed, 02 Dec 2026 15:31:31 GMT</pubDate>
+      <guid isPermaLink="false">6b10364dafcf6e398431d12a</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Christoph Wanner</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="136" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/exq5hfzvqp1e/rendition/1e73d415-0085-4088-90b3-7e668f23dd19/file-v720p.mp4" />
+        <media:content duration="136" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/exq5hfzvqp1e/rendition/d516cbde-2651-45f6-b7ac-2ebb53005d0e/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b10364dafcf6e398431d12a/a5b6b19502554cffc6de5b2b7d6a3e91-master/ci16x9-w1200/dpa-com-261202-936-163067-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b10364dafcf6e398431d12a/a5b6b19502554cffc6de5b2b7d6a3e91-master/ci16x9-w1200/dpa-com-261202-936-163067-jpg" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T15:41:41.106Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Die 20-Prozent-Formel – das sind die 7 Gesetze des Reichtums</title>
+      <link>https://www.welt.de/finanzen/plus6b0fe1f11d165dda82ed9b14/warren-buffett-die-20-prozent-formel-das-sind-die-7-gesetze-des-reichtums.html</link>
+      <description>Warren Buffett ist tot, aber seine Ideen leben. Mit fast 20 Prozent Rendite pro Jahr machte der größte Investor aller Zeiten Tausende Aktionäre zu Millionären. Sein wertvollstes Vermächtnis aber sind sieben verblüffend einfache Prinzipien.</description>
+      <category>Geld</category>
+      <pubDate>Wed, 02 Dec 2026 15:30:18 GMT</pubDate>
+      <guid isPermaLink="false">6b0fe1f11d165dda82ed9b14</guid>
+      <dc:creator>Daniel Eckert</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Warren Buffetts Vermächtnis</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0fe1f11d165dda82ed9b14/ad959110207e662d4574a63320975eb2/ci23x11-w1200/dwosb-wi-warrenbuffett-js-jpg">
+        <media:credit scheme="urn:ebu">Lucas Jackson/REUTERS; Montage: Infografik WELT</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b0fe1f11d165dda82ed9b14/ad959110207e662d4574a63320975eb2/ci23x11-w1200/dwosb-wi-warrenbuffett-js-jpg" />
+      </media:content>
+      <media:keywords>cntnt-prsntng-altersvorsorgedepot, Berkshire Hathaway, Buffett, Warren, Aktien, KC_Finanzen, Aktien, Eckert-Daniel</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:32:51.996Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Die klaffende Lücke im deutschen Vorposten gegen Putin</title>
+      <link>https://www.welt.de/politik/deutschland/plus6b0ee57039eb86163fa31e7c/bundeswehr-brigade-litauen-die-klaffende-luecke-im-deutschen-vorposten-gegen-putin.html</link>
+      <description>Verteidigungsminister Pistorius besucht sein Prestigeprojekt, die in Litauen stationierte Bundeswehr-Brigade. Doch dabei wird klar: In einer entscheidenden Hinsicht ist man gegen einen Angriff Russlands noch nicht gewappnet.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 15:23:10 GMT</pubDate>
+      <guid isPermaLink="false">6b0ee57039eb86163fa31e7c</guid>
+      <dc:creator>Rixa Fürsen</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Bundeswehr-Brigade „Litauen“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0ee57039eb86163fa31e7c/2097facc2ec1c0a767a3fab31b4f49ea/ci23x11-w1200/dpa-com-261202-936-162729-jpg">
+        <media:credit scheme="urn:ebu">Michael Kappeler/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b0ee57039eb86163fa31e7c/2097facc2ec1c0a767a3fab31b4f49ea/ci23x11-w1200/dpa-com-261202-936-162729-jpg" />
+      </media:content>
+      <media:keywords>Baltikum, North Atlantic Treaty Organization (NATO), Nato (ks), Pistorius, Boris, Russland-Ukraine-Krieg (24.2.2022), Bundeswehr, Litauen</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:23:58.676Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Wahnsinn, dass die Pkw-Zahlen selbst in den urbanen Zentren weiter steigen“</title>
+      <link>https://www.welt.de/politik/deutschland/article6b0ffea32b2d12c57f5d7607/verkehrswende-wahnsinn-dass-die-pkw-zahlen-selbst-in-den-urbanen-zentren-weiter-steigen.html</link>
+      <description>Was tun gegen zugeparkte Straßen? Der Deutsche Städtetag will die Zahl der Autos in den Zentren verringern. Von Linken und Grünen kommen ähnliche Ideen.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 15:18:09 GMT</pubDate>
+      <guid isPermaLink="false">6b0ffea32b2d12c57f5d7607</guid>
+      <dc:creator />
+      <dc:source>kad mit AFP</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>„Verkehrswende“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0ffea32b2d12c57f5d7607/c8055465adb1026c436146f03be518f1-master/ci23x11-w1200/456677344-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/imageBROKER/Stefan Ziese</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b0ffea32b2d12c57f5d7607/c8055465adb1026c436146f03be518f1-master/ci23x11-w1200/456677344-jpg" />
+      </media:content>
+      <media:keywords>Verkehr (ks), Verkehrspolitik (ks), Mobilität, Bündnis 90/Die Grünen, Berlin, Die Linke, Autofahrer (ks), Öffentlicher Personennahverkehr (ÖPNV) (ks), Parkplätze (ks)</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:19:55.503Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Brüder wegen Mordes zu lebenslanger Haft verurteilt</title>
+      <link>https://www.welt.de/vermischtes/kriminalitaet/article6b10301d901e76113b464f2f/berlin-fall-von-blutrache-brueder-wegen-mordes-zu-lebenslanger-haft-verurteilt.html</link>
+      <description>Ein Vater wartet morgens in seinem Lieferwagen auf seinen Sohn. Plötzlich fallen mindestens 14 Schüsse aus zwei Pistolen. Hinter dem tödlichen Angriff steckt nach Überzeugung des Gerichts ein Racheplan.</description>
+      <category>Kriminalität</category>
+      <pubDate>Wed, 02 Dec 2026 15:10:36 GMT</pubDate>
+      <guid isPermaLink="false">6b10301d901e76113b464f2f</guid>
+      <dc:creator />
+      <dc:source>AFP/coh</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Fall von „Blutrache“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b10301d901e76113b464f2f/562bdea426ee0215387cbae989978af1/ci23x11-w1200/dpa-com-261130-935-1775901-jpg">
+        <media:thumbnail url="https://images.welt.de/6b10301d901e76113b464f2f/562bdea426ee0215387cbae989978af1/ci23x11-w1200/dpa-com-261130-935-1775901-jpg" />
+      </media:content>
+      <media:keywords>Mord (ks), Berlin, Newsteam, Mord, Totschlag, newsos-import-welt</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:15:09.984Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Die Bullen sind Schweine“ – Deutsche „Gen Z“-Krawalltouristen in Albanien festgenommen</title>
+      <link>https://www.welt.de/politik/deutschland/article6b1001ac2b2d12c57f5d7d54/ausschreitungen-die-bullen-sind-schweine-deutsche-gen-z-krawalltouristen-in-albanien-festgenommen.html</link>
+      <description>Ein deutscher Social-Media-Kanal dokumentiert Ausschreitungen in Marseille und Tirana. Jetzt endete die Reise für die zwei jungen mutmaßlichen Betreiber mit einer Festnahme – und dem Fund von Molotowcocktails.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 14:59:04 GMT</pubDate>
+      <guid isPermaLink="false">6b1001ac2b2d12c57f5d7d54</guid>
+      <dc:creator />
+      <dc:source>lep</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Ausschreitungen</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1001ac2b2d12c57f5d7d54/5c1ad10fa7916e37e8cf327bdd4f397d/ci23x11-w1200/bildschirmfoto-2026-12-02-um-12-35-13-png">
+        <media:credit scheme="urn:ebu">Screenshot via Instagram/WELT</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1001ac2b2d12c57f5d7d54/5c1ad10fa7916e37e8cf327bdd4f397d/ci23x11-w1200/bildschirmfoto-2026-12-02-um-12-35-13-png" />
+      </media:content>
+      <media:keywords>Ausschreitungen (ks), Instagram, Krawalle (ks), Albanien, Linksextremismus (ks), Investigation, Social Media (ks)</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:51:41.870Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Russische Drohne stürzt vor deutscher Botschaft in Kiew ab – Selenskyj spricht von „Terror“</title>
+      <link>https://www.welt.de/politik/ausland/article6b102fffafcf6e398431d03f/ukraine-krieg-russische-drohne-stuerzt-vor-deutscher-botschaft-in-kiew-ab-selenskyj-spricht-von-terror.html</link>
+      <description>Russland überzieht die Ukraine mit schweren Angriffen. Eine russische Drohne geht nahe der deutschen Botschaft in Kiew nieder, die Explosion lässt Fensterscheiben bersten.</description>
+      <category>Ausland</category>
+      <pubDate>Wed, 02 Dec 2026 14:55:26 GMT</pubDate>
+      <guid isPermaLink="false">6b102fffafcf6e398431d03f</guid>
+      <dc:creator />
+      <dc:source>dpa/ll/coh</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Ukraine-Krieg</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="136" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/exq5hfzvqp1e/rendition/1e73d415-0085-4088-90b3-7e668f23dd19/file-v720p.mp4" />
+        <media:content duration="136" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/exq5hfzvqp1e/rendition/d516cbde-2651-45f6-b7ac-2ebb53005d0e/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b102fffafcf6e398431d03f/3375e6af437999385d9160e99d3f60fd/ci23x11-w1200/2026-12-02t152532z-1142599850-rc2rzoap1sh9-rtrmadp-3-ukraine-crisis-attack-kyiv-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b102fffafcf6e398431d03f/3375e6af437999385d9160e99d3f60fd/ci23x11-w1200/2026-12-02t152532z-1142599850-rc2rzoap1sh9-rtrmadp-3-ukraine-crisis-attack-kyiv-jpg" />
+      </media:content>
+      <media:keywords>Newsteam, Russland-Ukraine-Krieg (24.2.2022), newsos-import-welt, Explosionen, Kiew</media:keywords>
+      <dcterms:lastModified>2026-12-02T16:43:25.302Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Es reicht“ – Brandenburger Minister fordert Umzug der Regierungsflugzeuge nach Berlin</title>
+      <link>https://www.welt.de/politik/deutschland/article6b1029a6901e76113b464e50/brandenburger-minister-fordert-umzug-der-regierungsflugzeuge-nach-berlin-es-reicht.html</link>
+      <description>Die Regierungsflieger stehen in Köln/Bonn – um Politiker aufzunehmen, müssen sie jedes Mal nach Berlin fliegen. Brandenburgs Verkehrsminister Crumbach kritisiert das scharf.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 14:55:03 GMT</pubDate>
+      <guid isPermaLink="false">6b1029a6901e76113b464e50</guid>
+      <dc:creator />
+      <dc:source>dpa/coh</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Leerflüge</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1029a6901e76113b464e50/bf9e96a4917a69cbd633e5b1a7151df6-master/ci23x11-w1200/dpa-com-261202-935-1782084-jpg">
+        <media:credit scheme="urn:ebu">Jens Kalaene/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1029a6901e76113b464e50/bf9e96a4917a69cbd633e5b1a7151df6-master/ci23x11-w1200/dpa-com-261202-935-1782084-jpg" />
+      </media:content>
+      <media:keywords>Flughafen Köln/Bonn, Brandenburg, Newsteam, newsos-import-welt, Flugzeuge, Flugbereitschaft, Bundeswehr</media:keywords>
+      <dcterms:lastModified>2026-12-02T15:00:41.521Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Bahnschranken-Ärger – Staatsanwaltschaft verhängt hohe Geldstrafen gegen Stars wie Pogacar</title>
+      <link>https://www.welt.de/sport/article6b1026e6901e76113b464dab/radsport-schranken-aerger-staatsanwalt-verhaengt-gegen-stars-wie-pogacar-hohe-strafen.html</link>
+      <description>Bei der Flandern-Rundfahrt im April missachten Dutzende Radprofis die Verkehrsregeln. Unter den Sündern sind die Ausnahmefahrer Pogacar und Evenepoel. Sie bekamen nun unangenehme Post aus Belgien.</description>
+      <category>Sport</category>
+      <pubDate>Wed, 02 Dec 2026 14:47:41 GMT</pubDate>
+      <guid isPermaLink="false">6b1026e6901e76113b464dab</guid>
+      <dc:creator />
+      <dc:source>pk/dpa</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Flandern-Rundfahrt</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1026e6901e76113b464dab/903fa3cfcc002a567526190fb09a5b8a/ci23x11-w1200/585797576-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dpa/Belga/David Pintens</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1026e6901e76113b464dab/903fa3cfcc002a567526190fb09a5b8a/ci23x11-w1200/585797576-jpg" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T14:48:42.611Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Von der ‚Heimattreuen Deutschen Jugend‘ in die Staatskanzlei“</title>
+      <link>https://www.welt.de/politik/deutschland/video6b102392afcf6e398431ce68/sachsen-anhalt-peter-kurth-und-felix-willer-koennten-ministerposten-in-einer-moeglichen-afd-regierung-unter-ulrich-siegmund-uebernehmen.html</link>
+      <description>Noch ist Ulrich Siegmund nicht zum Ministerpräsidenten von Sachsen-Anhalt gewählt, doch mögliche Personalien sorgen bereits für Diskussionen. Politico-Reporterin Pauline von Pezold berichtet über Verbindungen in die rechtsextreme Szene.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 14:47:11 GMT</pubDate>
+      <guid isPermaLink="false">6b102392afcf6e398431ce68</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Mögliche AfD-Minister</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="315" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/o9t56z6rjgii/rendition/30ed51f7-321c-40d0-a61f-39e69713dca5/file-v720p.mp4" />
+        <media:content duration="315" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/o9t56z6rjgii/rendition/917d627a-d293-455a-85b8-8ee25e8c4d70/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b102392afcf6e398431ce68/7c0d016ca9fe88060a82e82151879db9-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-15-37-18-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b102392afcf6e398431ce68/7c0d016ca9fe88060a82e82151879db9-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-15-37-18-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T15:06:44.499Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Manche Opfer überwiesen den nigerianischen Kriminellen Millionen oder gaben ihre Häuser auf</title>
+      <link>https://www.welt.de/politik/deutschland/plus6b1021c5afcf6e398431ce17/liebesbetrug-masche-manche-opfer-ueberwiesen-den-nigerianischen-kriminellen-millionen-oder-gaben-ihre-haeuser-auf.html</link>
+      <description>Mit vorgetäuschter Liebe erbeutete die kriminelle nigerianische Bande Black Axe Millionenbeträge von Frauen. Jetzt geben die Ermittler Details zu dem Netzwerk bekannt, das auf bemerkenswerte Weise funktionierte.</description>
+      <category>Deutschland</category>
+      <pubDate>Wed, 02 Dec 2026 14:42:43 GMT</pubDate>
+      <guid isPermaLink="false">6b1021c5afcf6e398431ce17</guid>
+      <dc:creator>Christoph Lemmer</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Liebesbetrug-Masche</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b1021c5afcf6e398431ce17/6f2a218484c7fbc3340aacaebc1d91ef-master/ci23x11-w1200/517811873-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dpa/Peter Kneffel</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b1021c5afcf6e398431ce17/6f2a218484c7fbc3340aacaebc1d91ef-master/ci23x11-w1200/517811873-jpg" />
+      </media:content>
+      <media:keywords>Strafprozesse (ks), Organisierte Kriminalität, Nigeria-Mafia, Romance Scamming, Betrug, Bayern, Nigeria</media:keywords>
+      <dcterms:lastModified>2026-12-02T14:47:13.759Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Man kann einiges lernen“ – Daniel Eckert über das Erfolgsgeheimnis der Börsenlegende</title>
+      <link>https://www.welt.de/wirtschaft/video6b101b4f406e8c051a3bd1ed/warren-buffett-ist-tot-daniel-eckert-ueber-das-erfolgsgeheimnis-der-boersenlegende.html</link>
+      <description>Er galt als Orakel von Omaha und wurde mit seinen Investments zum Milliardär. Nach dem Tod von Warren Buffett blickt WELT-Finanzredakteur Daniel Eckert auf sein Lebenswerk und die besondere Philosophie hinter seinem Erfolg.</description>
+      <category>Wirtschaft</category>
+      <pubDate>Wed, 02 Dec 2026 14:32:36 GMT</pubDate>
+      <guid isPermaLink="false">6b101b4f406e8c051a3bd1ed</guid>
+      <dc:creator />
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Warren Buffett</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="196" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/ijc8hiegpv3k/rendition/fd0259aa-72ed-4f01-a787-dd47c06ff1d6/file-v720p.mp4" />
+        <media:content duration="196" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/ijc8hiegpv3k/rendition/44555e42-bcb7-4fc6-b3d8-2138781f316c/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b101b4f406e8c051a3bd1ed/3b1e169eefcf875b6e1b7e8cece2eba5-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-15-29-27-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b101b4f406e8c051a3bd1ed/3b1e169eefcf875b6e1b7e8cece2eba5-master/ci16x9-w1200/bildschirmfoto-2026-12-02-um-15-29-27-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-02T15:01:29.983Z</dcterms:lastModified>
+    </item>
+  </channel>
+</rss>

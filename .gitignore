@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+# APKs stay local
+releases/*.apk
+releases/*.idsig
+# signing key and passwords: never commit, keep a backup
+keystore/
+keystore.properties

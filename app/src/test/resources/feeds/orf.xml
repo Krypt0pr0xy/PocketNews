@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+  xmlns:orfon="http://rss.orf.at/1.0/"
+  xmlns="http://purl.org/rss/1.0/"
+>
+<channel rdf:about="https://orf.at/">
+   <title>news.ORF.at</title>
+   <link>https://orf.at/</link>
+   <dc:date>2026-12-02T18:21:31+01:00</dc:date>
+      <description>Die aktuellsten Nachrichten auf einen Blick - aus Österreich und der ganzen Welt. In Text, Bild und Video.</description>
+   <dc:publisher>ORF Österreichischer Rundfunk, Wien</dc:publisher>
+   <dc:creator>ORF Online und Teletext GmbH &amp; Co KG</dc:creator>
+   <dc:language>de</dc:language>
+   <dc:rights>Copyright &#169; 2026 ORF Online und Teletext GmbH &amp; Co KG</dc:rights>
+   <sy:updatePeriod>hourly</sy:updatePeriod>
+   <sy:updateFrequency>2</sy:updateFrequency>
+   <sy:updateBase>2000-01-01T00:00:00Z</sy:updateBase>
+   <orfon:site>news.ORF.at</orfon:site>
+
+
+
+   <items>
+      <rdf:Seq>
+         <rdf:li rdf:resource="https://orf.at/stories/3449922/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449916/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449879/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449917/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449915/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3448760/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449904/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449896/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449882/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449886/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449892/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449891/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449888/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449884/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449880/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449878/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449877/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449875/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449873/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449872/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449870/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449868/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449867/" />
+
+   <rdf:li rdf:resource="https://orf.at/stories/3449866/" />
+
+
+      </rdf:Seq>
+   </items>
+</channel>
+<item rdf:about="https://orf.at/stories/3449922/">
+   <title>Trump zu G-20-Treffen: „Russland wird kommen“</title>
+   
+   <link>https://orf.at/stories/3449922/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T18:21:31+01:00</dc:date>
+
+   <orfon:usid>news:3449922</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449916/">
+   <title>Maceo Parker ist tot</title>
+   <description>Der legendäre Funk-Saxofonist Maceo Parker ist tot. Er starb mit 83 Jahren, wie am Mittwoch auf seiner offiziellen Facebook-Seite vermeldet wurde. Er prägte den Funk mit James Brown, Parliament-Funkadelic und Prince.</description>
+   <link>https://orf.at/stories/3449916/</link>
+   <dc:subject>Kultur</dc:subject>
+   <dc:date>2026-12-02T17:38:22+01:00</dc:date>
+
+   <orfon:usid>news:3449916</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:KulturUndFreizeit/Musik" />
+   <orfon:storyType rdf:resource="urn:orfon:type:story" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449879/">
+   <title>Ein Multimilliardär als Gegenentwurf zu Musk</title>
+   <description>Er war einer der erfolgreichsten Investoren der Welt: Warren Buffett. Aber statt auf Luxus setzte der Multimilliardär auf Wohltätigkeit und stand als Gegenentwurf zum Kapitalismus vom Schlage eines Elon Musk. Familie, Weggefährten und führende Vertreter aus Wirtschaft und Technologie würdigten Buffett, der am Dienstag im Alter von 96 Jahren verstarb, als scharfsinnigen Unternehmer und außergewöhnlichen Menschen.</description>
+   <link>https://orf.at/stories/3449879/</link>
+   <dc:subject>Wirtschaft</dc:subject>
+   <dc:date>2026-12-02T17:06:31+01:00</dc:date>
+
+   <orfon:usid>news:3449879</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Wirtschaft/Wirtschaftspolitik" />
+   <orfon:storyType rdf:resource="urn:orfon:type:story" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449917/">
+   <title>Russische Drohne schlug neben deutscher Botschaft in Kiew ein</title>
+   
+   <link>https://orf.at/stories/3449917/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T16:22:25+01:00</dc:date>
+
+   <orfon:usid>news:3449917</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449915/">
+   <title>Funk-Saxofonist Maceo Parker gestorben</title>
+   
+   <link>https://orf.at/stories/3449915/</link>
+   <dc:subject>Kultur</dc:subject>
+   <dc:date>2026-12-02T15:38:26+01:00</dc:date>
+
+   <orfon:usid>news:3449915</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:KulturUndFreizeit/Musik" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3448760/">
+   <title>Auf Wahrheitssuche mit Betrügerin Holmes</title>
+   <description>Bis auf den letzten Platz gefüllte Kinosäle, Rezensionen voller Lob, Memes in sozialen Netzwerken: Um „You Can See Everything“ ist ein globaler Hype entstanden, wie er bei einer Dokumentation kaum je vorkommt. Im Zentrum steht die verurteilte Silicon-Valley-Unternehmerin Elizabeth Holmes – und eine Wahrheitssuche, die keine Auflösung kennt.</description>
+   <link>https://orf.at/stories/3448760/</link>
+   <dc:subject>Kultur</dc:subject>
+   <dc:date>2026-12-02T14:43:53+01:00</dc:date>
+
+   <orfon:usid>news:3448760</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:KulturUndFreizeit/FilmUndKino" />
+   <orfon:storyType rdf:resource="urn:orfon:type:story" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449904/">
+   <title>Magyar kündigt „ungarischen Deal“ für Investitionen an</title>
+   
+   <link>https://orf.at/stories/3449904/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T14:43:05+01:00</dc:date>
+
+   <orfon:usid>news:3449904</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449896/">
+   <title>Pensionssystem: Uneinigkeit über Maßnahmen</title>
+   
+   <link>https://orf.at/stories/3449896/</link>
+   <dc:subject>Inland</dc:subject>
+   <dc:date>2026-12-02T13:14:21+01:00</dc:date>
+
+   <orfon:usid>news:3449896</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikInland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449882/">
+   <title>Ministerrat beschließt Klimagesetz</title>
+   <description>Die Regierung hat am Mittwoch im Ministerrat das lange erwartete Klimagesetz beschlossen und im Parlament eingebracht. Klima- und Umweltminister Norbert Totschnig (ÖVP) sprach von einem „pragmatischen und praxistauglichen“ Gesetz für eine Klima- und Umweltpolitik, die auch auf wirtschaftliche Herausforderungen Rücksicht nehme. Gleichzeitig wurden eine Neuregelung der Umweltverträglichkeitsprüfung (UVP) sowie ein Gesetz für die unterirdische Kohlenstoffspeicherung vorgestellt.</description>
+   <link>https://orf.at/stories/3449882/</link>
+   <dc:subject>Inland</dc:subject>
+   <dc:date>2026-12-02T12:54:04+01:00</dc:date>
+
+   <orfon:usid>news:3449882</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikInland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:story" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449886/">
+   <title>USA warnen vor Übergreifen auf NATO</title>
+   <description>Die USA warnen eindringlich vor einer Ausweitung des russischen Angriffskrieges gegen die Ukraine auf NATO-Gebiet. Die Gefahr einer solchen Entwicklung habe in den vergangenen Wochen und Monaten auf alarmierende Weise zugenommen, sagte US-Außenminister Marco Rubio bei einem NATO-Außenministertreffen am Mittwoch in Brüssel. Damit müsse man sich befassen. Die mit einer Ausdehnung des Krieges verbundenen Gefahren seien „nahezu unvorstellbar“.</description>
+   <link>https://orf.at/stories/3449886/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T12:47:27+01:00</dc:date>
+
+   <orfon:usid>news:3449886</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:story" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449892/">
+   <title>Israels Militär reißt sechs Siedlungen im Westjordanland ab</title>
+   
+   <link>https://orf.at/stories/3449892/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T12:25:09+01:00</dc:date>
+
+   <orfon:usid>news:3449892</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449891/">
+   <title>Verbesserungen für Behinderte: Irritation über Kritik aus OÖ</title>
+   
+   <link>https://orf.at/stories/3449891/</link>
+   <dc:subject>Inland</dc:subject>
+   <dc:date>2026-12-02T12:13:59+01:00</dc:date>
+
+   <orfon:usid>news:3449891</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikInland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449888/">
+   <title>Unwetter verschärft Not im Gazastreifen</title>
+   
+   <link>https://orf.at/stories/3449888/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T11:57:47+01:00</dc:date>
+
+   <orfon:usid>news:3449888</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449884/">
+   <title>Pentagon: China hat neue Waffe im Weltraum getestet</title>
+   
+   <link>https://orf.at/stories/3449884/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T11:32:18+01:00</dc:date>
+
+   <orfon:usid>news:3449884</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449880/">
+   <title>Ukraine meldet Tote nach Angriff auf Busbahnhof</title>
+   
+   <link>https://orf.at/stories/3449880/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T11:06:18+01:00</dc:date>
+
+   <orfon:usid>news:3449880</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449878/">
+   <title>Regierung einigt sich auf „Zukunftsdepot“</title>
+   
+   <link>https://orf.at/stories/3449878/</link>
+   <dc:subject>Inland</dc:subject>
+   <dc:date>2026-12-02T10:52:01+01:00</dc:date>
+
+   <orfon:usid>news:3449878</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikInland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449877/">
+   <title>Novelle des Luftfahrtsicherheitsgesetzes geplant</title>
+   
+   <link>https://orf.at/stories/3449877/</link>
+   <dc:subject>Inland</dc:subject>
+   <dc:date>2026-12-02T10:47:43+01:00</dc:date>
+
+   <orfon:usid>news:3449877</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikInland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449875/">
+   <title>Erneut Sabotageangriff auf Drohnenhersteller in Estland</title>
+   
+   <link>https://orf.at/stories/3449875/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T10:36:50+01:00</dc:date>
+
+   <orfon:usid>news:3449875</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449873/">
+   <title>NATO-Außenministertreffen: Rubio warnt vor Kriegsausweitung</title>
+   
+   <link>https://orf.at/stories/3449873/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T10:25:49+01:00</dc:date>
+
+   <orfon:usid>news:3449873</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449872/">
+   <title>Huthis melden saudische Angriffe auf mehrere Städte</title>
+   
+   <link>https://orf.at/stories/3449872/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T10:14:35+01:00</dc:date>
+
+   <orfon:usid>news:3449872</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449870/">
+   <title>USA: Weitere Epstein-Akten sollen veröffentlicht werden</title>
+   
+   <link>https://orf.at/stories/3449870/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T10:04:40+01:00</dc:date>
+
+   <orfon:usid>news:3449870</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449868/">
+   <title>Emirate ziehen sich aus Sudan-Vermittlergruppe zurück</title>
+   
+   <link>https://orf.at/stories/3449868/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T10:02:08+01:00</dc:date>
+
+   <orfon:usid>news:3449868</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449867/">
+   <title>Xi-Kim-Treffen: Länder wollen Beziehungen vertiefen</title>
+   
+   <link>https://orf.at/stories/3449867/</link>
+   <dc:subject>Ausland</dc:subject>
+   <dc:date>2026-12-02T09:46:24+01:00</dc:date>
+
+   <orfon:usid>news:3449867</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Politik/PolitikAusland" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+<item rdf:about="https://orf.at/stories/3449866/">
+   <title>Tanken: Preisanstieg nach Ende der alten Spritpreisbremse</title>
+   
+   <link>https://orf.at/stories/3449866/</link>
+   <dc:subject>Wirtschaft</dc:subject>
+   <dc:date>2026-12-02T09:29:23+01:00</dc:date>
+
+   <orfon:usid>news:3449866</orfon:usid>
+   <orfon:oewaCategory rdf:resource="urn:oewa:RedCont:Wirtschaft/Wirtschaftspolitik" />
+   <orfon:storyType rdf:resource="urn:orfon:type:ticker" />
+</item>
+
+
+</rdf:RDF>
+
+
