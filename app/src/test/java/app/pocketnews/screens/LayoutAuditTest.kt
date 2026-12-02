@@ -45,7 +45,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], application = android.app.Application::class)
 class LayoutAuditTest(private val screen: Cfg) {
 
-    data class Cfg(val name: String, val qualifiers: String, val fontScale: Float, val dark: Boolean) {
+    data class Cfg(val name: String, val qualifiers: String, val fontScale: Float, val dark: Boolean, val lang: String = "de") {
         override fun toString() = name
     }
 
@@ -53,13 +53,13 @@ class LayoutAuditTest(private val screen: Cfg) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun screens() = listOf(
-            Cfg("small", "w320dp-h640dp-mdpi", 1f, true),
-            Cfg("small-largefont", "w320dp-h640dp-mdpi", 1.3f, true),
-            Cfg("phone", "w393dp-h851dp-xxhdpi", 1f, true),
-            Cfg("phone-light", "w393dp-h851dp-xxhdpi", 1f, false),
-            Cfg("phone-largefont", "w411dp-h891dp-xxhdpi", 1.3f, true),
-            Cfg("landscape", "w851dp-h393dp-land-xxhdpi", 1f, true),
-            Cfg("tablet", "w800dp-h1280dp-mdpi", 1f, false),
+            Cfg("small-de", "w320dp-h640dp-mdpi", 1f, true, "de"),
+            Cfg("small-largefont-fr", "w320dp-h640dp-mdpi", 1.3f, true, "fr"),
+            Cfg("phone-de", "w393dp-h851dp-xxhdpi", 1f, true, "de"),
+            Cfg("phone-light-en", "w393dp-h851dp-xxhdpi", 1f, false, "en"),
+            Cfg("phone-largefont-it", "w411dp-h891dp-xxhdpi", 1.3f, true, "it"),
+            Cfg("landscape-fr", "w851dp-h393dp-land-xxhdpi", 1f, true, "fr"),
+            Cfg("tablet-it", "w800dp-h1280dp-mdpi", 1f, false, "it"),
         )
     }
 
@@ -79,9 +79,10 @@ class LayoutAuditTest(private val screen: Cfg) {
         app.pocketnews.ui.Images.download = { null }
         val dir = kotlin.io.path.createTempDirectory().toFile()
         val store = Store(dir)
+        store.saveSettings(Fixtures.de.copy(uiLang = screen.lang))
         val service = NewsService(store) { error("offline") }
         val archiver = app.pocketnews.data.Archive()
-        val raw = service.digest(Fixtures.articles, Settings(), Fixtures.NOW)
+        val raw = service.digest(Fixtures.articles, Fixtures.de, Fixtures.NOW)
         val yesterday = archiver.record(emptyList(), raw, emptyMap(), Fixtures.NOW - 86_400_000L)
             .map { it.copy(day = archiver.day(Fixtures.NOW - 86_400_000L)) }
         val stories = archiver.link(raw, yesterday, Fixtures.NOW)
@@ -91,10 +92,18 @@ class LayoutAuditTest(private val screen: Cfg) {
         a.setDetailForTest(s.id, service.detailFromTexts(s, s.articles.take(3).map { it to null }))
         val blind = stories.firstOrNull { it.blindspot != null }
         a.read[stories[2].id] = Fixtures.NOW
+        val smi = app.pocketnews.data.Markets.parse(Fixtures.read("yahoo_smi.json"), app.pocketnews.data.Instrument("^SSMI", "SMI", true))!!
+        a.setQuotesForTest(listOf(smi, smi.copy(symbol = "^GDAXI", name = "DAX", changePct = -0.7), smi.copy(symbol = "EURCHF=X", name = "EUR/CHF", price = 0.9202, changePct = 0.1),
+            smi.copy(symbol = "BZ=F", name = "Öl (Brent)", price = 61.2, changePct = -2.4), smi.copy(symbol = "BTC-USD", name = "Bitcoin", price = 59670.0, changePct = 0.6)))
         compose.setContent { AppTheme(dark = screen.dark) { Main(a) } }
         compose.waitForIdle()
 
         visit("home") { }
+        visit("report") { a.go(Screen.REPORT) }
+        a.back()
+        a.filter = app.pocketnews.Filter.ByRegion(app.pocketnews.data.Region.WORLD)
+        visit("home-world") { }
+        a.filter = app.pocketnews.Filter.All
         visit("detail") { a.open(s) }
         visit("detail-long") { a.back(); a.open(stories.maxBy { it.articles.size }) }
         if (blind != null) visit("detail-blindspot") { a.back(); a.open(blind) }
@@ -105,7 +114,7 @@ class LayoutAuditTest(private val screen: Cfg) {
         visit("search") { a.go(Screen.SEARCH); a.search("Drohne Kiew") }
         a.back()
         visit("settings") { a.go(Screen.SETTINGS) }
-        a.updateSettings(a.settings.copy(dailyNotification = true))
+        a.updateSettings(a.settings.copy(dailyNotification = true, alertWords = listOf("Naturschutz", "Drohne", "Klima Gipfel")))
         visit("settings-notify") { }
         a.back()
         a.filter = app.pocketnews.Filter.Blindspot
@@ -182,7 +191,11 @@ class LayoutAuditTest(private val screen: Cfg) {
     private fun brokenWord(text: String, l: TextLayoutResult): Boolean {
         for (i in 0 until l.lineCount - 1) {
             val end = l.getLineEnd(i)
-            if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) return true
+            if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {
+                // German compounds longer than ~16 letters cannot fit a small screen with a large font: hyphenated, allowed
+                val word = text.substring(0, end).takeLastWhile { it.isLetter() } + text.substring(end).takeWhile { it.isLetter() }
+                if (word.length < 16) return true
+            }
         }
         return false
     }

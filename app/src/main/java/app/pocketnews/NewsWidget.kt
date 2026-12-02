@@ -43,8 +43,11 @@ class NewsWidget : AppWidgetProvider() {
         }
 
         private fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
-            val (items, at) = Store(context.filesDir).loadWidget()
+            val store = Store(context.filesDir)
+            I18n.lang = store.loadSettings().lang
+            val (items, at) = store.loadWidget()
             val v = RemoteViews(context.packageName, R.layout.widget_news)
+            v.setTextViewText(R.id.w_title, "PocketNews · " + tr("Top-News"))
             v.setTextViewText(R.id.w_time, if (at == 0L) "" else SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date(at)))
             v.setOnClickPendingIntent(R.id.widget_root, openIntent(context, null, 0))
             for ((i, row) in ROWS.withIndex()) {
@@ -55,7 +58,7 @@ class NewsWidget : AppWidgetProvider() {
                         v.setTextViewText(row, "${i + 1}  ${item.title}")
                         v.setOnClickPendingIntent(row, openIntent(context, item.id, i + 1))
                     }
-                    i == 0 -> { v.setViewVisibility(row, View.VISIBLE); v.setTextViewText(row, context.getString(R.string.widget_empty)) }
+                    i == 0 -> { v.setViewVisibility(row, View.VISIBLE); v.setTextViewText(row, tr("App öffnen, um News zu laden")) }
                     else -> v.setViewVisibility(row, View.GONE)
                 }
             }

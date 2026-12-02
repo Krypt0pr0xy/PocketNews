@@ -3,7 +3,7 @@ package app.pocketnews.algo
 import app.pocketnews.data.Article
 import app.pocketnews.data.Category
 import app.pocketnews.data.Leaning
-import app.pocketnews.data.SourceRegion
+import app.pocketnews.data.Country
 import app.pocketnews.data.Sources
 import app.pocketnews.data.Story
 
@@ -24,6 +24,8 @@ class Digest(
     private val maxAgeHours: Int = 36,
     private val joinThreshold: Double = 0.30,
     private val mergeThreshold: Double = 0.42,
+    /** the reader's country: decides HOME/WORLD and the home ranking */
+    private val home: Country = Country.CH,
 ) {
     private class Doc(val a: Article, val terms: List<String>, var v: Vec = Vec.EMPTY, val lang: String)
     private class Cluster(val docs: MutableList<Doc>, var sum: HashMap<String, Double>) {
@@ -64,9 +66,10 @@ class Digest(
             val u = a.url.substringBefore('?').substringBefore('#').trimEnd('/')
             val tk = a.sourceId + "|" + Classifier.fold(a.title)
             if (!seenUrl.add(u) || !seenTitle.add(tk)) continue
-            val terms = Text.terms(a.title).let { it + it } + Text.terms(a.teaser).take(60)
+            val lang = Sources.lang(a.sourceId)
+            val terms = Text.terms(a.title, lang).let { it + it } + Text.terms(a.teaser, lang).take(60)
             if (terms.size < 3) continue
-            out += Doc(a, terms, lang = Sources.get(a.sourceId)?.lang ?: "de")
+            out += Doc(a, terms, lang = lang)
         }
         return out
     }
@@ -120,11 +123,45 @@ class Digest(
             }
             alive.removeAll(removed)
         }
-        return alive
+        return crossLanguage(alive)
     }
+
+    /**
+     * Same event in two languages (Swiss readers with German + French sources): texts share no vocabulary but
+     * names. Clusters of different languages are merged when they share at least 3 names, 2 of them specific.
+     */
+    private fun crossLanguage(clusters: MutableList<Cluster>): MutableList<Cluster> {
+        if (clusters.map { it.docs[0].lang }.distinct().size < 2) return clusters
+        fun names(c: Cluster): Set<String> = c.docs.flatMap { d ->
+            NAME.findAll(d.a.title + " " + d.a.teaser).map { Text.fold(it.value) }.filter { it.length >= 3 && it !in Text.stop(d.lang) }.toList()
+        }.toSet()
+        val big = clusters.filter { it.docs.map { d -> d.a.sourceId }.distinct().size >= 2 }.sortedByDescending { it.docs.size }
+        val nameSets = big.associateWith { names(it) }
+        val removed = HashSet<Cluster>()
+        for (i in big.indices) {
+            val a = big[i]
+            if (a in removed) continue
+            for (j in i + 1 until big.size) {
+                val b = big[j]
+                if (b in removed || b.docs[0].lang == a.docs[0].lang) continue
+                val shared = nameSets[a]!!.intersect(nameSets[b]!!)
+                val ta = a.docs.maxOf { it.a.published }
+                val tb = b.docs.maxOf { it.a.published }
+                if (shared.size >= 3 && shared.count { it !in GlobalSignal.GENERIC } >= 2 && kotlin.math.abs(ta - tb) < 36 * 3_600_000L) {
+                    a.docs += b.docs   // centroid stays the one of the bigger cluster (its language)
+                    removed += b
+                }
+            }
+        }
+        clusters.removeAll(removed)
+        return clusters
+    }
+
+    private val NAME = Regex("\\b\\p{Lu}[\\p{L}'’\\-]{2,}")
 
     // ---------- 4. story ----------
     private fun toStory(docs: List<Doc>, centroid: Vec): Story {
+        val lang = docs.groupingBy { it.lang }.eachCount().maxBy { it.value }.key
         // order: closest to the centroid first, one article per source before repeats
         val ordered = docs.sortedByDescending { it.v.dot(centroid) }
         val firstPerSource = ordered.distinctBy { it.a.sourceId }
@@ -136,18 +173,26 @@ class Digest(
         val spread = if (leanVals.isEmpty()) null else leanVals.min() to leanVals.max()
 
         val category = Classifier.category(articles)
-        val region = Classifier.region(articles)
+        val region = Classifier.region(articles, home)
         val newest = articles.maxOf { if (it.published == 0L) now else it.published }
 
         // one vote per editorial group (Tamedia papers print the same article)
         val groups = sources.groupBy { it.group }.values.map { g -> g.first() }
-        val weight = groups.sumOf { if (it.region == SourceRegion.CH) 1.0 else 0.8 }.let { if (groups.size == 1) it * 0.6 else it }
+        val weight = groups.sumOf { if (it.country == home) 1.0 else 0.8 }.let { if (groups.size == 1) it * 0.6 else it }
         val ageH = ((now - newest).coerceAtLeast(0)) / 3_600_000.0
         val fresh = 1.0 / (1.0 + ageH / 14.0)
         val topic = when (category) { Category.SPORT -> 0.6; Category.PANORAMA -> 0.7; Category.CULTURE -> 0.8; else -> 1.0 }
         // Swiss stories have fewer possible sources than world news covered by DE/AT media as well
-        val home = if (region == app.pocketnews.data.Region.CH) 1.3 else 1.0
-        val score = home * (weight + 0.1 * (articles.size - groups.size).coerceAtMost(5)) * fresh * topic
+        val homeBoost = if (region == app.pocketnews.data.Region.HOME) 1.3 else 1.0
+        val score = homeBoost * (weight + 0.1 * (articles.size - groups.size).coerceAtMost(5)) * fresh * topic
+        // importance for Switzerland: how many Swiss newsrooms cover it (foreign media count little)
+        val chGroups = groups.count { it.country == home }
+        val swissScore = (chGroups + 0.25 * (groups.size - chGroups)).let { if (groups.size == 1) it * 0.6 else it } *
+            (if (region == app.pocketnews.data.Region.HOME) 1.2 else 1.0) * fresh * topic
+        // importance worldwide: newsrooms in several countries; English media are added later by GlobalSignal
+        val countries = sources.map { it.country }.distinct().size
+        val globalScore = (groups.size * 0.6 + (countries - 1) * 1.0).let { if (groups.size == 1) it * 0.6 else it } *
+            (if (region == app.pocketnews.data.Region.WORLD) 1.0 else 0.7) * fresh * topic
 
         // blind spot: a hard-news story covered by at least 4 independent groups, all on one side or the centre,
         // at least 2 clearly on that side (soft news like culture or sport is not a political blind spot)
@@ -161,7 +206,7 @@ class Digest(
         val oldest = articles.minBy { if (it.published == 0L) now else it.published }
         return Story(
             id = Integer.toHexString(oldest.url.substringBefore('?').hashCode()),
-            shortTitle = ShortTitle.of(articles.map { it.title }, centroid),
+            shortTitle = ShortTitle.of(articles.filter { Sources.lang(it.sourceId) == lang }.map { it.title }.ifEmpty { articles.map { it.title } }, centroid, lang),
             headline = articles.first().title,
             articles = articles,
             category = category,
@@ -169,8 +214,10 @@ class Digest(
             leaning = leaning,
             leaningSpread = spread,
             score = score,
+            swissScore = swissScore,
+            globalScore = globalScore,
             newest = newest,
-            teaserSummary = Summarizer.summarize(articles.map { Summarizer.Input(it.sourceId, it.teaser) }, centroid, maxSentences = 3, maxWords = 70),
+            teaserSummary = Summarizer.summarize(articles.filter { Sources.lang(it.sourceId) == lang }.map { Summarizer.Input(it.sourceId, it.teaser) }, centroid, maxSentences = 3, maxWords = 70),
             imageUrl = articles.firstNotNullOfOrNull { it.imageUrl },
             terms = centroid.w.entries.sortedByDescending { it.value }.take(30).associate { it.key to it.value },
             blindspot = blindspot,

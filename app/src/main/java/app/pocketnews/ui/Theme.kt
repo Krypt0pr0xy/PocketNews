@@ -66,7 +66,10 @@ fun leaningColor(l: Leaning): Color = when (l) {
 
 val BlindspotColor = Color(0xFFF4A261)
 
-fun regionColor(r: Region): Color = if (r == Region.CH) Color(0xFFE5484D) else Color(0xFF3FA2C9)
+fun regionColor(r: Region): Color = if (r == Region.HOME) Color(0xFFE5484D) else Color(0xFF3FA2C9)
+
+/** "Schweiz" / "Deutschland" … for home stories, "International" for the rest. */
+fun regionLabel(r: Region, home: app.pocketnews.data.Country): String = if (r == Region.HOME) app.pocketnews.tr(home.label) else app.pocketnews.tr("International")
 
 /** Small coloured tag ("Politik", "Schweiz", "Mitte-links"). */
 @Composable

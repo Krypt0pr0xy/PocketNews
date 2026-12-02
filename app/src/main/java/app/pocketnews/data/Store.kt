@@ -4,18 +4,61 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
+enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Hell"), DARK("Dunkel") }
+
 /** User settings. */
 data class Settings(
-    val disabledSources: Set<String> = Sources.all.filter { !it.enabledByDefault }.map { it.id }.toSet(),
+    /** sources switched on/off by the user; all others follow [Sources.defaultEnabled] */
+    val sourceOverrides: Map<String, Boolean> = emptyMap(),
+    /** null = from the phone's region */
+    val country: Country? = null,
+    /** "system", "de", "en", "fr" or "it" */
+    val uiLang: String = "system",
+    /** null = the app language (or the country's main language) */
+    val newsLangs: Set<String>? = null,
+    val theme: ThemeMode = ThemeMode.SYSTEM,
     val maxAgeHours: Int = 36,
     val dailyNotification: Boolean = false,
     val notifyHour: Int = 7,
     val hideSingleSource: Boolean = false,
     val hiddenCategories: Set<Category> = emptySet(),
     val showImages: Boolean = true,
+    /** fetch English feeds (even when not shown) to see what is reported worldwide */
+    val globalSignal: Boolean = true,
+    /** own shares for the market box, e.g. "NESN.SW, UBSG.SW" */
+    val watchlist: String = "",
+    val showMarkets: Boolean = true,
+    /** keyword alerts ("Naturschutz", "natur", "Klima Gipfel") */
+    val alertWords: List<String> = emptyList(),
 ) {
-    fun enabled(s: Source) = s.id !in disabledSources
+    /** The background check runs when the daily report or keyword alerts are on. */
+    val backgroundCheck: Boolean get() = dailyNotification || alertWords.isNotEmpty()
+
+    /** Resolved app language. */
+    val lang: String get() = uiLang.takeIf { it in LANGS } ?: systemLocale().language.takeIf { it in LANGS } ?: "en"
+
+    /** Resolved home country. */
+    val home: Country get() = country ?: Country.fromCode(systemLocale().country) ?: when (systemLocale().language) {
+        "fr" -> Country.FR; "it" -> Country.IT; "en" -> Country.US; else -> Country.CH
+    }
+
+    /** Resolved news languages. */
+    val langs: Set<String> get() = newsLangs?.takeIf { it.isNotEmpty() } ?: setOf(if (lang in home.langs) lang else home.langs.first())
+
+    fun enabled(s: Source) = sourceOverrides[s.id] ?: Sources.defaultEnabled(s, home, langs)
     val enabledSources get() = Sources.all.filter { enabled(it) }
+
+    /** Returns settings with [s] switched on/off (an override only when it differs from the default). */
+    fun withSource(s: Source, on: Boolean): Settings {
+        val def = Sources.defaultEnabled(s, home, langs)
+        return copy(sourceOverrides = if (on == def) sourceOverrides - s.id else sourceOverrides + (s.id to on))
+    }
+
+    companion object {
+        val LANGS = listOf("de", "en", "fr", "it")
+        /** Replaceable in tests. */
+        var systemLocale: () -> java.util.Locale = { java.util.Locale.getDefault() }
+    }
 }
 
 /**
@@ -30,6 +73,25 @@ class Store(private val dir: File) {
     private val archiveFile = File(dir, "archive.json")
     private val savedFile = File(dir, "saved.json")
     private val widgetFile = File(dir, "widget.json")
+    private val marketsFile = File(dir, "markets.json")
+
+    // ---------- market quotes ----------
+    fun saveQuotes(list: List<Quote>, at: Long) {
+        val arr = JSONArray()
+        for (q in list) arr.put(JSONObject().put("s", q.symbol).put("n", q.name).put("p", q.price).put("c", q.changePct)
+            .put("cur", q.currency).put("cl", JSONArray(q.closes)).put("t", q.time))
+        write(marketsFile, JSONObject().put("at", at).put("q", arr).toString())
+    }
+
+    fun loadQuotes(): Pair<List<Quote>, Long> = runCatching {
+        val o = JSONObject(marketsFile.readText())
+        val arr = o.getJSONArray("q")
+        (0 until arr.length()).map { i ->
+            val j = arr.getJSONObject(i)
+            val cl = j.getJSONArray("cl")
+            Quote(j.getString("s"), j.getString("n"), j.getDouble("p"), j.getDouble("c"), j.optString("cur"), (0 until cl.length()).map { cl.getDouble(it) }, j.optLong("t"))
+        } to o.getLong("at")
+    }.getOrElse { emptyList<Quote>() to 0L }
 
     // ---------- archive (7 days) and bookmarks ----------
     fun loadArchive(): List<ArchivedStory> = loadStories(archiveFile)
@@ -83,22 +145,37 @@ class Store(private val dir: File) {
     fun loadSettings(): Settings = runCatching {
         val o = JSONObject(settingsFile.readText())
         Settings(
-            disabledSources = o.optJSONArray("disabled")?.let { a -> (0 until a.length()).map { a.getString(it) }.toSet() } ?: Settings().disabledSources,
+            sourceOverrides = buildMap {
+                // 1.0/1.1 stored switched-off sources as a list
+                o.optJSONArray("disabled")?.let { a -> for (i in 0 until a.length()) put(a.getString(i), false) }
+                o.optJSONObject("sources")?.let { j -> for (k in j.keys()) put(k, j.getBoolean(k)) }
+            },
+            country = Country.fromCode(o.optString("country").ifEmpty { null }),
+            uiLang = o.optString("uiLang", "system"),
+            newsLangs = o.optJSONArray("newsLangs")?.let { a -> (0 until a.length()).map { a.getString(it) }.filter { it in Settings.LANGS }.toSet() }?.takeIf { it.isNotEmpty() },
+            theme = ThemeMode.entries.firstOrNull { it.name == o.optString("theme") } ?: ThemeMode.SYSTEM,
             maxAgeHours = o.optInt("maxAge", 36),
             dailyNotification = o.optBoolean("notify", false),
             notifyHour = o.optInt("notifyHour", 7),
             hideSingleSource = o.optBoolean("hideSingle", false),
             hiddenCategories = o.optJSONArray("hiddenCats")?.let { a -> (0 until a.length()).mapNotNull { i -> Category.entries.firstOrNull { it.name == a.getString(i) } }.toSet() } ?: emptySet(),
             showImages = o.optBoolean("images", true),
+            globalSignal = o.optBoolean("global", true),
+            watchlist = o.optString("watch", ""),
+            showMarkets = o.optBoolean("markets", true),
+            alertWords = o.optJSONArray("alerts")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
         )
     }.getOrElse { Settings() }
 
     fun saveSettings(s: Settings) {
         write(settingsFile, JSONObject().apply {
-            put("disabled", JSONArray(s.disabledSources.sorted()))
+            put("sources", JSONObject().apply { s.sourceOverrides.toSortedMap().forEach { (k, v) -> put(k, v) } })
+            s.country?.let { put("country", it.name) }
+            put("uiLang", s.uiLang); put("theme", s.theme.name)
+            s.newsLangs?.let { put("newsLangs", JSONArray(it.sorted())) }
             put("maxAge", s.maxAgeHours); put("notify", s.dailyNotification); put("notifyHour", s.notifyHour)
             put("hideSingle", s.hideSingleSource); put("hiddenCats", JSONArray(s.hiddenCategories.map { it.name }.sorted()))
-            put("images", s.showImages)
+            put("images", s.showImages); put("global", s.globalSignal); put("watch", s.watchlist); put("markets", s.showMarkets); put("alerts", JSONArray(s.alertWords))
         }.toString())
     }
 
@@ -144,7 +221,7 @@ object Json {
         a.getString("s"), a.getString("t"), a.optString("d"), a.getString("u"), a.optLong("p"),
         a.optString("i").ifEmpty { null }, a.optString("c").ifEmpty { null },
         a.optString("h").ifEmpty { null }?.let { n -> Category.entries.firstOrNull { it.name == n } },
-        a.optString("r").ifEmpty { null }?.let { n -> Region.entries.firstOrNull { it.name == n } },
+        a.optString("r").ifEmpty { null }?.let { Region.parse(it) },
     )
 
     fun story(s: ArchivedStory): JSONObject = JSONObject().apply {
@@ -161,7 +238,7 @@ object Json {
         val terms = o.getJSONObject("terms")
         return ArchivedStory(
             o.getString("id"), o.getString("day"), o.getLong("first"), o.getString("title"),
-            Category.valueOf(o.getString("cat")), Region.valueOf(o.getString("reg")),
+            Category.valueOf(o.getString("cat")), Region.parse(o.getString("reg")),
             (0 until sum.length()).map { sum.getString(it) },
             (0 until arts.length()).map { article(arts.getJSONObject(it)) },
             terms.keys().asSequence().associateWith { terms.getDouble(it) },

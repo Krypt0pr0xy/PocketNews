@@ -1,0 +1,330 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" version="2.0">
+  <channel>
+    <language>it-it</language>
+    <title>Repubblica.it</title>
+    <link>https://repubblica.it</link>
+    <description>Repubblica.it: Il quotidiano online in tempo reale</description>
+    <atom:link href="https://www.repubblica.it/rss/homepage/rss2.0.xml" rel="self" type="application/rss+xml"/>
+    <copyright>Copyright 2026 - GEDI Gruppo Editoriale S.p.A.</copyright>
+    <ttl>30</ttl>
+    <category domain="https://www.repubblica.it">/repubblica/economia</category>
+    <category domain="https://www.repubblica.it">/repubblica/politica</category>
+    <category domain="https://www.repubblica.it">/repubblica/cronaca</category>
+    <category domain="https://milano.repubblica.it">/rep-milano/cronaca</category>
+    <category domain="https://www.repubblica.it">/repubblica/esteri</category>
+    <category domain="https://palermo.repubblica.it">/rep-palermo/cronaca</category>
+    <category domain="https://roma.repubblica.it">/rep-roma/cronaca</category>
+    <category domain="https://www.repubblica.it">/repubblica/cultura</category>
+    <category domain="https://www.repubblica.it">/repubblica/en/europe/people</category>
+    <pubDate>Wed, 02 Dec 2026 21:32:18 +0100</pubDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:32:18 +0100</lastBuildDate>
+    <item>
+      <title>Il centro di Kiev e i bus di Kharkiv: i russi fanno strage in pieno giorno</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/news/centro_kiev_bus_kharkiv_russi_fanno_strage_pieno_giorno-425767529/</link>
+      <description><![CDATA[Almeno 24 morti: Mosca colpisce sempre di più nelle ore in cui le strade sono affollate. Un drone precipita accanto al teatro dell’Opera, vetri rotti nella vicina ambasciata tedesca]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <pubDate>Wed, 02 Dec 2026 20:03:40 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425767529</guid>
+      <dcterms:modified>2026-12-02T20:03:40Z</dcterms:modified>
+    </item>
+    <item>
+      <title>De Gennaro, vertice alla Dna. Il procuratore di Caltanissetta: “L’intesa rafforza la ricerca della verità”</title>
+      <link>https://palermo.repubblica.it/cronaca/2026/12/02/news/de_gennaro_inchiesta_vertice_direzione_nazionale_antimafia-425767397/</link>
+      <description><![CDATA[Melillo: “Impegno comune ad assicurare la completezza su indagini così delicate”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-palermo/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 19:21:52 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-palermo:425767397</guid>
+      <dcterms:modified>2026-12-02T19:21:52Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Attacchi cyber, il governo corre ai ripari: in manovra fondi per l’Agenzia e per la protezione dalle minacce ibride</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/attacchi_cyber_il_governo_corre_ai_ripari_in_manovra_fondi_all_agenzia_e_contro_le_minacce_ibride-425767249/</link>
+      <description><![CDATA[Due emendamenti alla legge di bilancio stanziano risorse per le Forze armate contro le incursioni. Le risorse anche per il rinnovo delle piattaforme informatiche e nuovi laboratori]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <pubDate>Wed, 02 Dec 2026 18:37:45 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425767249</guid>
+      <dcterms:modified>2026-12-02T18:37:45Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Rossi: “Patrimoniale? La beneficenza alla Buffett è un fenomeno Usa, qui meglio aiutare i salari”</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/patrimoniale_beneficenza_buffett_salvatore_rossi_salari-425767224/</link>
+      <description><![CDATA[Intervista all’economista ed ex dg di Bankitalia, che spiega come nel nostro Paese sia più opportuno combattere la sperequazione reddituale riformando il fisco: “Privilegiamo il lavoro a scapito del capitale”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <category domain="/repubblica/economia/da-non-perdere">da non perdere</category>
+      <pubDate>Wed, 02 Dec 2026 18:31:12 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425767224</guid>
+      <dcterms:modified>2026-12-02T18:31:12Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Primarie a Milano, Schlein spegne la fronda nel Pd e assicura: “Si faranno”</title>
+      <link>https://milano.repubblica.it/cronaca/2026/12/02/news/primarie_pd_milano_schlein_contestazione_goisis-425767166/</link>
+      <description><![CDATA[Nell’incontro tra le forze della coalizione era riemerso il fronte dei contrari ai gazebo. Oggi la segretaria ha chiuso il discorso. Prove di intesa tra i candidati più a sinistra]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-milano/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 18:09:44 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-milano:425767166</guid>
+      <dcterms:modified>2026-12-02T18:09:44Z</dcterms:modified>
+    </item>
+    <item>
+      <title>L’accademia degli orrori, spuntano altre vittime minorenni: «Siete come dei cani, ubbidite»</title>
+      <link>https://roma.repubblica.it/cronaca/2026/12/02/news/frascati_accademia_orrori_violenze_sessuali_minorenni_altre_vittime_luna_cani-425766957/</link>
+      <description><![CDATA[Sentiti i giovanissimi che sono stati portati via dalla sede di Frascati. Nell’indagine la “teoria del serpente” e le violenze sessuali dettate dall’andamento della luna]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-roma/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 16:44:30 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-roma:425766957</guid>
+      <dcterms:modified>2026-12-02T16:44:30Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Se bisogna ancora combattere per difendere la storia</title>
+      <link>https://www.repubblica.it/cultura/2026/12/02/news/se_bisogna_ancora_combattere_per_difendere_la_storia-425766920/</link>
+      <description><![CDATA[Dai libri di testo sotto accusa al progetto di una commissione ministeriale che li controlli. La nuova cancel culture della destra]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cultura">Cultura</category>
+      <pubDate>Wed, 02 Dec 2026 16:34:53 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766920</guid>
+      <dcterms:modified>2026-12-02T16:34:53Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Filosa (Stellantis): "L’Europa ha sei mesi per riscrivere le regole su auto ed emissioni"</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/auto_filosa_acea_stellantis_europa_regole_emissioni_concorrenza_cina-425766909/</link>
+      <description><![CDATA[Il manager si è insediato come nuovo presidente dell'Acea, l’associazione dei costruttori europei, e raccoglie il testimone da Ola Källenius. Punta sulla continuità e chiede decisioni rapide, anche sulla concorrenza cinese. "La mia ossessione? Portare a termine il lavoro"]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <category domain="/repubblica/esteri/dossier/lena">Lena</category>
+      <category domain="/repubblica/economia/da-non-perdere">da non perdere</category>
+      <pubDate>Wed, 02 Dec 2026 16:32:23 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766909</guid>
+      <dcterms:modified>2026-12-02T16:32:23Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Ris di Parma, le indagini fatte a Garlasco finiscono sotto la lente del Comando generale</title>
+      <link>https://milano.repubblica.it/cronaca/2026/12/02/news/ris_di_parma_garlasco_commissione_interna_indagini_responsabilita-425766881/</link>
+      <description><![CDATA[Istituita una commissione interna per verificare il rispetto delle procedure “anche al fine di individuare eventuali responsabilità”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cronaca">Cronaca</category>
+      <category domain="/rep-milano/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 16:19:56 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-milano:425766881</guid>
+      <dcterms:modified>2026-12-02T16:19:56Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Pepe (Covip): “Non ho falsificato nulla. Ma il tribunale del popolo mi ha già condannato”</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/pepe_covip_non_ho_falsificato_nulla_ma_il_tribunale_del_popolo_mi_ha_gia_condannato-425766864/</link>
+      <description><![CDATA[Il presidente risponde a Repubblica, dopo la rivelazione di essere indagato per falso in atto pubblico]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <pubDate>Wed, 02 Dec 2026 16:14:46 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766864</guid>
+      <dcterms:modified>2026-12-02T16:14:46Z</dcterms:modified>
+    </item>
+    <item>
+      <title>L’inverno senza tregua a Gaza: forti piogge, tende e ospedali allagati, edifici pericolanti</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/news/gaza_piogge_inondazioni_freddo-425766800/</link>
+      <description><![CDATA[L’organismo militare che coordina gli aiuti, ha dichiarato di aver consentito l’ingresso di 103.000 tende e di 9.400 camion carichi di forniture invernali]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <pubDate>Wed, 02 Dec 2026 15:55:32 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766800</guid>
+      <dcterms:modified>2026-12-02T15:55:32Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Garlasco, azione disciplinare contro il gup che assolse Stasi: “Danneggia i Poggi e Sempio”</title>
+      <link>https://milano.repubblica.it/cronaca/2026/12/02/news/garlasco_gup_vitelli_azione_disciplinare_assoluzione_stasi-425766309/</link>
+      <description><![CDATA[La procura generale della Cassazione sul gup Stefano Vitelli: “Spettacolarizzazione omicidio per vendere il suo libro”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cronaca">Cronaca</category>
+      <category domain="/rep-milano/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 14:08:12 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-milano:425766309</guid>
+      <dcterms:modified>2026-12-02T14:08:12Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Da Contorno a Brusca, i custodi dei segreti d’Italia: cosa fanno e dove sono i pentiti di mafia</title>
+      <link>https://www.repubblica.it/cronaca/2026/12/02/news/da_contorno_a_brusca_i_custodi_dei_segreti_d_italia_cosa_fanno_e_dove_sono_i_pentiti_di_mafia-425766178/</link>
+      <description><![CDATA[L'inchiesta di Caltanissetta e il caso De Gennaro riaccendono i riflettori sui protagonisti di Cosa nostra. Testimoni chiave che potrebbero essere richiamati a raccontare ciò che sanno sui depistaggi]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 13:27:52 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766178</guid>
+      <dcterms:modified>2026-12-02T13:27:52Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Ferie di Natale a rischio per un decreto, l'ira dei deputati. E FdI ordina: non prenotate le vacanze</title>
+      <link>https://www.repubblica.it/politica/2026/12/02/news/ferie_natale_deputati_rischio_fdi_decreto-425766131/</link>
+      <description><![CDATA[L’indicazione del ministro Ciriani e dei capigruppo di maggioranza: in aula la settimana tra il 28 e il 31 dicembre per approvare il dl Bollette. Bignami precetta i parlamentari]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/politica">Politica</category>
+      <pubDate>Wed, 02 Dec 2026 13:08:11 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766131</guid>
+      <dcterms:modified>2026-12-02T13:08:11Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Condono, fino a 16 mesi per chiudere le vecchie pratiche. Poi la sanatoria anche senza requisiti</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/manovra_ecco_il_condono_del_governo_due_anni_ai_comuni_per_chiudere_le_vecchie_pratiche-425766118/</link>
+      <description><![CDATA[Intesa nella maggioranza: i sindaci avranno due scadenze (31 ottobre 2027 e 30 aprile 2028) per smaltire le istanze pendenti, poi scatterà il silenzio-assenso]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <pubDate>Wed, 02 Dec 2026 13:07:23 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425766118</guid>
+      <dcterms:modified>2026-12-02T13:07:23Z</dcterms:modified>
+    </item>
+    <item>
+      <title>I migliori e i peggiori, ecco la classifica degli ospedali italiani</title>
+      <link>https://www.repubblica.it/cronaca/2026/12/02/news/agenas_migliori_peggiori_assistenza_ospedali_italiani-425765977/</link>
+      <description><![CDATA[L’agenzia sanitaria delle Regioni, Agenas, pubblica di dati annuali sugli esiti: la qualità aumenta, ma sono ancora troppe le strutture dove si seguono pochi casi. L’Humanitas di Milano sempre ai vertici tra i grandi policlinici, al top anche Prato]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 11:57:12 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765977</guid>
+      <dcterms:modified>2026-12-02T11:57:12Z</dcterms:modified>
+    </item>
+    <item>
+      <title>I 5 colpi che hanno reso Buffett miliardario (e i 2 flop)</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/warren_buffett_berkshire_hathaway_5_colpi_2_flop-425765895/</link>
+      <description><![CDATA[Da AmEx e Apple a Ibm, l’oracolo di Omaha ha influenzato i mercati per oltre 50 anni. Ma la sua scommessa meglio riuscita è stata la sesta]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <pubDate>Wed, 02 Dec 2026 11:29:24 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765895</guid>
+      <dcterms:modified>2026-12-02T11:29:24Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Avere trent’anni. Il bivio sui figli di Anna e Marica: “Non diventeremo madri per forza”</title>
+      <link>https://www.repubblica.it/cronaca/2026/12/02/news/anna_marica_trenta_anni_maternita-425765886/</link>
+      <description><![CDATA[Una farmacista e un’organizzatrice di eventi raccontano perché oggi la maternità non è più una scelta scontata: la realtà è sempre più complessa tra stipendi insufficienti, pressioni sociali e libertà individuale]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cronaca">Cronaca</category>
+      <category domain="/repubblica/cronaca/dossier/avere-30-anni">Avere 30 anni</category>
+      <pubDate>Wed, 02 Dec 2026 11:26:47 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765886</guid>
+      <dcterms:modified>2026-12-02T11:26:47Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Israele, blitz e arresti di soldati dopo i roghi delle chiese</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/news/cisgiordania_operazione_israeliana_contro_coloni-425765828/</link>
+      <description><![CDATA[È stata creata un’unità specifica di esercito, Shin Bet e polizia per fronteggiare le violenze dei coloni]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <pubDate>Wed, 02 Dec 2026 11:04:23 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765828</guid>
+      <dcterms:modified>2026-12-02T11:04:23Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Nordio shock: “Il sovraffollamento nelle carceri limita i suicidi”. Insorge l’opposizione</title>
+      <link>https://www.repubblica.it/politica/2026/12/02/news/nordio_frase_sovraffollamento_carceri_limita_suicidi_opposizione-425765812/</link>
+      <description><![CDATA[Il ministro della Giustizia ribadisce quanto già detto in altre occasioni. Dal Pd, Sensi: “Basta con questa macabra favola”. Il M5s: “Parole che insultano il dolore per chi si è tolto la vita”. Costa (FI): “Servono sensibilità e reponsabilità da parte di tutti”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/politica">Politica</category>
+      <pubDate>Wed, 02 Dec 2026 11:01:42 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765812</guid>
+      <dcterms:modified>2026-12-02T11:01:42Z</dcterms:modified>
+    </item>
+    <item>
+      <title>La serie putiniana che esalta la violenza di Stalin ed entusiasma Mosca</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/news/serie_tv_stalin_mosca_propaganda-425765712/</link>
+      <description><![CDATA[Toni di approvazione evidentemente sollecitati dalla propaganda del Cremlino per la fiction sul dittatore]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <pubDate>Wed, 02 Dec 2026 11:00:00 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765712</guid>
+      <dcterms:modified>2026-12-02T11:00:00Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Andrea Oriente: “Noi ventenni soli, depressi, arrabbiati. Cerchiamo una sicurezza nella distanza”</title>
+      <link>https://www.repubblica.it/cultura/2026/12/02/news/andrea_oriente_noi_ventenni_soli_depressi_arrabbiati_romanzo_esordio_la_nostra_giovinezza-425765783/</link>
+      <description><![CDATA[Con il suo romanzo d’esordio, “La nostra giovinezza”, l’autore, 24 anni, ha descritto 15 mesi trascorsi cercando un’identità in una sezione di militanti di estrema destra. Alla vigilia del suo debutto a Più libri più liberi a Roma, si racconta per la prima volta]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cultura">Cultura</category>
+      <pubDate>Wed, 02 Dec 2026 10:54:14 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765783</guid>
+      <dcterms:modified>2026-12-02T10:54:14Z</dcterms:modified>
+    </item>
+    <item>
+      <title>L’obbligo della beneficenza e otto anni per donare miliardi, cosa ha imposto Buffett ai suoi eredi</title>
+      <link>https://www.repubblica.it/economia/2026/12/02/news/warren_buffet_patrimonio_e_l_obbligo_di_vendere_tutto_in_otto_anni_ai_fgili-425765283/</link>
+      <description><![CDATA[I figli Susie, Howard e Peter Buffett creeranno una fondazione per liquidare entro il 2034 il patrimonio del padre, ma tutti e tre sono già dei giganti della filantropia]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/economia">Economia</category>
+      <pubDate>Wed, 02 Dec 2026 08:22:39 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765283</guid>
+      <dcterms:modified>2026-12-02T08:22:39Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Israele, le news. Bennett: “Non appoggerò un governo sostenuto da Lista araba unita”</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/diretta/israele_cisgiordania_iran_news_guerra_oggi-425765119/</link>
+      <description><![CDATA[In Cisgiordania Idf e polizia intervengono su 8 avamposti illegali, ma poche ore dopo i coloni tornano nelle zone sgomberate. Otto persone sono state arrestate. Parlamentari della Knesset avviano petizione all’Alta Corte per fermare l’esecuzione dei palestinesi. Allerta meteo a Gaza, allagate oltre ventimila tende]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <pubDate>Wed, 02 Dec 2026 07:38:24 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425765119</guid>
+      <dcterms:modified>2026-12-02T07:38:24Z</dcterms:modified>
+    </item>
+    <item>
+      <title>L’accademia degli orrori, la prima denuncia: “Noi, i prescelti del maestro, abusati col ricatto”</title>
+      <link>https://roma.repubblica.it/cronaca/2026/12/02/news/accademia_vivarium_novum_frascati_denuncia_violenza_sessuale_studenti_roma_napoli-425764609/</link>
+      <description><![CDATA[Le parole della donna che nel 2018 ha fatto scattare l’inchiesta sulla Vivarium novum di Frascati: “Chiusi in camera per non contaminarci”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-roma/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-roma:425764609</guid>
+      <dcterms:modified>2026-12-02T00:00:00Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Il fantasma di Andrea Sempio che aleggia a Garlasco: “Sta più in tv che qui”</title>
+      <link>https://milano.repubblica.it/cronaca/2026/12/02/news/andrea_sempio_fantasma_garlasco_giorno_revisione-425764576/</link>
+      <description><![CDATA[La casa di famiglia è chiusa e la gente si interroga sulla giustizia: “Ma se Alberto è davvero innocente, c’è un killer in libertà”. Al cimitero di Pieve Albignola, dove è sepolta Chiara, tanti fiori, tanti lumini e le farfalle colorate appiccicate sulla lapide]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-milano/cronaca">Cronaca</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-milano:425764576</guid>
+      <dcterms:modified>2026-12-02T00:00:00Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Guerra Ucraina - Russia. Ambasciatore russo a Roma su raid ucraino in Libia: “L’Italia chieda conto all’Albania”</title>
+      <link>https://www.repubblica.it/esteri/2026/12/02/diretta/guerra_ucraina_russia_news_oggi-425764821/</link>
+      <description><![CDATA[Tirana: non siamo coinvolti in alcun modo in attacco a Bengasi. Attacco russo in pieno giorno su Kiev e Kharkiv, dove è stato colpita una stazione dei pullman. Tajani: “Interpretazione capziosa del Cremlino sulle parole di Meloni”]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/esteri">Esteri</category>
+      <category domain="/repubblica/dossier/esteri/guerra-in-ucraina">Guerra Russia Ucraina</category>
+      <pubDate>Tue, 01 Dec 2026 23:01:00 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425764821</guid>
+      <dcterms:modified>2026-12-01T23:01:00Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Più libri più liberi: alla Nuvola di Roma torna Arena Repubblica Robinson</title>
+      <link>https://www.repubblica.it/cultura/2026/12/01/news/piu_libri_piu_liberi_arena_repubblica_robinson_ospiti_incontri-425763311/</link>
+      <description><![CDATA[Dal 4 all’8 dicembre. Cinque giorni e più di cinquanta appuntamenti dedicati a lettrici e lettori con le nostre firme e tantissimi ospiti. Da Vera Politkovskaja ad Alicia Giménez Bartlett e con un grande omaggio a Corrado Augias]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/cultura">Cultura</category>
+      <pubDate>Tue, 01 Dec 2026 11:48:39 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425763311</guid>
+      <dcterms:modified>2026-12-01T11:48:39Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Repubblica 50, sabato i nuovi talk: De Gregorio e Fumettibrutti, Gazzoli e Giannini</title>
+      <link>https://milano.repubblica.it/cronaca/2026/12/01/news/repubblica_50_programma_talk_sabato_5_dicembre-425762962/</link>
+      <description><![CDATA[Torna l’appuntamento sabato 5 dicembre con gli incontri legati alla mostra alla Permanente di Milano. Per iscriversi ecco il link]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/rep-milano/cronaca">Cronaca</category>
+      <category domain="/repubblica/cronaca/dossier/repubblica-insieme">Repubblica insieme</category>
+      <pubDate>Tue, 01 Dec 2026 10:01:24 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:rep-milano:425762962</guid>
+      <dcterms:modified>2026-12-01T10:01:24Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Meet the 24-year-old Italian who wants to teach machines to smell</title>
+      <link>https://www.repubblica.it/en/europe/people/2026/12/01/news/alistair_pernigo_italian_mit_ai_digitalise_smells-425761294/</link>
+      <description><![CDATA[Alistair Pernigo left school at 18 with only a lower secondary school qualification. Today, he is a research affiliate at the MIT Media Lab and co-founder of Timeless Way, a startup developing sensors and artificial intelligence to digitise smells. His story begins with a failing grade in chemistry and ends – for now – in a cutting-edge laboratory]]></description>
+      <author>repubblicawww@repubblica.it (Redazione Repubblica.it)</author>
+      <category domain="/repubblica/en/europe/people">People</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">rep-locali:repubblica:425761294</guid>
+      <dcterms:modified>2026-12-01T00:00:00Z</dcterms:modified>
+    </item>
+  </channel>
+</rss>

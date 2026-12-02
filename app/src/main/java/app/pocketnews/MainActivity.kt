@@ -36,12 +36,19 @@ class MainActivity : ComponentActivity() {
         val a = vm.state
         a.onSettingsChanged = { s ->
             DailyWorker.schedule(applicationContext, s)
-            if (s.dailyNotification && Build.VERSION.SDK_INT >= 33 &&
+            if (s.backgroundCheck && Build.VERSION.SDK_INT >= 33 &&
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             ) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         a.onStoriesChanged = { NewsWidget.updateAll(applicationContext) }
-        setContent { AppTheme { Main(a) } }
+        setContent {
+            val dark = when (a.settings.theme) {
+                app.pocketnews.data.ThemeMode.LIGHT -> false
+                app.pocketnews.data.ThemeMode.DARK -> true
+                app.pocketnews.data.ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+            AppTheme(dark = dark) { Main(a) }
+        }
         handle(intent)
     }
 
@@ -52,6 +59,17 @@ class MainActivity : ComponentActivity() {
 
     /** Tap on a widget line: open that story. */
     private fun handle(intent: Intent?) {
+        intent?.getStringExtra(EXTRA_SEARCH)?.let { q ->
+            intent.removeExtra(EXTRA_SEARCH)
+            vm().state.go(Screen.SEARCH)
+            vm().state.search(q)
+            return
+        }
+        if (intent?.getBooleanExtra(EXTRA_REPORT, false) == true) {
+            intent.removeExtra(EXTRA_REPORT)
+            vm().state.go(Screen.REPORT)
+            return
+        }
         val id = intent?.getStringExtra(NewsWidget.EXTRA_STORY) ?: return
         intent.removeExtra(NewsWidget.EXTRA_STORY)
         vm().state.openById(id)
@@ -64,5 +82,9 @@ class MainActivity : ComponentActivity() {
         // opened again later in the day: fetch new stories if the last fetch is old
         vm().state.refreshIfOld()
     }
-}
 
+    companion object {
+        const val EXTRA_REPORT = "report"
+        const val EXTRA_SEARCH = "search"
+    }
+}

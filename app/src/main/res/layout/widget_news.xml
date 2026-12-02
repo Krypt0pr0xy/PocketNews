@@ -4,7 +4,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        <TextView android:id="@+id/w_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:text="@string/widget_title" android:textColor="#FF2EC4B6" android:textSize="14sp" android:textStyle="bold" />
         <TextView android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:textColor="#FFA9B4C0" android:textSize="12sp" />

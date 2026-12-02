@@ -1,6 +1,7 @@
 # Sicherheit & Datenschutz (Stand 1.0.0)
 
 - **Kein Konto, kein Server, kein Tracking**, keine Analytics-/Werbe-Bibliotheken. Internet nur für RSS-Feeds,
+- **Börse**: Kurse von Yahoo Finance (inoffizielle, öffentliche Schnittstelle, ohne Konto); eigene Aktien-Kürzel werden nur als Kürzel an Yahoo gesendet.
   Artikelseiten (beim Öffnen einer Meldung) und Vorschaubilder (abschaltbar).
 - **Feeds sind nicht vertrauenswürdig**: nur `http(s)`-Links werden übernommen, geöffnet oder geladen
   (`Http.isWebUrl`, auch bei Weiterleitungen); `file:`, `content:`, `intent:`, `javascript:` werden verworfen.

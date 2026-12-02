@@ -15,9 +15,25 @@ enum class Leaning(val value: Int, val label: String) {
     }
 }
 
-enum class Region(val label: String) { CH("Schweiz"), WORLD("International") }
+/** HOME = about the user's country (or, for a feed hint, about the source's own country); WORLD = abroad. */
+enum class Region { HOME, WORLD;
+    companion object {
+        /** Archive files of 1.0/1.1 stored "CH" for home. */
+        fun parse(s: String) = if (s == "CH" || s == "HOME") HOME else WORLD
+    }
+}
 
-enum class SourceRegion(val label: String) { CH("Schweiz"), DE("Deutschland"), AT("Österreich"), INT("International (englisch)") }
+/** Countries with sources and an own home ranking. [label] is the German UI key (translated with tr). */
+enum class Country(val label: String, val code: String, val langs: List<String>) {
+    CH("Schweiz", "CH", listOf("de", "fr", "it")), DE("Deutschland", "DE", listOf("de")), AT("Österreich", "AT", listOf("de")),
+    FR("Frankreich", "FR", listOf("fr")), IT("Italien", "IT", listOf("it")), UK("Grossbritannien", "GB", listOf("en")),
+    US("USA", "US", listOf("en")), INT("International", "", listOf("en"));
+
+    companion object {
+        val selectable = listOf(CH, DE, AT, FR, IT, UK, US)
+        fun fromCode(c: String?): Country? = selectable.firstOrNull { it.code.equals(c, true) || it.name.equals(c, true) }
+    }
+}
 
 enum class Category(val label: String) {
     POLITICS("Politik"), ECONOMY("Wirtschaft"), SCIENCE("Wissenschaft"), TECH("Technik"), HEALTH("Gesundheit"),
@@ -30,11 +46,12 @@ data class Feed(val url: String, val hint: Category? = null, val region: Region?
 data class Source(
     val id: String,
     val name: String,
-    val region: SourceRegion,
+    val country: Country,
     val leaning: Leaning,
     val feeds: List<Feed>,
     val lang: String = "de",
-    val enabledByDefault: Boolean = true,
+    /** English world feeds used in the background for the worldwide ranking. */
+    val signal: Boolean = false,
     /** Editorial group: sources sharing their articles (Tamedia papers) count once in the ranking. */
     val group: String = id,
 )
@@ -69,6 +86,10 @@ data class Story(
     val leaning: Leaning?,           // average leaning of the covering sources (null = unknown)
     val leaningSpread: Pair<Int, Int>?, // min/max leaning value of covering sources
     val score: Double,
+    val swissScore: Double = score,
+    val globalScore: Double = score,
+    /** English-language outlets (BBC, NYT, …) that report the same story: sign of worldwide relevance. */
+    val worldwide: List<String> = emptyList(),
     val newest: Long,
     val teaserSummary: List<String>,  // quick summary from the feed teasers
     val imageUrl: String?,

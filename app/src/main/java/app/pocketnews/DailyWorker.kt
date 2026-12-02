@@ -29,31 +29,74 @@ class DailyWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
     override suspend fun doWork(): Result {
         val store = Store(applicationContext.filesDir)
         val settings = store.loadSettings()
-        if (!settings.dailyNotification) return Result.success()
+        I18n.lang = settings.lang
+        if (!settings.backgroundCheck) return Result.success()
         val service = NewsService(store)
+        // the morning refresh: the app shows these stories at once when it is opened
         val r = runCatching { service.fetch(settings) }.getOrElse { return Result.retry() }
-        val top = service.digest(r.articles, settings)
-            .filter { it.category !in settings.hiddenCategories && (!settings.hideSingleSource || it.sourceCount > 1) }
-            .take(5)
-        if (top.isEmpty()) return Result.success()
-        notify(top.map { it.shortTitle })
+        val now = System.currentTimeMillis()
+        val archiver = app.pocketnews.data.Archive()
+        val all = archiver.link(service.digest(r.articles, settings, now), store.loadArchive(), now)
+        store.saveArchive(archiver.record(store.loadArchive(), all, emptyMap(), now))
+        val visible = all.filter { it.category !in settings.hiddenCategories && (!settings.hideSingleSource || it.sourceCount > 1) }
+        store.saveWidget(visible.take(6).map { Store.WidgetItem(it.id, it.shortTitle, it.category.label) }, now)
+        NewsWidget.updateAll(applicationContext)
+
+        if (settings.alertWords.isNotEmpty()) alerts(store, all, settings.alertWords)
+        if (settings.dailyNotification && visible.isNotEmpty()) {
+            val quotes = if (settings.showMarkets) runCatching { app.pocketnews.data.Markets.fetch(app.pocketnews.data.Markets.forCountry(settings.home)) }.getOrDefault(emptyList()) else emptyList()
+            val market = app.pocketnews.data.Markets.summary(quotes, settings.home).substringBefore(". ").trimEnd('.').takeIf { it.isNotBlank() }
+            notify(visible.take(5).map { it.shortTitle } + listOfNotNull(market))
+        }
         return Result.success()
+    }
+
+    /** One notification per keyword with new stories; each story is reported only once. */
+    private fun alerts(store: Store, stories: List<app.pocketnews.data.Story>, words: List<String>) {
+        val seen = app.pocketnews.data.Alerts.Seen(applicationContext.filesDir)
+        val hits = app.pocketnews.data.Alerts.newHits(stories, words, seen.load())
+        if (hits.isEmpty()) return
+        val ctx = applicationContext
+        if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(ALERT_CHANNEL, tr("Stichwort-Alarm"), NotificationManager.IMPORTANCE_DEFAULT))
+        for ((i, e) in hits.entries.withIndex()) {
+            val (word, list) = e
+            // one story: open it; several: open the search for the keyword
+            val intent = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            if (list.size == 1) intent.putExtra(NewsWidget.EXTRA_STORY, list[0].id) else intent.putExtra(MainActivity.EXTRA_SEARCH, word)
+            val open = PendingIntent.getActivity(ctx, 100 + i, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            val style = NotificationCompat.InboxStyle()
+            list.take(5).forEach { style.addLine("• ${it.shortTitle}") }
+            if (list.size > 5) style.setSummaryText(tr("und {0} weitere", list.size - 5))
+            val n = NotificationCompat.Builder(ctx, ALERT_CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(tr("Neue News zu „{0}“", word))
+                .setContentText(list[0].shortTitle)
+                .setStyle(style)
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build()
+            NotificationManagerCompat.from(ctx).notify(100 + (word.lowercase().hashCode() and 0xffff), n)
+        }
+        seen.add(hits.values.flatten().flatMap { s -> listOf(s.id) + s.articles.map { it.url } })
     }
 
     private fun notify(titles: List<String>) {
         val ctx = applicationContext
         if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Tägliche News", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Tagesbericht"), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(
-            ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .putExtra(MainActivity.EXTRA_REPORT, true),
             PendingIntent.FLAG_IMMUTABLE,
         )
         val style = NotificationCompat.InboxStyle()
         titles.forEach { style.addLine("• $it") }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Deine News von heute")
+            .setContentTitle(tr("Dein Tagesbericht"))
             .setContentText(titles.first())
             .setStyle(style)
             .setContentIntent(open)
@@ -64,11 +107,12 @@ class DailyWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
 
     companion object {
         private const val CHANNEL = "daily"
+        private const val ALERT_CHANNEL = "alerts"
         private const val WORK = "daily-news"
 
         fun schedule(ctx: Context, s: Settings) {
             val wm = WorkManager.getInstance(ctx)
-            if (!s.dailyNotification) { wm.cancelUniqueWork(WORK); return }
+            if (!s.backgroundCheck) { wm.cancelUniqueWork(WORK); return }
             val now = LocalDateTime.now()
             var next = now.withHour(s.notifyHour).withMinute(0).withSecond(0).withNano(0)
             if (!next.isAfter(now)) next = next.plusDays(1)

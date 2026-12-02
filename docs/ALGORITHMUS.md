@@ -22,3 +22,23 @@
 11. **Kürzen**: Ortsmarken („Raleigh – “) und kurze Klammern („(65)“) fallen weg; Sätze mit Bezugswort am Anfang
     („Er“, „Dabei“) werden abgewertet; Schreibvarianten/Synonyme (Kyjiw = Kiew, gestorben = tot) zählen als gleich.
 12. **Zahlen**: Zahl + Bezug („1,4 Prozent“, „96 Jahren“), nur wenn ≥ 2 Quellen sie nennen; Jahreszahlen/Daten ignoriert.
+
+## Seit 1.1.0
+13. **Schweiz-Rang**: Anzahl Schweizer Redaktionen (+0.25 je ausländische), × Frische × Thema.
+14. **Welt-Rang**: Redaktionen × 0.6 + 1 je weiteres Land (CH/DE/AT); englische Medien (BBC, NYT, NPR, Al Jazeera, Fox,
+    im Hintergrund geladen) zählen, wenn sie ≥ 2 Namen mit der Meldung teilen, davon einer selten und nicht allgemein
+    (z. B. „Buffett“, „Kim“) – je Medium +35 %.
+15. **Tagesbericht**: „In Kürze“ = Top 3 nach Gesamtrang × Themengewicht (Politik/Wirtschaft 1.2 … Panorama 0.45),
+    danach Top 5 Schweiz und Top 5 Welt ohne Doppelte; pro Meldung ein Satz (max. 28 Wörter).
+16. **Börse**: Yahoo Finance (eine Sammelanfrage, einfacher App-User-Agent), Veränderung = letzter Kurs gegen Vortagesschluss;
+    Text: Stimmung aus dem Schnitt der Indizes, Franken zum Euro, grösste Bewegung (≥ 2 %).
+
+## Seit 1.2.0
+17. **Sprache**: Stoppwörter und leichter Stemmer je Sprache (de/en/fr/it), Akzente gefaltet; Schreibvarianten/Synonyme
+    sprachübergreifend (Kiew = Kyjiw = Kyiv, mort/morto/died = tot).
+18. **Land**: Jeder Artikel bekommt ein Land (Rubrik/URL, dann Ortsnamen/Institutionen in 4 Sprachen, sonst das Land der Quelle);
+    eine Meldung ist „Inland“, wenn die Mehrheit ihrer Artikel das gewählte Land betrifft.
+19. **Über Sprachgrenzen**: Meldungen verschiedener Sprachen (z. B. SRF + RTS) werden vereint, wenn sie ≥ 3 Namen teilen,
+    davon ≥ 2 spezifisch, und höchstens 36 h auseinander liegen. Kurztitel/Zusammenfassung in der Hauptsprache der Meldung.
+20. **Standard-Quellen**: News-Sprachen (App-Sprache bzw. Landessprache) × Land und gleicher Sprachraum
+    (CH-de: CH+DE+AT; CH-fr: CH+FR; CH-it: CH+IT; UK/US-en: UK+US; Englisch ausserhalb UK/US: Welt-Feeds).

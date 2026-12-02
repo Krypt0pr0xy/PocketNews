@@ -22,15 +22,16 @@ object ShortTitle {
             for (p in parts) if (!QUOTED_KICKER.matches(p) && wordCount(p) >= 2) out += p
             out += parts.drop(1).joinToString(" – ")
         }
-        return out.map { tidy(it) }.filter { it.isNotEmpty() }
+        // a part starting lower-case is a fragment ("doch Finma warnt …"), not a title
+        return out.map { tidy(it) }.filter { it.isNotEmpty() && (it == tidy(t) || !it.first().isLowerCase()) }
     }
 
-    fun of(titles: List<String>, centroid: Vec): String {
+    fun of(titles: List<String>, centroid: Vec, lang: String = "de"): String {
         var best = ""
         var bestScore = Double.NEGATIVE_INFINITY
         for ((i, t) in titles.withIndex()) for (c in candidates(t)) {
             val words = wordCount(c)
-            val terms = Text.terms(c)
+            val terms = Text.terms(c, lang)
             if (terms.isEmpty()) continue
             val tv = Vec.normalised(terms.groupingBy { it }.eachCount().mapValues { it.value.toDouble() })
             val sim = tv.dot(centroid)

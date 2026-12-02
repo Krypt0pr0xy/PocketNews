@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pocketnews.AppState
+import app.pocketnews.tr
 import app.pocketnews.data.Leaning
 import app.pocketnews.net.Http
 import app.pocketnews.data.Sources
@@ -65,15 +66,15 @@ fun DetailScreen(a: AppState) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(s.category.label, maxLines = 1, softWrap = false) },
-                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück") } },
+                title = { Text(tr(s.category.label), maxLines = 1, softWrap = false) },
+                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Zurück")) } },
                 actions = {
                     val isSaved = a.isSaved(s.id)
                     IconButton(onClick = { a.toggleSaved(s) }) {
-                        Icon(if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder, contentDescription = if (isSaved) "Aus Merkliste entfernen" else "Merken")
+                        Icon(if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder, contentDescription = if (isSaved) tr("Aus Merkliste entfernen") else tr("Merken"))
                     }
                     IconButton(onClick = { share(context, s, detail?.takeIf { !it.onlyNew }?.summary ?: s.teaserSummary) }) {
-                        Icon(Icons.Filled.Share, contentDescription = "Teilen")
+                        Icon(Icons.Filled.Share, contentDescription = tr("Teilen"))
                     }
                 },
             )
@@ -90,14 +91,14 @@ fun DetailScreen(a: AppState) {
                 Text(s.shortTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 if (s.headline != s.shortTitle) Text(s.headline, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Tag(s.category.label, categoryColor(s.category))
-                    Tag(s.region.label, regionColor(s.region))
-                    s.leaning?.let { Tag(it.label, leaningColor(it)) }
-                    s.blindspot?.let { Tag(it.label, BlindspotColor) }
-                    if (s.earlier.isNotEmpty()) Tag("Fortsetzung", MaterialTheme.colorScheme.primary)
+                    Tag(tr(s.category.label), categoryColor(s.category))
+                    Tag(regionLabel(s.region, a.settings.home), regionColor(s.region))
+                    s.leaning?.let { Tag(tr(it.label), leaningColor(it)) }
+                    s.blindspot?.let { Tag(tr(it.label), BlindspotColor) }
+                    if (s.earlier.isNotEmpty()) Tag(tr("Fortsetzung"), MaterialTheme.colorScheme.primary)
                 }
 
-                Section(if (detail?.onlyNew == true) "Neu seit ${dayLabel(s.earlier.last().day)}" else "Zusammenfassung")
+                Section(if (detail?.onlyNew == true) tr("Neu seit {0}", dayLabel(s.earlier.last().day)) else tr("Zusammenfassung"))
                 val sentences = detail?.summary ?: s.teaserSummary
                 for (line in sentences) Row {
                     Text("•", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
@@ -105,10 +106,10 @@ fun DetailScreen(a: AppState) {
                 }
                 if (loadingDetail) Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                    Text("Artikel werden gelesen …", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp))
+                    Text(tr("Artikel werden gelesen …"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp))
                 }
                 if (detail != null && detail.facts.isNotEmpty()) {
-                    Section("Zahlen")
+                    Section(tr("Zahlen"))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (f in detail.facts) FactChip(f.text, f.sources)
                     }
@@ -118,7 +119,7 @@ fun DetailScreen(a: AppState) {
                 }
 
                 if (s.earlier.isNotEmpty()) {
-                    Section("Bisher")
+                    Section(tr("Bisher"))
                     for (e in s.earlier.asReversed()) Column(Modifier.fillMaxWidth().clickableRow { a.open(e) }.padding(vertical = 4.dp)) {
                         Text(dayLabel(e.day), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         Text(e.shortTitle, fontWeight = FontWeight.SemiBold)
@@ -126,11 +127,11 @@ fun DetailScreen(a: AppState) {
                     }
                 }
 
-                Section("Wer berichtet")
-                s.blindspot?.let { Text(it.explain, style = MaterialTheme.typography.bodyMedium, color = BlindspotColor) }
+                Section(tr("Wer berichtet"))
+                s.blindspot?.let { Text(tr(it.explain), style = MaterialTheme.typography.bodyMedium, color = BlindspotColor) }
                 Spectrum(s)
 
-                Section("Quellen (${s.articles.size})")
+                Section(tr("Quellen ({0})", s.articles.size))
                 for (art in s.articles) {
                     val src = Sources.get(art.sourceId)
                     Column(
@@ -139,19 +140,19 @@ fun DetailScreen(a: AppState) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(Sources.name(art.sourceId), fontWeight = FontWeight.SemiBold)
-                                src?.let { Tag(it.leaning.label, leaningColor(it.leaning), Modifier.align(Alignment.CenterVertically)) }
+                                src?.let { Tag(tr(it.leaning.label), leaningColor(it.leaning), Modifier.align(Alignment.CenterVertically)) }
                             }
                             Text(ago(art.published, a.now()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
-                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = "Artikel öffnen", modifier = Modifier.padding(start = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = tr("Artikel öffnen"), modifier = Modifier.padding(start = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(art.title, style = MaterialTheme.typography.bodyMedium)
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
                 val note = buildString {
-                    append("Automatisch zusammengefasst aus ${s.sourceCount} ${if (s.sourceCount == 1) "Quelle" else "Quellen"}")
-                    if (detail != null) append(" (${detail.textsFound} von ${detail.textsTried} Artikeln vollständig lesbar)")
-                    append(". Die Sätze stammen aus den Originalartikeln. Links/Rechts: ungefähre Einordnung der Medien, nicht des einzelnen Artikels.")
+                    append(tr("Automatisch zusammengefasst aus {0}", sourcesLabel(s.sourceCount)))
+                    if (detail != null) append(" " + tr("({0} von {1} Artikeln vollständig lesbar)", detail.textsFound, detail.textsTried))
+                    append(". " + tr("Die Sätze stammen aus den Originalartikeln. Links/Rechts: ungefähre Einordnung der Medien, nicht des einzelnen Artikels."))
                 }
                 Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp))
             }
@@ -166,14 +167,12 @@ private fun FactChip(text: String, sources: Int) {
     ) {
         Text(text, fontWeight = FontWeight.SemiBold)
         Text(
-            if (sources > 1) "$sources Quellen" else "1 Quelle",
+            sourcesLabel(sources),
             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
-private val DAY_LABEL = java.time.format.DateTimeFormatter.ofPattern("EEEE, d. MMMM", java.util.Locale.GERMAN)
-fun dayLabel(day: String): String = runCatching { DAY_LABEL.format(java.time.LocalDate.parse(day)) }.getOrDefault(day)
 
 /** Shares title, summary and the first link as text (any app: messenger, mail, notes). */
 fun share(context: android.content.Context, s: Story, summary: List<String>) {
@@ -181,11 +180,11 @@ fun share(context: android.content.Context, s: Story, summary: List<String>) {
         append(s.shortTitle).append("\n\n")
         summary.forEach { append("• ").append(it).append('\n') }
         s.articles.firstOrNull()?.let { append('\n').append(it.url).append('\n') }
-        append("— via PocketNews")
+        append("— " + tr("via PocketNews"))
     }
     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
         .putExtra(android.content.Intent.EXTRA_SUBJECT, s.shortTitle).putExtra(android.content.Intent.EXTRA_TEXT, text)
-    runCatching { context.startActivity(android.content.Intent.createChooser(send, "Teilen").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    runCatching { context.startActivity(android.content.Intent.createChooser(send, tr("Teilen")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
 @Composable
@@ -199,7 +198,7 @@ private fun Spectrum(s: Story) {
     val sources = s.articles.map { it.sourceId }.distinct().mapNotNull { Sources.get(it) }
     val counts = Leaning.entries.associateWith { l -> sources.count { it.leaning == l } }
     Column(Modifier.fillMaxWidth().semantics {
-        contentDescription = "Spektrum: " + Leaning.entries.filter { (counts[it] ?: 0) > 0 }.joinToString { "${it.label} ${counts[it]}" }
+        contentDescription = tr("Spektrum") + ": " + Leaning.entries.filter { (counts[it] ?: 0) > 0 }.joinToString { "${tr(it.label)} ${counts[it]}" }
     }) {
         BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 24.dp)) {
             val w = maxWidth
@@ -218,16 +217,16 @@ private fun Spectrum(s: Story) {
             }
         }
         Row(Modifier.fillMaxWidth()) {
-            Text("Links", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Links"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
-            Text("Mitte", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Mitte"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
-            Text("Rechts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Rechts"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val missing = when {
             sources.size < 2 -> null
-            sources.none { it.leaning.value < 0 } -> "Keine linke Quelle berichtet darüber."
-            sources.none { it.leaning.value > 0 } -> "Keine rechte Quelle berichtet darüber."
+            sources.none { it.leaning.value < 0 } -> tr("Keine linke Quelle berichtet darüber.")
+            sources.none { it.leaning.value > 0 } -> tr("Keine rechte Quelle berichtet darüber.")
             else -> null
         }
         missing?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) }

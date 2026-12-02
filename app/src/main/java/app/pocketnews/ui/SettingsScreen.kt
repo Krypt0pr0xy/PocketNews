@@ -22,6 +22,19 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.InputChip
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -31,9 +44,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pocketnews.AppState
+import app.pocketnews.tr
 import app.pocketnews.BuildConfig
 import app.pocketnews.data.Category
-import app.pocketnews.data.SourceRegion
+import app.pocketnews.data.Country
+import app.pocketnews.data.Settings
+import app.pocketnews.data.ThemeMode
 import app.pocketnews.data.Sources
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -43,8 +59,8 @@ fun SettingsScreen(a: AppState) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Einstellungen", maxLines = 1, softWrap = false) },
-                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück") } },
+                title = { Text(tr("Einstellungen"), maxLines = 1, softWrap = false) },
+                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Zurück")) } },
             )
         },
     ) { pad ->
@@ -53,79 +69,189 @@ fun SettingsScreen(a: AppState) {
                 Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Header("Zeitraum")
+                Header(tr("Darstellung"))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (t in ThemeMode.entries) FilterChip(
+                        selected = st.theme == t, onClick = { a.updateSettings(st.copy(theme = t)) },
+                        label = { Text(tr(t.label), maxLines = 1, softWrap = false) },
+                    )
+                }
+
+                Header(tr("Sprache der App"))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (l in listOf("system") + Settings.LANGS) FilterChip(
+                        selected = st.uiLang == l, onClick = { a.updateSettings(st.copy(uiLang = l)) },
+                        label = { Text(langName(l), maxLines = 1, softWrap = false) },
+                    )
+                }
+
+                Header(tr("Land"))
+                Text(tr("Bestimmt die Quellen, die Rangliste „Inland“ und die Börse."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (c in Country.selectable) FilterChip(
+                        selected = st.home == c,
+                        // a new country starts with its default sources
+                        onClick = { a.updateSettings(st.copy(country = c, newsLangs = null, sourceOverrides = emptyMap())) },
+                        label = { Text(tr(c.label), maxLines = 1, softWrap = false) },
+                    )
+                }
+
+                Header(tr("Sprachen der News"))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (l in Settings.LANGS) {
+                        val on = l in st.langs
+                        FilterChip(
+                            selected = on,
+                            onClick = {
+                                val next = if (on) st.langs - l else st.langs + l
+                                if (next.isNotEmpty()) a.updateSettings(st.copy(newsLangs = next, sourceOverrides = emptyMap()))
+                            },
+                            label = { Text(langName(l), maxLines = 1, softWrap = false) },
+                        )
+                    }
+                }
+
+                Header(tr("Zeitraum"))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (h in listOf(12, 24, 36, 48)) FilterChip(
                         selected = st.maxAgeHours == h, onClick = { a.updateSettings(st.copy(maxAgeHours = h)) },
-                        label = { Text("$h Stunden", maxLines = 1, softWrap = false) },
+                        label = { Text(tr("{0} Stunden", h), maxLines = 1, softWrap = false) },
                     )
                 }
-                Toggle("Nur Meldungen mit mehreren Quellen", "Einzelmeldungen ausblenden", st.hideSingleSource) {
+                Toggle(tr("Nur Meldungen mit mehreren Quellen"), tr("Einzelmeldungen ausblenden"), st.hideSingleSource) {
                     a.updateSettings(st.copy(hideSingleSource = it))
                 }
 
-                Toggle("Bilder anzeigen", "Vorschaubilder der Artikel laden (braucht mehr Daten)", st.showImages) {
+                Toggle(tr("Bilder anzeigen"), tr("Vorschaubilder der Artikel laden (braucht mehr Daten)"), st.showImages) {
                     a.updateSettings(st.copy(showImages = it))
                 }
 
-                Header("Tägliche Benachrichtigung")
-                Toggle("Morgens die Top-News melden", "Lädt die News im Hintergrund und zeigt die wichtigsten Titel", st.dailyNotification) {
+                Header(tr("Tagesbericht & Börse"))
+                Toggle(tr("Börse im Tagesbericht"), tr("Indizes, Währungen, Gold, Öl, Bitcoin (Yahoo Finance)"), st.showMarkets) {
+                    a.updateSettings(st.copy(showMarkets = it))
+                }
+                if (st.showMarkets) {
+                    var text by remember(st.watchlist) { mutableStateOf(st.watchlist) }
+                    OutlinedTextField(
+                        value = text, onValueChange = { text = it },
+                        label = { Text(tr("Eigene Aktien (Kürzel)")) },
+                        placeholder = { Text(tr("z. B. NESN.SW, UBSG.SW, AAPL")) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().onFocusChanged { f -> if (!f.isFocused && text != st.watchlist) a.updateSettings(st.copy(watchlist = text)) },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { a.updateSettings(st.copy(watchlist = text)) }),
+                    )
+                }
+                Toggle(tr("Weltweite Beachtung messen"), tr("Lädt englische Medien im Hintergrund, um „Welt“ besser zu sortieren"), st.globalSignal) {
+                    a.updateSettings(st.copy(globalSignal = it))
+                }
+
+                Header(tr("Benachrichtigungen"))
+                Toggle(tr("Morgens den Tagesbericht melden"), tr("Lädt die News im Hintergrund und zeigt die wichtigsten Titel"), st.dailyNotification) {
                     a.updateSettings(st.copy(dailyNotification = it))
                 }
-                if (st.dailyNotification) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (h in listOf(6, 7, 8, 12, 18)) FilterChip(
-                        selected = st.notifyHour == h, onClick = { a.updateSettings(st.copy(notifyHour = h)) },
-                        label = { Text("%02d:00".format(h), maxLines = 1, softWrap = false) },
+
+                Text(tr("Stichwort-Alarm"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+                Text(
+                    tr("Meldet neue News zu deinen Begriffen. Ein Wortteil genügt: „natur“ findet auch „Naturschutzgebiet“."),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                var word by remember { mutableStateOf("") }
+                fun addWord() {
+                    val next = app.pocketnews.data.Alerts.clean(st.alertWords + word)
+                    if (next != st.alertWords) a.updateSettings(st.copy(alertWords = next))
+                    word = ""
+                }
+                OutlinedTextField(
+                    value = word, onValueChange = { word = it },
+                    label = { Text(tr("Begriff hinzufügen")) },
+                    placeholder = { Text(tr("z. B. Naturschutz")) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { addWord() }),
+                    trailingIcon = {
+                        if (word.isNotBlank()) IconButton(onClick = { addWord() }) { Icon(Icons.Filled.Add, contentDescription = tr("Begriff hinzufügen")) }
+                    },
+                )
+                if (st.alertWords.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (w in st.alertWords) InputChip(
+                        selected = true,
+                        onClick = { a.updateSettings(st.copy(alertWords = st.alertWords - w)) },
+                        label = { Text("🔔 $w", maxLines = 1, softWrap = false) },
+                        trailingIcon = { Icon(Icons.Filled.Close, contentDescription = tr("{0} entfernen", w), modifier = Modifier.size(16.dp)) },
                     )
                 }
 
-                Header("Themen")
-                Text("Ausgeschaltete Themen werden in der Liste nicht angezeigt.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (st.backgroundCheck) {
+                    Text(tr("Täglich prüfen um"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (h in listOf(6, 7, 8, 12, 18)) FilterChip(
+                            selected = st.notifyHour == h, onClick = { a.updateSettings(st.copy(notifyHour = h)) },
+                            label = { Text("%02d:00".format(h), maxLines = 1, softWrap = false) },
+                        )
+                    }
+                    Text(
+                        tr("Die App lädt die News dann automatisch im Hintergrund (Internet nötig, Android kann es um einige Minuten verschieben)."),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Header(tr("Themen"))
+                Text(tr("Ausgeschaltete Themen werden in der Liste nicht angezeigt."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (c in Category.entries) {
                         val on = c !in st.hiddenCategories
                         FilterChip(
                             selected = on,
                             onClick = { a.updateSettings(st.copy(hiddenCategories = if (on) st.hiddenCategories + c else st.hiddenCategories - c)) },
-                            label = { Text(c.label, maxLines = 1, softWrap = false) },
+                            label = { Text(tr(c.label), maxLines = 1, softWrap = false) },
                         )
                     }
                 }
 
-                Header("Quellen")
+                Header(tr("Quellen"))
                 Text(
-                    "Links/Rechts ist eine ungefähre Einordnung der Blattlinie. Englische Quellen werden nicht mit deutschen Meldungen gebündelt.",
+                    tr("Links/Rechts ist eine ungefähre Einordnung der Blattlinie. Meldungen in verschiedenen Sprachen werden nur über gemeinsame Namen gebündelt."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                for (r in SourceRegion.entries) {
-                    Text(r.label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
-                    for (src in Sources.all.filter { it.region == r }) {
+                // own country first, then the others; per country by language
+                val countries = listOf(st.home) + (Country.entries - st.home)
+                for (c in countries) {
+                    val list = Sources.all.filter { it.country == c && (!it.signal || c == Country.INT) } +
+                        (if (c == Country.INT) Sources.all.filter { it.signal && it.country != Country.INT } else emptyList())
+                    if (list.isEmpty()) continue
+                    Text(tr(c.label) + if (c == Country.INT) " (" + tr("englisch") + ")" else "", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+                    for (src in list) {
                         val on = st.enabled(src)
                         Row(
-                            Modifier.fillMaxWidth().toggleable(on, role = Role.Switch) {
-                                a.updateSettings(st.copy(disabledSources = if (it) st.disabledSources - src.id else st.disabledSources + src.id))
-                            }.padding(vertical = 4.dp),
+                            Modifier.fillMaxWidth().toggleable(on, role = Role.Switch) { a.updateSettings(st.withSource(src, it)) }.padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             FlowRow(
                                 Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 Text(src.name)
-                                Tag(src.leaning.label, leaningColor(src.leaning), Modifier.align(Alignment.CenterVertically))
+                                Tag(src.lang.uppercase(), MaterialTheme.colorScheme.onSurfaceVariant, Modifier.align(Alignment.CenterVertically))
+                                Tag(tr(src.leaning.label), leaningColor(src.leaning), Modifier.align(Alignment.CenterVertically))
                             }
                             Switch(checked = on, onCheckedChange = null, modifier = Modifier.padding(start = 8.dp))
                         }
                     }
                 }
-                Header("Über")
+                Header(tr("Über"))
                 Text(
-                    "PocketNews ${BuildConfig.VERSION_NAME}. Liest die öffentlichen RSS-Feeds der Medien, bündelt gleiche Meldungen " +
-                        "verschiedener Quellen und fasst sie direkt auf dem Gerät zusammen (ohne KI-Dienst, ohne Konto, ohne Tracking).",
+                    "PocketNews ${BuildConfig.VERSION_NAME}. " + tr("Liest die öffentlichen RSS-Feeds der Medien, bündelt gleiche Meldungen verschiedener Quellen und fasst sie direkt auf dem Gerät zusammen (ohne KI-Dienst, ohne Konto, ohne Tracking)."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp),
                 )
             }
         }
     }
+}
+
+/** Language names in their own language, so everyone finds theirs. */
+fun langName(l: String): String = when (l) {
+    "system" -> tr("Wie Gerät"); "de" -> "Deutsch"; "en" -> "English"; "fr" -> "Français"; "it" -> "Italiano"; else -> l
 }
 
 @Composable

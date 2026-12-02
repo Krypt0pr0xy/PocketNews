@@ -8,7 +8,7 @@ import java.util.zip.GZIPInputStream
 
 /** Minimal HTTP GET (HttpURLConnection, follows redirects incl. http->https, gzip, size limit). */
 object Http {
-    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/1.0"
+    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/1.3"
 
     class Response(val code: Int, val body: ByteArray, val contentType: String?) {
         fun text(): String = decode(body, contentType)
@@ -18,7 +18,16 @@ object Http {
     fun isWebUrl(url: String?): Boolean =
         url != null && url.length < 2048 && (url.startsWith("https://", true) || url.startsWith("http://", true)) && url.none { it.isWhitespace() }
 
-    fun get(url: String, timeoutMs: Int = 12_000, maxBytes: Int = 4_000_000): Response {
+    /** Plain app name: some sites block browser-like user agents of apps (Guardian, Yahoo). */
+    const val APP_UA = "PocketNews/1.3 (Android)"
+
+    /** GET; on 403/429 with the browser-like agent it tries once more with [APP_UA]. */
+    fun get(url: String, timeoutMs: Int = 12_000, maxBytes: Int = 4_000_000, userAgent: String = UA): Response {
+        val r = getOnce(url, timeoutMs, maxBytes, userAgent)
+        return if ((r.code == 403 || r.code == 429) && userAgent != APP_UA) getOnce(url, timeoutMs, maxBytes, APP_UA) else r
+    }
+
+    private fun getOnce(url: String, timeoutMs: Int, maxBytes: Int, userAgent: String): Response {
         var u = url
         repeat(5) {
             require(isWebUrl(u)) { "not a web URL" }
@@ -26,7 +35,7 @@ object Http {
             c.instanceFollowRedirects = false
             c.connectTimeout = timeoutMs
             c.readTimeout = timeoutMs
-            c.setRequestProperty("User-Agent", UA)
+            c.setRequestProperty("User-Agent", userAgent)
             c.setRequestProperty("Accept-Encoding", "gzip")
             c.setRequestProperty("Accept-Language", "de-CH,de;q=0.9,en;q=0.5")
             try {

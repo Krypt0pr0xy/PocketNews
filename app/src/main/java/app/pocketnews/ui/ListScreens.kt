@@ -30,6 +30,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.pocketnews.AppState
+import app.pocketnews.tr
 import app.pocketnews.data.Archive
 import app.pocketnews.data.ArchivedStory
 
@@ -40,7 +41,7 @@ private fun ListScaffold(a: AppState, title: String, content: @Composable (Paddi
         topBar = {
             TopAppBar(
                 title = { Text(title, maxLines = 1, softWrap = false) },
-                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück") } },
+                navigationIcon = { IconButton(onClick = { a.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Zurück")) } },
             )
         },
         content = content,
@@ -60,7 +61,7 @@ private fun ArchivedList(a: AppState, items: List<ArchivedStory>, header: @Compo
         items(items, key = { it.id }) { e ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(dayLabel(e.day), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
-                StoryCard(null, Archive.toStory(e), read = false, now = a.now(), images = a.settings.showImages) { a.open(e) }
+                StoryCard(null, Archive.toStory(e), read = false, now = a.now(), images = a.settings.showImages, home = a.settings.home) { a.open(e) }
             }
         }
     }
@@ -69,18 +70,18 @@ private fun ArchivedList(a: AppState, items: List<ArchivedStory>, header: @Compo
 @Composable
 fun SearchScreen(a: AppState) {
     val focus = remember { FocusRequester() }
-    ListScaffold(a, "Suchen") { pad ->
+    ListScaffold(a, tr("Suchen")) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             ArchivedList(a, a.results, header = {
                 OutlinedTextField(
                     value = a.query, onValueChange = { a.search(it) },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
-                    placeholder = { Text("Stichwort, Person, Ort, Quelle …") },
+                    placeholder = { Text(tr("Stichwort, Person, Ort, Quelle …")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    trailingIcon = { if (a.query.isNotEmpty()) IconButton(onClick = { a.search("") }) { Icon(Icons.Filled.Close, contentDescription = "Leeren") } },
+                    trailingIcon = { if (a.query.isNotEmpty()) IconButton(onClick = { a.search("") }) { Icon(Icons.Filled.Close, contentDescription = tr("Leeren")) } },
                 )
-            }, empty = if (a.query.isBlank()) "Durchsucht die Meldungen der letzten 7 Tage und die Merkliste." else "Nichts gefunden.")
+            }, empty = if (a.query.isBlank()) tr("Durchsucht die Meldungen der letzten 7 Tage und die Merkliste.") else tr("Nichts gefunden."))
         }
     }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -88,9 +89,9 @@ fun SearchScreen(a: AppState) {
 
 @Composable
 fun SavedScreen(a: AppState) {
-    ListScaffold(a, "Merkliste") { pad ->
+    ListScaffold(a, tr("Merkliste")) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
-            ArchivedList(a, a.saved.toList(), header = {}, empty = "Noch nichts gemerkt. In einer Meldung oben auf das Lesezeichen tippen.")
+            ArchivedList(a, a.saved.toList(), header = {}, empty = tr("Noch nichts gemerkt. In einer Meldung oben auf das Lesezeichen tippen."))
         }
     }
 }

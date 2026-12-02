@@ -20,19 +20,26 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Filter of the story list. */
-sealed class Filter(val label: String) {
-    data object All : Filter("Alle")
-    data object Blindspot : Filter("Blindspot")
-    data object Updates : Filter("Fortsetzungen")
-    data class ByRegion(val region: Region) : Filter(region.label)
-    data class ByCategory(val category: Category) : Filter(category.label)
+sealed class Filter {
+    data object All : Filter()
+    data object Blindspot : Filter()
+    data object Updates : Filter()
+    data object Alerts : Filter()
+    data class ByRegion(val region: Region) : Filter()
+    data class ByCategory(val category: Category) : Filter()
+
+    fun label(home: app.pocketnews.data.Country): String = when (this) {
+        All -> tr("Alle"); Blindspot -> tr("Blindspot"); Updates -> tr("Fortsetzungen"); Alerts -> tr("Meine Stichworte")
+        is ByRegion -> if (region == Region.HOME) tr(home.label) else tr("Welt")
+        is ByCategory -> tr(category.label)
+    }
 }
 
-enum class Screen { HOME, DETAIL, SETTINGS, SEARCH, SAVED }
+enum class Screen { HOME, DETAIL, SETTINGS, SEARCH, SAVED, REPORT }
 
 /** UI state of the app; all work runs in [scope]. */
 class AppState(private val store: Store, val service: NewsService, private val scope: CoroutineScope, private val clock: () -> Long = System::currentTimeMillis) {
-    var settings by mutableStateOf(store.loadSettings()); private set
+    var settings by mutableStateOf(store.loadSettings().also { I18n.lang = it.lang }); private set
     var stories by mutableStateOf<List<Story>>(emptyList()); private set
     var loading by mutableStateOf(false); private set
     var fetchedAt by mutableStateOf(0L); private set
@@ -47,6 +54,9 @@ class AppState(private val store: Store, val service: NewsService, private val s
     val read = mutableStateMapOf<String, Long>().apply { putAll(store.loadRead()) }
     val saved = mutableStateListOf<ArchivedStory>().apply { addAll(store.loadSaved()) }
     var query by mutableStateOf("")
+    var quotes by mutableStateOf<List<app.pocketnews.data.Quote>>(store.loadQuotes().first); private set
+    /** Daily report from the current stories and quotes. */
+    fun report(): app.pocketnews.data.DailyReport = app.pocketnews.data.DailyReport.build(stories.filter(::visible), if (settings.showMarkets) quotes else emptyList(), settings.home)
     var results by mutableStateOf<List<ArchivedStory>>(emptyList()); private set
     private var archive: List<ArchivedStory> = store.loadArchive()
     private val archiver = Archive()
@@ -79,17 +89,27 @@ class AppState(private val store: Store, val service: NewsService, private val s
         error = null
         scope.launch {
             try {
+                if (settings.showMarkets) launch { runCatching { loadMarkets() } }
                 val r = service.fetch(settings, clock())
                 articles = r.articles
                 fetchedAt = r.fetchedAt
                 failedSources = r.failedSources
-                if (r.articles.isEmpty()) error = "Keine News geladen. Internetverbindung prüfen."
+                if (r.articles.isEmpty()) error = tr("Keine News geladen. Internetverbindung prüfen.")
                 rebuild()
             } catch (e: Exception) {
-                error = "Laden fehlgeschlagen: ${e.message ?: e.javaClass.simpleName}"
+                error = tr("Laden fehlgeschlagen: {0}", e.message ?: e.javaClass.simpleName)
             } finally {
                 loading = false
             }
+        }
+    }
+
+    private suspend fun loadMarkets() {
+        val list = app.pocketnews.data.Markets.forCountry(settings.home) + app.pocketnews.data.Markets.watchlist(settings.watchlist)
+        val q = app.pocketnews.data.Markets.fetch(list)
+        if (q.isNotEmpty()) {
+            quotes = q
+            withContext(Dispatchers.IO) { store.saveQuotes(q, clock()) }
         }
     }
 
@@ -118,7 +138,10 @@ class AppState(private val store: Store, val service: NewsService, private val s
             Filter.All -> base
             Filter.Blindspot -> base.filter { it.blindspot != null }
             Filter.Updates -> base.filter { it.earlier.isNotEmpty() }
+            Filter.Alerts -> base.filter { app.pocketnews.data.Alerts.matching(it, settings.alertWords).isNotEmpty() }
+            // Schweiz: what matters most for Switzerland; Welt: what is reported most widely worldwide
             is Filter.ByRegion -> base.filter { it.region == f.region }
+                .sortedByDescending { if (f.region == Region.HOME) it.swissScore else it.globalScore }
             is Filter.ByCategory -> base.filter { it.category == f.category }
         }.take(MAX_STORIES)
     }
@@ -126,8 +149,8 @@ class AppState(private val store: Store, val service: NewsService, private val s
     fun availableFilters(): List<Filter> {
         val vis = stories.filter(::visible)
         val cats = vis.groupingBy { it.category }.eachCount()
-        return listOf(Filter.All, Filter.ByRegion(Region.CH), Filter.ByRegion(Region.WORLD)) +
-            listOfNotNull(Filter.Blindspot.takeIf { vis.any { it.blindspot != null } }, Filter.Updates.takeIf { vis.take(MAX_STORIES).any { it.earlier.isNotEmpty() } }) +
+        return listOf(Filter.All, Filter.ByRegion(Region.HOME), Filter.ByRegion(Region.WORLD)) +
+            listOfNotNull(Filter.Alerts.takeIf { settings.alertWords.isNotEmpty() && vis.any { app.pocketnews.data.Alerts.matching(it, settings.alertWords).isNotEmpty() } }, Filter.Blindspot.takeIf { vis.any { it.blindspot != null } }, Filter.Updates.takeIf { vis.take(MAX_STORIES).any { it.earlier.isNotEmpty() } }) +
             Category.entries.filter { (cats[it] ?: 0) > 0 }.map { Filter.ByCategory(it) }
     }
 
@@ -198,11 +221,15 @@ class AppState(private val store: Store, val service: NewsService, private val s
     }
 
     fun updateSettings(s: Settings) {
-        val rebuildNeeded = s.disabledSources != settings.disabledSources || s.maxAgeHours != settings.maxAgeHours
+        val rebuildNeeded = s.enabledSources != settings.enabledSources || s.home != settings.home || s.maxAgeHours != settings.maxAgeHours || s.globalSignal != settings.globalSignal
+        val refetch = s.enabledSources.any { it !in settings.enabledSources }
+        val marketsChanged = (s.watchlist != settings.watchlist || s.showMarkets != settings.showMarkets || s.home != settings.home) && s.showMarkets
         settings = s
+        I18n.lang = s.lang
         scope.launch {
             withContext(Dispatchers.IO) { store.saveSettings(s) }
-            if (rebuildNeeded) rebuild()
+            if (refetch) refresh() else if (rebuildNeeded) rebuild()
+            if (marketsChanged) runCatching { loadMarkets() }
         }
         onSettingsChanged(s)
     }
@@ -214,6 +241,7 @@ class AppState(private val store: Store, val service: NewsService, private val s
     /** For previews and UI tests. */
     fun setStoriesForTest(list: List<Story>, at: Long) { stories = list; fetchedAt = at }
     fun setDetailForTest(id: String, d: NewsService.Detail) { details[id] = d }
+    fun setQuotesForTest(q: List<app.pocketnews.data.Quote>) { quotes = q }
 
     companion object { const val MAX_STORIES = 60 }
 }

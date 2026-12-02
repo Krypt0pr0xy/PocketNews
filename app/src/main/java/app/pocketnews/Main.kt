@@ -17,5 +17,6 @@ fun Main(a: AppState) {
         Screen.SETTINGS -> SettingsScreen(a)
         Screen.SEARCH -> SearchScreen(a)
         Screen.SAVED -> SavedScreen(a)
+        Screen.REPORT -> app.pocketnews.ui.ReportScreen(a)
     }
 }

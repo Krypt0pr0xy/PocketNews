@@ -75,7 +75,7 @@ class DigestTest {
         val buffett = storyWith("Buffett")
         assertTrue(buffett.articles.none { it.title.contains("Drohne") || it.title.contains("Clooney") })
         val clooney = storyWith("Clooney")
-        assertEquals(Region.CH, clooney.region)
+        assertEquals(Region.HOME, clooney.region)
         assertTrue(clooney.articles.all { it.title.contains("Clooney") || it.teaser.contains("Clooney") })
     }
     @Test fun tamediaCountsOnce() {
@@ -85,9 +85,9 @@ class DigestTest {
         assertTrue(s.score < drohne.score / 2)
     }
     @Test fun swissStoriesAreTagged() {
-        assertEquals(Region.CH, storyWith("Staatsverweigerer").region)
+        assertEquals(Region.HOME, storyWith("Staatsverweigerer").region)
         assertEquals(Category.CRIME, storyWith("Staatsverweigerer").category)
-        assertTrue(stories.take(30).count { it.region == Region.CH } >= 8)
+        assertTrue(stories.take(30).count { it.region == Region.HOME } >= 8)
     }
     @Test fun adsAndBriefingsSkipped() {
         assertTrue(stories.none { s -> s.articles.any { it.title.contains("Das Wichtigste des Tages") || "/werbung/" in it.url } })
@@ -158,7 +158,7 @@ class ClassifierTest {
         assertEquals(Category.POLITICS, Classifier.category(listOf(art("Nationalrat lehnt Initiative ab", "Die SVP unterlag im Parlament."))))
     }
     @Test fun regions() {
-        assertEquals(Region.CH, Classifier.region(listOf(art("Brand in Winterthur", "Die Feuerwehr war im Einsatz."))))
+        assertEquals(Region.HOME, Classifier.region(listOf(art("Brand in Winterthur", "Die Feuerwehr war im Einsatz."))))
         assertEquals(Region.WORLD, Classifier.region(listOf(art("Trump trifft Putin", "Gipfel in Alaska", "tagesschau"))))
         assertEquals(Region.WORLD, Classifier.region(listOf(art("Wahl", "", "nzz", "https://www.nzz.ch/international/wahl-ld.1"))))
     }
