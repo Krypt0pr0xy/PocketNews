@@ -34,7 +34,6 @@ class Idf(docs: List<Collection<String>>) {
     private val n = docs.size.coerceAtLeast(1)
     private val df = HashMap<String, Int>().apply { for (d in docs) for (t in d.toSet()) merge(t, 1, Int::plus) }
     fun of(t: String): Double = ln((n + 1.0) / ((df[t] ?: 0) + 1.0)) + 1.0
-    fun df(t: String) = df[t] ?: 0
 
     /** TF-IDF vector; [weighted] = term list where a term may appear several times (title terms twice). */
     fun vec(weighted: List<String>): Vec {

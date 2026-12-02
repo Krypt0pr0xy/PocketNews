@@ -8,15 +8,20 @@ import java.util.zip.GZIPInputStream
 
 /** Minimal HTTP GET (HttpURLConnection, follows redirects incl. http->https, gzip, size limit). */
 object Http {
-    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/0.2"
+    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/1.0"
 
     class Response(val code: Int, val body: ByteArray, val contentType: String?) {
         fun text(): String = decode(body, contentType)
     }
 
+    /** Only web links: feeds are untrusted and must not make the app open file:, content:, intent: or javascript: URLs. */
+    fun isWebUrl(url: String?): Boolean =
+        url != null && url.length < 2048 && (url.startsWith("https://", true) || url.startsWith("http://", true)) && url.none { it.isWhitespace() }
+
     fun get(url: String, timeoutMs: Int = 12_000, maxBytes: Int = 4_000_000): Response {
         var u = url
         repeat(5) {
+            require(isWebUrl(u)) { "not a web URL" }
             val c = URL(u).openConnection() as HttpURLConnection
             c.instanceFollowRedirects = false
             c.connectTimeout = timeoutMs

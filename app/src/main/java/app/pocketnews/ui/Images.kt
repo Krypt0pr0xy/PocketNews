@@ -33,6 +33,7 @@ object Images {
     private val failed = HashSet<String>()
 
     suspend fun load(url: String, maxPx: Int): ImageBitmap? {
+        if (!Http.isWebUrl(url)) return null
         val key = "$url@$maxPx"
         cache.get(key)?.let { return it }
         if (synchronized(failed) { key in failed }) return null
@@ -40,7 +41,7 @@ object Images {
             val bytes = download(url) ?: return@withContext null
             val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
-            if (o.outWidth <= 0) return@withContext null
+            if (o.outWidth <= 0 || o.outHeight <= 0 || o.outWidth.toLong() * o.outHeight > 100_000_000L) return@withContext null
             var sample = 1
             while (o.outWidth / (sample * 2) >= maxPx && o.outHeight / (sample * 2) >= maxPx / 2) sample *= 2
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()

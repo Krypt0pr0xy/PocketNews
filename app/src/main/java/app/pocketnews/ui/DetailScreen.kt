@@ -50,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pocketnews.AppState
 import app.pocketnews.data.Leaning
+import app.pocketnews.net.Http
 import app.pocketnews.data.Sources
 import app.pocketnews.data.Story
 
@@ -133,7 +134,7 @@ fun DetailScreen(a: AppState) {
                 for (art in s.articles) {
                     val src = Sources.get(art.sourceId)
                     Column(
-                        Modifier.fillMaxWidth().clickableRow { runCatching { uri.openUri(art.url) } }.padding(vertical = 6.dp),
+                        Modifier.fillMaxWidth().clickableRow { if (Http.isWebUrl(art.url)) runCatching { uri.openUri(art.url) } }.padding(vertical = 6.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

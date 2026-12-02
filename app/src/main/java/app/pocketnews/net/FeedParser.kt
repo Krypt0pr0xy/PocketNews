@@ -23,7 +23,7 @@ object FeedParser {
     private fun item(e: Element, sourceId: String, feed: Feed): Article? {
         val title = Text.clean(htmlToText(child(e, "title") ?: return null))
         if (title.isBlank() || title.length < 8) return null
-        val url = link(e) ?: return null
+        val url = link(e)?.takeIf { Http.isWebUrl(it) } ?: return null
         val rawDesc = child(e, "description") ?: child(e, "summary") ?: child(e, "content:encoded") ?: child(e, "content") ?: ""
         var teaser = Text.clean(htmlToText(rawDesc))
         if (JUNK.any { teaser.equals(it, true) } || teaser.length < 20) {
@@ -35,7 +35,7 @@ object FeedParser {
         if (teaser.length > 700) teaser = teaser.take(700).substringBeforeLast(' ') + " …"
         val date = (child(e, "pubDate") ?: child(e, "dc:date") ?: child(e, "published") ?: child(e, "updated"))?.let { parseDate(it) } ?: 0L
         val cat = e.getElementsByTag("category").firstOrNull()?.let { (it.attr("term").ifBlank { it.text() }).trim() }?.takeIf { it.isNotBlank() }
-        return Article(sourceId, title, teaser, url, date, image(e, rawDesc), cat, feed.hint, feed.region)
+        return Article(sourceId, title, teaser, url, date, image(e, rawDesc)?.takeIf { Http.isWebUrl(it) }, cat, feed.hint, feed.region)
     }
 
     private val JUNK = listOf("Beitrag öffnen", "Weiterlesen", "Mehr lesen", "read more")

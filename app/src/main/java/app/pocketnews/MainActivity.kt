@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import app.pocketnews.data.NewsService
 import app.pocketnews.data.Store
 import app.pocketnews.ui.AppTheme
@@ -19,7 +20,10 @@ import app.pocketnews.ui.AppTheme
 class MainViewModel(app: android.app.Application) : androidx.lifecycle.AndroidViewModel(app) {
     val store = Store(app.filesDir)
     val state = AppState(store, NewsService(store), viewModelScope)
-    init { state.start() }
+    init {
+        state.start()
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { store.prune() }
+    }
 }
 
 class MainActivity : ComponentActivity() {

@@ -1,609 +1,189 @@
 <!DOCTYPE html>
 <html lang="de-DE">
 <head>
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="finews.ch">
-<meta name="application-name" content="finews.ch">
-<meta name="msapplication-TileColor" content="#2b5797">
-<meta name="theme-color" content="#ffffff">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-
 <script type="application/ld+json">{"@context": "http://schema.org","@type": "Organization","name": "finews","url":"https://www.finews.ch","email": "info(at)finews.ch","telephone": "+41442113737","logo":"https://www.finews.ch/templates/finews/images/logos/fi_logo_330.png","image":"https://www.finews.ch/images/ueberuns/finews_Schanze_500.jpg","sameAs":["https://www.facebook.com/finews.ch","https://www.twitter.com/finews_ch","https://www.youtube.com/finews","https://www.instagram.com/finews.ch/","https://www.linkedin.com/company/nachrichten"],"address": {"@type": "PostalAddress","addressLocality": "Zurich, Switzerland","postalCode": "8001","addressCountry": "CH","streetAddress": "Basteiplatz 3"},"location":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":"47.369575","longitude":"8.536055"}}}</script>
 <script type="application/ld+json">{"@context":"http://schema.org","@type":"WebSite","name":"finews.ch","url":"https://www.finews.ch","potentialAction":{"@type":"SearchAction","target":"https://www.finews.ch/service/suche?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<link rel="manifest" href="/finews-ch.webmanifest" />
-<script>
-// Loading Matomo
-var _paq = window._paq = window._paq || [];
-_paq.push(["setDomains", ["*.finews.ch","*.finews.com"]]);
-_paq.push(["enableCrossDomainLinking"]);
-_paq.push(["setExcludedQueryParams", ["?start="]]);
-_paq.push(['removeDownloadExtensions', "gif|jpg|jpeg|png"]);
-_paq.push(['trackPageView']);
-_paq.push(['enableLinkTracking']);
-_paq.push(['enableHeartBeatTimer']);
-(function() {
-  var u="https://analytics.finews.ch/";
-  _paq.push(['setTrackerUrl', u+'matomo.php']);
-  _paq.push(['setSiteId', '1']);
-  var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-  g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-})();
-// stop ga & clarity  if opt-out cookies exist
-var disableStr = 'ga-disable-G-GH766FZRM5';
-if (document.cookie.indexOf(disableStr + '=true') > -1) { window[disableStr] = true; }
-//if (document.cookie.indexOf('ClarityStop=true') > -1) { window.clarity('stop'); }
-function gaOptout() {
-  //delete local & session storage
-  window.localStorage.clear();
-  window.sessionStorage.clear();
-  /* var allCookies = document.cookie.split(';');
-  for (var i = 0; i < allCookies.length; i++) {
-	console.log(allCookies[i]);
-  } */
-  //delete all cookies
-  document.cookie.split(";").forEach(function(c) { 
-	document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
-	document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";domain=.finews.ch;path=/");
-  });
-  //set GA opt-out cookie
-  document.cookie = disableStr + '=true; expires=Thu, 31 Dec 2099 23:59:59 GMT; path=/';
-  window[disableStr] = true;
-  //stop clarity => tdb: create trigger in GTM (type: first party cookie) and block clarity tag when ClarityStop cookie exists
-  //document.cookie = 'ClarityStop=true; expires=Thu, 31 Dec 2099 23:59:59 GMT; path=/';
-  //window.clarity('stop'); 
-  //window.clarity('consent'); > instruct Clarity not to place a cookie until you obtain consent (https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-consent)
-}
-</script>
-
-
-<script>
-// Initialization of global namespace for the Google Publisher Tag (GPT) library
-window.googletag = window.googletag || {cmd: []};
-// Enable TCF v2 support for Google Analytics
-window['gtag_enable_tcf_support'] = true;
-// Google Tag Manager
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-W4QPZ95');
-</script>
-<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
-
-<script>
-console.log("Targetsections: 'Article','Finanzplatz'");
-//css breakpoints include scrollbar = window.innerWidth
-//document.documentElement.clientWidth: without scrollbar
-var width = window.innerWidth || document.documentElement.clientWidth;
-var fi_maxi1,fi_half,targetwidth;
-console.log('Window: '+width);
-if(width >= 1438) {targetwidth = '1438';} else if (width >= 1024) {targetwidth = '1024';} else if (width >= 768) {targetwidth = '768';} else {targetwidth = '520';}
-<!-- definition of adslots mobile/tablet/desktop -->
-googletag.cmd.push(function() {
-	googletag.setConfig({ disableInitialLoad: true });
-	fi_native = googletag.defineSlot('/17660003/fi_native', ['fluid', [300, 320]], 'div-gpt-ad-1451666433618-native').addService(googletag.pubads());  // Native Ad all Devices
-	//fi_mons = googletag.defineSlot('/17660003/fi_mons', [[500, 300], [500, 350], [500, 400], [500, 650]], 'div-gpt-ad-1451666433618-mons').addService(googletag.pubads()); // Monsterboard Bellow Article (slot defined in banner-code within CMS)
- 	if (width < 768) {
-		//fi_mob_inread2 = googletag.defineSlot('/17660003/fi_mob_inread2', [[1, 1], [300, 270], [320, 180]], 'div-gpt-ad-1451666433618-mob-inread2').addService(googletag.pubads()); // InRead Banner/Video Mobile (slot defined in banner-code within CMS)
-		//fi_mob_head = googletag.defineOutOfPageSlot('/17660003/fi_mob_head', 'div-gpt-ad-1451666433618-mob-head').addService(googletag.pubads()); // Floating/Welcome Ad Mobile (slot defined in banner-code within CMS)
-	} else {
-		fi_rect1 = googletag.defineSlot('/17660003/fi_rect1', [[300, 250], [300, 352], [300, 600]], 'div-gpt-ad-1451666433618-rect1').addService(googletag.pubads()); // Rectangle Top
-		fi_rect2 = googletag.defineSlot('/17660003/fi_rect2', [[300, 250]], 'div-gpt-ad-1451666433618-rect2').addService(googletag.pubads()); // Rectangle Top
-		//fi_floa = googletag.defineOutOfPageSlot('/17660003/fi_floa', 'div-gpt-ad-1451666433618-floa').addService(googletag.pubads()); // Floating/Welcome Ad Desktop & Tablet (slot defined in banner-code within CMS)
-		//fi_inread = googletag.defineSlot('/17660003/fi_inread', [[1, 1], [644, 386], [680, 408]], 'div-gpt-ad-1451666433618-inread').addService(googletag.pubads()); // InRead Banner/Video Desktop & Tablet (slot defined in banner-code within CMS)
-	}
-	if (width < 1024) {
-		fi_mob_top = googletag.defineSlot('/17660003/fi_mob_top', [[250, 250], [300, 160], [300, 250], [320, 50], [320, 100], [320, 160]], 'div-gpt-ad-1451666433618-mob-top').addService(googletag.pubads()); // Mobile Rectangle Top
-		fi_mob_mid = googletag.defineSlot('/17660003/fi_mob_mid', [[300, 250],[300, 600]], 'div-gpt-ad-1451666433618-mob-mid').addService(googletag.pubads()); // Rectangle/Halfpage Middle
-		fi_mob_foot = googletag.defineSlot('/17660003/fi_mob_foot', [[300, 250],[300, 600]], 'div-gpt-ad-1451666433618-mob-foot').addService(googletag.pubads()); // Rectangle/Halfpage Bottom
-	} else {
-		fi_maxi1 = googletag.defineSlot('/17660003/fi_maxi1', [[1, 1], [728, 90], [970, 90], [970, 250], [994, 118], [994, 250], [1040, 350], [1338, 450]], 'div-gpt-ad-1451666433618-maxi1').addService(googletag.pubads()); // Wideboard Top
-		fi_maxi2 = googletag.defineSlot('/17660003/fi_maxi2', [[728, 90], [970, 90], [970, 250], [994, 118], [994, 250], [1040, 350], [1338, 450]], 'div-gpt-ad-1451666433618-maxi2').addService(googletag.pubads()); // Wideboard Bottom
-		fi_half = googletag.defineSlot('/17660003/fi_half', [300, 600], 'div-gpt-ad-1451666433618-half').addService(googletag.pubads()); // Skyscraper Top
-		//fi_sky = googletag.defineSlot('/17660003/fi_sky', [[300, 250], [300, 352], [300, 600]], 'div-gpt-ad-1451666433618-sky').addService(googletag.pubads()); // Skyscraper Inline Top (slot defined in banner-code within CMS)
-		//fi_skyb = googletag.defineSlot('/17660003/fi_skyb', [[160, 600], [300, 600]], 'div-gpt-ad-1451666433618-skyb').addService(googletag.pubads()); // Skyscraper Inline Bottom (slot defined in banner-code within CMS)
-		//var mapping = googletag.sizeMapping().addSize([1438, 400], [[728, 90], [970, 250], [994, 118], [994, 250], [1040, 212], [1040, 350], [1338, 450]]).addSize([1024, 400], [[1, 1],[662, 135]]).addSize([0, 0], []).build(); // Billboard (slot defined in banner-code within CMS)
-		//fi_wide = googletag.defineSlot('/17660003/fi_wide', [[1, 1],[662, 135],[728, 90], [970, 250], [994, 118], [994, 250], [1040, 212], [1040, 350], [1338, 450]], 'div-gpt-ad-1451666433618-wide').addService(googletag.pubads()).defineSizeMapping(mapping); // Billboard (slot defined in banner-code within CMS)		//googletag.defineSlot('/17660003/fi_inread1', [320, 352], 'div-gpt-ad-1451666433618-inread1').addService(googletag.pubads()); // InRead Banner Home & Category (slot defined in banner-code within CMS)
-		//fi_inread1 = googletag.defineSlot('/17660003/fi_inread1', [320, 352], 'div-gpt-ad-1451666433618-inread1').addService(googletag.pubads()); // InRead Banner Home & Category (slot defined in banner-code within CMS)
-		//fi_inread2 = googletag.defineSlot('/17660003/fi_inread2', [320, 352], 'div-gpt-ad-1451666433618-inread2').addService(googletag.pubads()); // InRead Banner Home & Category (slot defined in banner-code within CMS)
-		//fi_tren = googletag.defineSlot('/17660003/fi_tren', [300, 160], 'div-gpt-ad-1451666433618-tren').addService(googletag.pubads()); // Trenner Banner (slot defined in banner-code within CMS, currently not used)
-		//fi_head = googletag.defineSlot('/17660003/fi_head', [[1, 1],[1400,500]], 'div-gpt-ad-1451666433618-head').addService(googletag.pubads());}); // Header Banner for Welcome Ad (slot defined in banner-code within CMS, currently not used))
-		//fi_topbanner = googletag.defineOutOfPageSlot('/17660003/fi_topbanner', 'div-gpt-ad-1451666433618-topbanner').addService(googletag.pubads()); // Top Banner Desktop & Tablet (placement in element topstory-divider, slot defined in banner-code within CMS, only temporarly used)
-	}
-			googletag.pubads().setTargeting('Rubrik', ['Article','Finanzplatz']);
-				googletag.pubads().setTargeting('Artikel', ['74793']);
-			googletag.pubads().setTargeting('Window', targetwidth);
-	googletag.pubads().enableSingleRequest();
-	googletag.pubads().collapseEmptyDivs();
-	googletag.enableServices();
-});
-</script>
-<script>
-function waitforconsentresponse() {
-	if (typeof window.__tcfapi === 'function') {
-		window.__tcfapi('addEventListener', 2, function(tcData, success) {
-			if (success && (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete')) {
-				googletag.cmd.push(function() {
-					googletag.pubads().refresh(); 
-				});
-			}
-		});
-	} else {
-		// Fallback, if CMP does not load
-		setTimeout(waitforconsentresponse, 100);
-	}
-}
-waitforconsentresponse();
-
-(function() {
-	// waiting for consent response, check every 0.2s
-	var cnt = 0;
-	var listenerComplete = 0;
-	var consentSetInterval = setInterval(function(){
-		cnt += 1;
-		// bail if no consent response after x loops from setInterval
-		if (cnt === 3000)
-			clearInterval(consentSetInterval);
-		// if url param is set to nocmp (?params=nocmp) and consent management platform shall not load, stop function and start ads
-		const urlParams = new URLSearchParams(window.location.search);
-		if (urlParams.has('params') && urlParams.get('params') === 'nocmp') {
-			clearInterval(consentSetInterval);
-			console.log('GDPR nocmp');
-			//googletag.cmd.push(function() {googletag.enableServices();googletag.pubads().refresh();});
-		}
-		// check if window.__tcfapi has been set
-		if (typeof window.__tcfapi !== 'undefined') {
-			clearInterval(consentSetInterval);
-			window.__tcfapi('addEventListener', 2, function(tcData,listenerSuccess) {
-				if (listenerSuccess) {
-					if (listenerComplete == 0) {
-						if (tcData.gdprApplies) {
-							// GDPR does apply
-							if (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete') {
-								// Purpose 1: Store and/or access information on a device
-								var hasDeviceStorageAndAccessConsent = tcData.purpose.consents[1] || false;
-								// Purpose 2: Use limited data to select advertising
-								var hasUseDataSelectAdvertisingConsent = tcData.purpose.consents[2] || false;
-								// Purpose 3: Create profiles for personalised advertising
-								var hasCreateProfilesPersonalisedAdvertisingConsent = tcData.purpose.consents[3] || false;
-								// google ad manager requires consent for purpose 1,2,3
-								if (hasDeviceStorageAndAccessConsent && hasUseDataSelectAdvertisingConsent && hasCreateProfilesPersonalisedAdvertisingConsent) {
-									console.log('GDPR does apply, Consent, Status: ', tcData.eventStatus);
-									//googletag.cmd.push(function() {googletag.enableServices();googletag.pubads().refresh();});
-									// analytical tag fundamental media
-									var script = document.createElement('script');
-									script.src = 'https://fml-x.com/load/38387123-c8e3-4aa2-9864-568d54ad512b';
-									document.head.appendChild(script);
-								} else {
-									console.log('GDPR does apply, No Consent, Status: ', tcData.eventStatus);
-								}
-								//console.log('addtlConsent:', tcData.addtlConsent, tcData); // tbd
-							}
-						} else {
-							// GDPR does not apply
-							console.log('GDPR does not apply, Status: ', tcData.eventStatus);
-							window.dataLayer = window.dataLayer || [];
-							function gtag(){dataLayer.push(arguments);}
-							gtag('consent', 'update', {
-							  ad_storage: 'granted',
-							  analytics_storage: 'granted',
-							  ad_user_data: 'granted',
-							  ad_personalization: 'granted',
-							  personalization_storage: 'granted',
-							  functionality_storage: 'granted',
-							  security_storage: 'granted'
-							});
-							//gtag('js', new Date());
-														//gtag('config', 'G-GH766FZRM5', {send_page_view: true});
-							//googletag.cmd.push(function() {googletag.enableServices();googletag.pubads().refresh();});
-							// analytical tag fundamental media
-							var script = document.createElement('script');
-							script.src = 'https://fml-x.com/load/38387123-c8e3-4aa2-9864-568d54ad512b';
-							document.head.appendChild(script);
-						}
-					}
-					listenerComplete++;
-				}
-			});		
-		}
-		cnt++;
-	}, 200);
-})();
-</script>
-<meta charset="utf-8">
 	<base href="https://www.finews.ch/">
-	<meta name="rights" content="Finews AG">
-	<meta name="robots" content="max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-	<meta name="description" content="Die Ausweitung der Spreads hat die Emissionstätigkeit am Schweizer Kapitalmarkt gebremst. Nicht nur die Schuldner, sondern auch die Investoren, die bereits früher im Jahr immer wieder herzhaft zugegriffen haben, halten sich nun zurück. ">
 	<title>Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</title>
-	<link href="https://www.finews.ch/component/jmap/sitemap/aifeed" rel="alternate" type="application/json" title="AI JSON Data Feed">
-	<link href="/favicon.ico" rel="icon" type="image/vnd.microsoft.icon">
-<link href="/media/plg_system_jcepro/site/css/content.min.css?86aa0286b6232c4a5b58f892ce080277" rel="stylesheet">
-	<link href="/media/plg_system_jcemediabox/css/jcemediabox.min.css?eb6775d1512159161e78f11c8b83a3a1" rel="stylesheet">
-	<style>
-			.pdf-print-icon {
-				float: right;
-			}
-		</style>
-<script type="application/json" class="joomla-script-options new">{"system.paths":{"root":"","rootFull":"https:\/\/www.finews.ch\/","base":"","baseFull":"https:\/\/www.finews.ch\/"},"csrf.token":"509d1602ff4612b51a8f4daed7b16ee1"}</script>
-	<script src="/media/system/js/core.min.js?5ffdfb5f0b13d72ebd457bf68b7c246b"></script>
-	<script src="/media/vendor/jquery/js/jquery.min.js?3.7.1"></script>
-	<script src="/media/legacy/js/jquery-noconflict.min.js?5ffdfb5f0b13d72ebd457bf68b7c246b"></script>
-	<script src="/media/mod_menu/js/menu.min.js?641b56" type="module"></script>
-	<script src="/media/plg_system_jcemediabox/js/jcemediabox.min.js?eb6775d1512159161e78f11c8b83a3a1"></script>
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.finews.ch/#/schema/BreadcrumbList/17","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.finews.ch/","name":"Startseite"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.finews.ch/news","name":"News"}},{"@type":"ListItem","position":3,"item":{"@id":"https://www.finews.ch/news/finanzplatz","name":"Finanzplatz"}},{"@type":"ListItem","position":4,"item":{"name":"Primärmarkt im November: Übersichtlich, um es höflich auszudrücken"}}]}</script>
-	<script>jQuery(document).ready(function(){WfMediabox.init({"base":"\/","theme":"squeeze","width":"","height":"","lightbox":0,"shadowbox":0,"icons":1,"overlay":1,"overlay_opacity":0.8000000000000000444089209850062616169452667236328125,"overlay_color":"#000000","transition_speed":500,"close":2,"labels":{"close":"Schlie\u00dfen","next":"N\u00e4chstes","previous":"Vorheriges","cancel":"Abbrechen","numbers":"{{numbers}}","numbers_count":"{{current}} von {{total}}","download":"Download"},"swipe":true,"expand_on_click":true,"display_mode":"fit"});});</script>
-	<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Primärmarkt im November: Übersichtlich, um es höflich auszudrücken">
-<meta name="twitter:site" content="@finews_ch">
-<meta name="twitter:creator" content="@finews_ch">
-<meta name="twitter:url" content="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk">
-<meta name="twitter:description" content="Die Ausweitung der Spreads hat die Emissionstätigkeit am Schweizer Kapitalmarkt gebremst. Nicht nur die Schuldner, sondern auch die Investoren, die bereits früher im Jahr immer wieder herzhaft zugegriffen haben, halten sich nun zurück.&nbsp;
-">
-<meta name="twitter:image" content="https://www.finews.ch/images/news/2026/12/Feuerwerk-Shutter.jpg">
-<meta property="og:title" content="Primärmarkt im November: Übersichtlich, um es höflich auszudrücken">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk">
-<meta property="og:image" content="https://www.finews.ch/images/news/2026/12/Feuerwerk-Shutter.jpg">
-<meta property="og:image:width" content="646">
-<meta property="og:image:height" content="388">
-<meta property="og:site_name" content="finews.ch">
-<meta property="og:description" content="Die Ausweitung der Spreads hat die Emissionstätigkeit am Schweizer Kapitalmarkt gebremst. Nicht nur die Schuldner, sondern auch die Investoren, die bereits früher im Jahr immer wieder herzhaft zugegriffen haben, halten sich nun zurück.&nbsp;
-">
-<meta property="og:locale" content="de-DE" />
-<meta property="og:logo" content="https://www.finews.ch/templates/finews/images/logos/fi_logo_330.png" />
-<meta property="article:published_time" content="2026-12-02 15:13:46">
-<meta property="article:publisher" content="https://www.facebook.com/finews.ch">
-<meta property="fb:admins" content="100002591613400">
-<meta property="fb:app_id" content="1741928889403130">
-	<meta property="article:tag" content="Primärmarkt">
-	<meta property="article:tag" content="November">
-	<meta property="article:tag" content="Emissiongeschäft">
-	<meta property="article:tag" content="Spreadausweitung">
-	<meta property="article:tag" content="Sekundärmarkt">
-	<meta property="article:tag" content="SIX">
-	<meta property="article:tag" content="Emissionsfeuerwerk">
-	<link rel="canonical" href="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" />
-	<!--
-<PageMap>
-   <DataObject type="document">
-	  <Attribute name="title">Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</Attribute>
-	  <Attribute name="author">Redaktion</Attribute>
-	  <Attribute name="description">Die Ausweitung der Spreads hat die Emissionstätigkeit am Schweizer Kapitalmarkt gebremst. Nicht nur die Schuldner, sondern auch die Investoren, die bereits früher im Jahr immer wieder herzhaft zugegriffen haben, halten sich nun zurück.&nbsp;
-</Attribute>
-	  <Attribute name="last_update">2026-12-02</Attribute>
-   </DataObject>
-   <DataObject type="thumbnail">
-	  <Attribute name="src" value="https://www.finews.ch/images/news/2026/12/Feuerwerk-Shutter.jpg" />
-	  <Attribute name="width" value="646" />
-	  <Attribute name="height" value="388" />
-   </DataObject>
-</PageMap>
--->
-
-<link href="/templates/finews/css/general.css?1795797954" type="text/css" rel="stylesheet" media="screen,print" />
-<link href="/templates/finews/css/common.css?1790857725" type="text/css" rel="stylesheet" media="screen,print" />
-<link href="/templates/finews/html/ai_chatbot/style.css?20261127195433" type="text/css" rel="stylesheet" media="screen,print" />
-<script src="/templates/finews/js/custom.js?1781620668"></script>
-<script src="/templates/finews/html/ai_chatbot/browser.js"></script>
-<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
-<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png" />
-<link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon-60x60.png" />
-<link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon-72x72.png" />
-<link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png" />
-<link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png" />
-<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png" />
-<link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon-144x144.png" />
-<link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png" />
-<link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon-192x192.png" />
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#7b7e85" />
 </head>
 <body>
-
-
-<!--<noscript><img referrerpolicy="no-referrer-when-downgrade" src="https://analytics.finews.ch/matomo.php?idsite=1&amp;rec=1" width="1" height="1" alt="" style="position:absolute;top:0;width:1px;height:1px;border:0;" /></noscript>-->
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QPZ95" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<div id="page" class="article">
-
-    
-  <!-- header -->
-
-  <!-- navigation mobile --> 
-  
+<div id="page">
   <div id="navigation-mobile">
-    <div class="back-button"><img src="/templates/finews/images/back_12x21.png" alt="Back" onClick="window.history.back()"></div>
-                  <div class="search-button"><a href="/service/suche"><img src="/templates/finews/images/lupe_21x21.png" alt="Search"></a></div>
-                  
-          <div class="menu-open"><img src="/templates/finews/images/menu_26x26.png" alt="Menu open"></div>
-      <div class="menu-close"><img src="/templates/finews/images/menu_26x26.png" alt="Menu close"></div>
-      <div class="moduletable _menu mobile">
-        <ul class="mod-menu mod-list nav ">
-<li class="nav-item item-181"><a href="/" title="News">Home</a></li><li class="nav-item item-182"><a href="/news/banken" title="News Banken">Banken</a></li><li class="nav-item item-2036"><a href="/news/asset-management" title="Asset Management">Asset Management</a></li><li class="nav-item item-183"><a href="/news/versicherungen" title="News Versicherungen">Versicherungen</a></li><li class="nav-item item-184 current active"><a href="/news/finanzplatz" title="News Finanzplatz">Finanzplatz</a></li><li class="nav-item item-191"><a href="/news/job-karussell" title="News People">People</a></li><li class="nav-item item-190"><a href="/themen/high-end" title="News aus der Welt der Reichsten">High-End</a></li><li class="nav-item item-725"><a href="/themen/leben-karriere" title="finews.life">Leben &amp; Karriere</a></li><li class="nav-item item-192"><a href="/themen/fintech" title="Financial Technologies">Fintech</a></li><li class="nav-item item-1517"><a href="/news/mediathek" title="finews-TV">Mediathek</a></li><li class="nav-item item-185"><a href="/news/english-news" title="English News">English News</a></li><li class="nav-item item-189"><a href="/news/middle-east" title="Interviews">Middle East</a></li><li class="nav-item item-724"><a href="https://www.finews.asia" title="Die wichtigsten Finanznachrichten im Web" target="_blank" rel="noopener noreferrer">Asia</a></li><li class="nav-item item-1006"><a href="/service/advertorials" title="Advertorials">Advertorials</a></li><li class="nav-item item-188"><a href="/service/newsletter/user/modify" title="Newsletter abonnieren">Newsletter</a></li><li class="nav-item item-186"><a href="/ueber-uns/profil" title="Das Team von finews.ch">Über uns</a></li><li class="nav-item item-426"><a href="/ueber-uns/anzeigen" title="Werbung">Werbung</a></li><li class="nav-item item-347"><a href="/service/suche" title="Auf finews.ch suchen">Suche</a></li></ul>
+    <div><img src="/templates/finews/images/back_12x21.png" alt="Back" onClick="window.history.back()"></div>
+                  <div><a href="/service/suche"><img src="/templates/finews/images/lupe_21x21.png" alt="Search"></a></div>
+          <div><img src="/templates/finews/images/menu_26x26.png" alt="Menu open"></div>
+      <div><img src="/templates/finews/images/menu_26x26.png" alt="Menu close"></div>
+      <div>
+        <ul>
+<li><a href="/" title="News">Home</a></li><li><a href="/news/banken" title="News Banken">Banken</a></li><li><a href="/news/asset-management" title="Asset Management">Asset Management</a></li><li><a href="/news/versicherungen" title="News Versicherungen">Versicherungen</a></li><li><a href="/news/finanzplatz" title="News Finanzplatz">Finanzplatz</a></li><li><a href="/news/job-karussell" title="News People">People</a></li><li><a href="/themen/high-end" title="News aus der Welt der Reichsten">High-End</a></li><li><a href="/themen/leben-karriere" title="finews.life">Leben &amp; Karriere</a></li><li><a href="/themen/fintech" title="Financial Technologies">Fintech</a></li><li><a href="/news/mediathek" title="finews-TV">Mediathek</a></li><li><a href="/news/english-news" title="English News">English News</a></li><li><a href="/news/middle-east" title="Interviews">Middle East</a></li><li><a href="https://www.finews.asia" title="Die wichtigsten Finanznachrichten im Web" target="_blank" rel="noopener noreferrer">Asia</a></li><li><a href="/service/advertorials" title="Advertorials">Advertorials</a></li><li><a href="/service/newsletter/user/modify" title="Newsletter abonnieren">Newsletter</a></li><li><a href="/ueber-uns/profil" title="Das Team von finews.ch">Über uns</a></li><li><a href="/ueber-uns/anzeigen" title="Werbung">Werbung</a></li><li><a href="/service/suche" title="Auf finews.ch suchen">Suche</a></li></ul>
 </div>
-
       </div>
-
-  <!-- logo -->    
-
-  <div class="logo-bar clearfix">
-    <div class="logo-container clearfix">
-      <div class="logo-image">
+  <div>
+    <div>
+      <div>
       <a href="/">
-      <img src="/templates/finews/images/spacer.gif" alt="Site Logo" class="logo-spacer">
+      <img src="/templates/finews/images/spacer.gif" alt="Site Logo">
       </a>
       </div>
-
 	      </div>
   </div>
-  
-  <!-- navigation top -->
-  
-  <div class="navigation-bar topnav clearfix">
-    <div class="navigation-container clearfix">
-      <div class="logo-date">
+  <div>
+    <div>
+      <div>
         Mittwoch, 02. Dezember 2026      </div>
-      
-            
     </div>
   </div>
-  
-  <!-- content -->
-  
-  <div id="content" class="clearfix">
-  
-        
-    <!-- breadcrumbs -->
-    
-        <div class="moduletable breadcrumb clearfix">
-        <nav class="mod-breadcrumbs__wrapper" aria-label="Navigationspfad">
-    <ol class="mod-breadcrumbs breadcrumb px-3 py-2">
-                    <li class="mod-breadcrumbs__divider float-start">
-                <span class="divider icon-location icon-fw" aria-hidden="true"></span>
+  <div id="content">
+        <div>
+        <nav aria-label="Navigationspfad">
+    <ol>
+                    <li>
+                <span aria-hidden="true"></span>
             </li>
-        
-        <li class="mod-breadcrumbs__item breadcrumb-item"><a href="/news" class="pathway"><span>News</span></a></li><li class="mod-breadcrumbs__item breadcrumb-item"><a href="/news/finanzplatz" class="pathway"><span>Finanzplatz</span></a></li><li class="mod-breadcrumbs__item breadcrumb-item active"><span>Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</span></li>    </ol>
+        <li><a href="/news"><span>News</span></a></li><li><a href="/news/finanzplatz"><span>Finanzplatz</span></a></li><li><span>Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</span></li>    </ol>
     </nav>
 </div>
-
-        
-        
-    <div id="wrapper" class="clearfix"> 
-      
-      <!-- component -->
-      
-      <div class="component clearfix">
-                <!--googleoff: all-->
-<div class="moduletable wideboard">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_maxi1 -->
-<div id="gpt_fi_maxi1" style="display:none;"></div>
-<style>#div-gpt-ad-1451666433618-maxi1 div[id^="google_ads_iframe"]{display:none !important;}</style>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 1024) {
-	document.getElementById('gpt_fi_maxi1').innerHTML = '<div id="div-gpt-ad-1451666433618-maxi1" style="display:none;"></div>';
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-maxi1');});
-	var i = 1;
-	var intervalbb = setInterval(function() {showBillboard();}, 500);
-	function showBillboard() {
-		if(jQuery('#div-gpt-ad-1451666433618-maxi1').css('display') != 'block' && jQuery('#div-gpt-ad-1451666433618-maxi1').hasClass("hidediv") == false) {
-			jQuery('#gpt_fi_maxi1').attr('style','display:block;');
-			jQuery('#div-gpt-ad-1451666433618-maxi1').has('iframe').css('display','block');
-			jQuery('#div-gpt-ad-1451666433618-maxi1 div[id^="google_ads_iframe"]').attr('style','display:block !important;');
-		} else {
-			clearInterval(intervalbb);
-		}
-		if (i == 10) {clearInterval(intervalbb);}
-		i++;
-	}
-}
-</script>            </div>
-
+    <div id="wrapper"> 
+      <div>
+<div>
+        <div>
+    <div>
+<div id="gpt_fi_maxi1"></div>
+            </div>
 </div>
 </div>
-<div id="content-right" class="clearfix" data-nosnippet><div class="moduletable halfpage-top noborder halfpage top-right m111">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_half -->
-<div id="gpt_fi_half" style="display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 1024) {
-	document.getElementById('gpt_fi_half').innerHTML = '<div id="div-gpt-ad-1451666433618-half" style="width:300px;height:600px;padding-bottom:20px;"></div>';
-	document.getElementById('gpt_fi_half').style.display = "block";
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-half');});
-}
-</script>            </div>
-
+<div id="content-right" data-nosnippet><div>
+        <div>
+    <div>
+<div id="gpt_fi_half"></div>
+            </div>
 </div>
 </div>
-</div><!--googleon: all-->
-
-
-<div class="item-page" itemscope itemtype="https://schema.org/Article">
-  <meta itemprop="inLanguage" content="de-DE">
+</div>
+<div itemscope itemtype="https://schema.org/Article">
   <span itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <meta itemprop="name" content="Redaktion">
-    <meta itemprop="url" content="https://www.finews.ch/ueber-uns/profil">
   </span>
   <span itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="finews">
     <span itemprop="logo" itemscope itemtype="http://schema.org/ImageObject">
-      <meta itemprop="url" content="https://www.finews.ch/templates/finews/images/logos/fi_logo_330.png">
     </span>
   </span>
-  <meta itemprop="image" content="https://www.finews.ch/images/news/2026/12/Feuerwerk-Shutter.jpg">
-  <meta itemprop="datePublished" content="2026-12-02 15:13:46Z">
-  <meta itemprop="dateModified" content="2026-12-02 15:13:46Z">
-  <meta itemprop="articleSection" content="Finanzplatz">
-  <meta itemprop="mainEntityOfPage" content="True">
-  
-    <div class="article-container clearfix">
-
-    <div class="article-element-text">
-      <span class="label section">  </span>      <h1 itemprop="headline">Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h1>
+    <div>
+    <div>
+      <span>  </span>      <h1 itemprop="headline">Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h1>
       <p><strong>Die Ausweitung der Spreads hat die Emissionstätigkeit am Schweizer Kapitalmarkt gebremst. Nicht nur die Schuldner, sondern auch die Investoren, die bereits früher im Jahr immer wieder herzhaft zugegriffen haben, halten sich nun zurück.&nbsp;</strong></p>
                 </div>
-    
-        <div class="article-element-image">
-      <img src="/images/cache/f4b0d97b643c66f58854002db0db42d3_w646_h388_cp_mo_webp-q80.webp" class="" alt="Die federführenden Banken bereiten sich auf das traditionelle «Emissionsfeuerwerk» im Januar vor. (Bild: Shutterstock)" width="646" height="388" loading="lazy">
-      <span class="img-caption">
+        <div>
+      <img src="/images/cache/f4b0d97b643c66f58854002db0db42d3_w646_h388_cp_mo_webp-q80.webp" alt="Die federführenden Banken bereiten sich auf das traditionelle «Emissionsfeuerwerk» im Januar vor. (Bild: Shutterstock)" width="646" height="388" loading="lazy">
+      <span>
 	  	Die federführenden Banken bereiten sich auf das traditionelle «Emissionsfeuerwerk» im Januar vor. (Bild: Shutterstock)      </span>
     </div>
-	
-        <div class="article-links" style="bottom:202px;">
+        <div>
       <p>Weitere Artikel</p>
       <ul>
-                	<li class="content-links-c">
+                	<li>
           	<a href="https://www.finews.ch/news/finanzplatz/74279-primaermarkt-allzeitrekord-kapitalmarkt-premieren-via-outlets-stadt-neuenburg" target="_blank"  rel="nofollow noopener noreferrer">Primärmarkt im Oktober: 2026 ist bereits das Allzeitrekordjahr</a>        	</li>
                 </ul>
     </div>
-        
-        <div class="icon-bar clearfix">
-      <div class="social-print">
-        <div class="social">
+        <div>
+      <div>
+        <div>
           <ul>
-            <li><a href="https://x.com/intent/post?text=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&amp;url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" data-rel="popup" rel="nofollow" title="Share on X" role="button" aria-label="Share on X" target="_blank"><span class="share-article" id="X" style="background:url(/templates/finews/x.png);background:url(/templates/finews/images/x.svg),linear-gradient(transparent, transparent) no-repeat;background-size:26px 26px;"></span></a></li>
-            <li><a href="https://www.facebook.com/share.php?u=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" data-rel="popup" rel="nofollow" title="Share on Facebook" role="button" aria-label="Share on Facebook" target="_blank"><span class="share-article" id="Facebook" style="background:url(/templates/finews/facebook.png);background:url(/templates/finews/images/facebook.svg),linear-gradient(transparent, transparent) no-repeat;background-size:26px 26px;"></span></a></li>
-            <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" data-rel="popup" rel="nofollow" title="Share on LinkedIn" role="button" aria-label="Share on LinkedIn" target="_blank"><span class="share-article" id="Linkedin" style="background:url(/templates/finews/linkedin.png);background:url(/templates/finews/images/linkedin.svg),linear-gradient(transparent, transparent) no-repeat;background-size:26px 26px;"></span></a></li>
-                        <li><a href="https://www.xing.com/social_plugins/share?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" data-rel="popup" rel="nofollow" title="Share on XING" role="button" aria-label="Share on XING" target="_blank"><span class="share-article" id="Xing" style="background:url(/templates/finews/xing.png);background:url(/templates/finews/images/xing.svg),linear-gradient(transparent, transparent) no-repeat;background-size:26px 26px;"></span></a></li>
-                                                <li><a href="https://t.me/share/url?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" data-rel="popup" rel="nofollow" title="Share on Telegram" role="button" aria-label="Share on Telegram" target="_blank"><span class="share-article" id="Telegram" style="background:url(/templates/finews/telegram.png);background:url(/templates/finews/images/telegram.svg),linear-gradient(transparent, transparent) no-repeat;background-size:26px 26px;"></span></a></li>
+            <li><a href="https://x.com/intent/post?text=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&amp;url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" rel="nofollow" title="Share on X" role="button" aria-label="Share on X" target="_blank"><span id="X"></span></a></li>
+            <li><a href="https://www.facebook.com/share.php?u=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" rel="nofollow" title="Share on Facebook" role="button" aria-label="Share on Facebook" target="_blank"><span id="Facebook"></span></a></li>
+            <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" rel="nofollow" title="Share on LinkedIn" role="button" aria-label="Share on LinkedIn" target="_blank"><span id="Linkedin"></span></a></li>
+                        <li><a href="https://www.xing.com/social_plugins/share?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" rel="nofollow" title="Share on XING" role="button" aria-label="Share on XING" target="_blank"><span id="Xing"></span></a></li>
+                                                <li><a href="https://t.me/share/url?url=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" rel="nofollow" title="Share on Telegram" role="button" aria-label="Share on Telegram" target="_blank"><span id="Telegram"></span></a></li>
           </ul>
         </div>
-                <div class="icons">
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton-74793">
-            <li class="email-icon"> <a href="mailto:?subject=Primärmarkt im November: Übersichtlich, um es höflich auszudrücken&body=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" title="E-Mail-Adresse" rel="nofollow"> <span class="icon-envelope share-article" id="Email" aria-hidden="true"></span> </a> </li>
-            <li class="print-icon"> <a href="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk?tmpl=component&amp;print=1&amp;layout=default" title="Drucken" onclick="window.open(this.href,'win2','status=no,toolbar=no,scrollbars=yes,titlebar=no,menubar=no,resizable=yes,width=640,height=480,directories=no,location=no'); return false;" rel="nofollow"> <span class="icon-print" aria-hidden="true"></span> </a> </li>
-            <li class="print-icon"> <a href="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk?tmpl=component&amp;format=pdf" onclick="window.open(this.href,'win2','status=no,toolbar=no,scrollbars=yes,titlebar=no,menubar=no,resizable=yes,width=640,height=480,directories=no,location=no'); return false;" title="PDF" rel="nofollow"> <span class="glyphicon glyphicon-file icon-file"></span> </a> </li>
+                <div>
+          <ul aria-labelledby="dropdownMenuButton-74793">
+            <li> <a href="mailto:?subject=Primärmarkt im November: Übersichtlich, um es höflich auszudrücken&body=https%3A%2F%2Fwww.finews.ch%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" title="E-Mail-Adresse" rel="nofollow"> <span id="Email" aria-hidden="true"></span> </a> </li>
+            <li> <a href="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk?tmpl=component&amp;print=1&amp;layout=default" title="Drucken" rel="nofollow"> <span aria-hidden="true"></span> </a> </li>
+            <li> <a href="https://www.finews.ch/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk?tmpl=component&amp;format=pdf" title="PDF" rel="nofollow"> <span></span> </a> </li>
           </ul>
         </div>
               </div>
     </div>
-    
-    <div class="article-element-date">
-                        <span class="label date">Mittwoch, 02. Dezember 2026 16:13</span>
+    <div>
+                        <span>Mittwoch, 02. Dezember 2026 16:13</span>
           </div>    
-
-        <div class="article-element-author">
-      <div class="author">
-                <div class="authorimage"><img src="/templates/finews/images/authors/121.jpg" alt="" width="80" height="80" loading="lazy" /></div>
-                		<div class="authorname">
-		Von <a href="mailto:peter.kuster@finews.ch">Peter Kuster</a> <span style="font-weight:normal;">| Redaktor</span>		</div>
+        <div>
+      <div>
+                <div><img src="/templates/finews/images/authors/121.jpg" alt="" width="80" height="80" loading="lazy" /></div>
+                		<div>
+		Von <a href="mailto:peter.kuster@finews.ch">Peter Kuster</a> <span>| Redaktor</span>		</div>
       </div>
     </div>
-        
   </div>
-    
-    
-  <div id="content-left" class="clearfix">
-            
-    <div class="article-body">
-      <div class="gsp_full_player"></div>
-      <h2 style="display:none;">Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h2>
+  <div id="content-left">
+    <div>
+      <div></div>
+      <h2>Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h2>
       <div itemprop="articleBody">
-	         
 <p>Das war ein klar unterdurchschnittlicher Emissionsmonat. Gemäss der Statistik der Zürcher Kantonalbank (ZKB) muss man ins Jahr 2020 zurückgehen, bis man einen schwächeren November findet (Angaben jeweils ohne Anleihen der Eidgenossenschaft).</p>
 <p>Das Emissionsvolumen beträgt nur 4,38 Milliarden Franken und kontrastiert besonders stark mit dem Vormonat. Noch nie war nämlich in einem Oktober am Schweizer Kapitalmarkt ein so hoher Wert&nbsp;(7,3 Milliarden Franken) an frischen Obligationen wie 2026 verzeichnet worden.</p>
 <p><img src="/images/cache/6ec33831019aa6cd31c77fe984bcc21c_w646_mo_webp-q80.webp" alt="ZKB Neuemissionsvolumen" width="646" height="291" loading="lazy"></p>
-<p><span style="font-size: 10pt;"><em>Monatliches Emissionsvolumen im Vorjahresvergleich (Grafik: ZKB).</em></span></p>
+<p><span><em>Monatliches Emissionsvolumen im Vorjahresvergleich (Grafik: ZKB).</em></span></p>
 <p>Die ZKB führt die flaue Emissionstätigkeit u.a. auf das dieses Jahr bereits reichhaltige Angebot zurück. Bereits seit Ende Oktober steht fest, dass 2026 am Primärmarkt ein Allzeitrekord resultieren wird, bisheriger Rekordhalter war 2009 mit 88,9 Milliarden Franken.</p>
 <p>Mit anderen Worten: Anleger, die z.B. aufgrund von Fälligkeiten oder Neugeldern unbedingt in Obligationen investieren mussten, haben bereits ausgiebig Gelegenheit gehabt, dies auch zu tun. Die Spreads (Renditedifferenzen gegenüber Bundesanleihen oder Swapmarkt) hätten sich ausgeweitet, was opportunistische Anleger abgeschreckt habe, argumentiert die Staatsbank weiter.</p>
 <p><img src="/images/cache/ca688e19dc1f58d47ad8f3fadabe2537_w646_mo_webp-q80.webp" alt="ZKB Spreads SBI" width="646" height="724" loading="lazy"></p>
-<p><span style="font-size: 10pt;"><em>Im Swiss Bond Index (SBI) gemessene Spreads gegenüber Swaps haben sich ausgeweitet. (Grafik: ZKB)</em></span></p>
+<p><span><em>Im Swiss Bond Index (SBI) gemessene Spreads gegenüber Swaps haben sich ausgeweitet. (Grafik: ZKB)</em></span></p>
 <p>Raiffeisen hat im November ebenfalls eine Spread-Ausweitung speziell bei High-Grade-Emittenten (Schuldner mit einem Rating im Bereich der Anlagequalität) und Financials beobachtet, «trotz des begrenzten Angebots». Weitere Spreads waren auch wegen «der geringen Liquidität im Sekundärmarkt» zu registrieren. Die Bedingungen im Obligationenhandel bilden eine wichtige Referenz für das Pricing von Emissionen am Primärmarkt. Grössere Spreads bedeuten aus Sicht der Schuldner höhere Refinanzierungskosten, was naturgemäss die Emissionstätigkeit dämpft.</p>
 <p>Die am Dienstag&nbsp;<a href="https://www.six-group.com/de/newsroom/media-releases/2026/20261201-keyfigures-exchange-november-2026.html" target="_blank" rel="noopener">veröffentlichte Handelsstatistik der SIX</a> zeigt allerdings, dass sich zumindest die Volumen im Sekundärmarkt gut gehalten haben. Im November betrug der Umsatz 11,2 Milliarden Franken, ein Plus von 12,3 Prozent zum Vormonat und von 10,8 zum Vorjahresmonat. Insgesamt wurden heuer bisher Obligationen über 123,1 Milliarden umgeschlagen, gegenüber Vorjahr ebenfalls ein Plus, von immerhin 5,3 Prozent.&nbsp;</p>
 <p>Einzelne Transaktionen seien auf das erste Quartal 2027 verschoben worden, berichtet Raiffeisen und nennt Montag, den 4. Januar, als «das erste Platzierungsfenster» für den für das Emissionsgeschäft und die federführenden Banken traditionell sehr betriebsamen ersten Monat des Jahres.</p>
 <p><img src="/images/cache/1cf89c4effcf96d11470a1b808fcbb40_w646_mo_webp-q80.webp" alt="Raiffeisen Inland Ausland" width="646" height="320" loading="lazy"></p>
-<p><span style="font-size: 10pt;"><em>Emissionsvolumen inländischer und ausländischer Schuldner im Mehrjahresvergleich (Grafik: Raiffeisen)</em></span></p>
+<p><span><em>Emissionsvolumen inländischer und ausländischer Schuldner im Mehrjahresvergleich (Grafik: Raiffeisen)</em></span></p>
 <p>Im Inlandsegment lag das Emissionsvolumen im November gemäss Raiffeisen 58,6 Prozent unter dem Vorjahreswert. Aktiv waren wie üblich die beiden Pfandbriefinstitute; die Pfandbriefbank und die Pfandbriefzentrale lancierten jeweils eine Neuemission und drei Aufstockungen. Als einziger Kanton war Bern unterwegs, die Kantonalbanken erschienen zu dritt (St. Gallen, Uri und Wallis), wobei die Walliser einen Floater anboten. Quasi ein heimischer High Yield war Andermatt Swiss Alps, weder von internationalen Agenturen noch Fedafin, UBS oder ZKB geratet, dafür mit einem stolzen Coupon von 3 Prozent für zwei Jahre versehen.</p>
 <p>Die Europäische Gesellschaft für die Finanzierung von Eisenbahnmaterial Eurofima, ein supranationales Emissionsvehikel mit Gründungsjahr 1954 und Sitz in Basel, stockte eine Anleihe auf, die Kraftwerke Linth-Limmern retteten die Ehre der Versorger.</p>
 <p><strong>Thermo Fisher und Air Liquide</strong></p>
 <p>Das Auslandsegment wurde von zwei Corporates dominiert. Zum einen war Thermo Fisher Scientific, ein US-Unternehmen aus dem Life-Science-Sektor, mit gleich vier Tranchen am Markt. Zum anderen lancierte Air Liquide France eine Dreifachtranche. «Trotz einer Neuemissionsprämie blieb die Nachfrage lediglich moderat», kommentiert die (an der Transaktion nicht beteiligte) Raiffeisen. Fast gleichlautend äussert sich die (ebenfalls nicht involvierte) ZKB: Trotz einer Prämie von 5 bis 12. Basispunkten habe man «lediglich» 390 Millionen platzieren können.</p>
 <p>Die norwegische Kommunalbanken stockte eine Anleihe auf, die spanische Banco Bilbao Vizcaya Argentaria (BBVA) begab zwei Green Bonds. Die Internationale Bank für Wiederaufbau und Entwicklung, das wichtigste Institut der Weltbank-Gruppe, stockte eine nachhaltige Anleihe auf. Und Grand City Properties, eine auf Wohnliegenschaften spezialisierte deutsche Immobiliengesellschaft, platzierte eine Neuemission.</p>
 <p>Man darf gespannt sein, ob die federführenden Banken auch der Annahme der einschlägigen Volksinitiative Ende November das traditionelle Emissionsfeuerwerk im Januar zünden werden...</p>            </div>
-      <!--googleoff: all-->
       <div id="inner-bottom" data-nosnippet>
             </div>
-      <!--googleon: all-->
     </div>
-
-	    <!--googleoff: all-->
     <div id="inner-left" data-nosnippet>
-      <div class="moduletable advertorial-inner-left m325">
-        	
-		<div class="teaser-element sponsored">
-		  <a class="teaser-element-sponsored-link" href="/service/advertorials/74477-valser-chefs-florentina-birlo-the-counter-zuerich-sommeliere-gastfreundschaft-the-coca-cola-company" id="teaser_article_74477">
-	  	  <div class="teaser-element-image">
+      <div>
+		<div>
+		  <a href="/service/advertorials/74477-valser-chefs-florentina-birlo-the-counter-zuerich-sommeliere-gastfreundschaft-the-coca-cola-company" id="teaser_article_74477">
+	  	  <div>
 	  	  			<img src="/images/cache/5421b2d6835211ee2e907a7ab4b06022_w300_h180_cp_webp-q80.webp" alt="Gastgeberin Florentina Birlo. (Bild: The Counter)" width="300" height="180" loading="lazy">
 	  	  	  	  </div>
-	  	  <div class="teaser-element-text">
-            <span class="label section">ADVERTORIAL</span>
-	  		<h2 class="item-title">Florentina Birlo: Wenn Gastfreundschaft wichtiger wird als Fachwissen</h2>
+	  	  <div>
+            <span>ADVERTORIAL</span>
+	  		<h2>Florentina Birlo: Wenn Gastfreundschaft wichtiger wird als Fachwissen</h2>
 	  	  </div>
 	  	  </a>
         </div>
-        
-		
-		<div class="teaser-element sponsored">
-		  <a class="teaser-element-sponsored-link" href="/service/advertorials/74403-vaneck-philipp-schlegel-halbleiteraktien-schwankungen-chinas-chip-oekosystem" id="teaser_article_74403">
-	  	  <div class="teaser-element-image">
+		<div>
+		  <a href="/service/advertorials/74403-vaneck-philipp-schlegel-halbleiteraktien-schwankungen-chinas-chip-oekosystem" id="teaser_article_74403">
+	  	  <div>
 	  	  			<img src="/images/cache/db28a5ff1ae4fd90b025abc4718c95ed_w300_h180_cp_webp-q80.webp" alt="Philipp Schlegel. (Bild: VanEck)" width="300" height="180" loading="lazy">
 	  	  	  	  </div>
-	  	  <div class="teaser-element-text">
-            <span class="label section">ADVERTORIAL</span>
-	  		<h2 class="item-title">Halbleiter: Warum der Blick nach vorn zählt</h2>
+	  	  <div>
+            <span>ADVERTORIAL</span>
+	  		<h2>Halbleiter: Warum der Blick nach vorn zählt</h2>
 	  	  </div>
 	  	  </a>
         </div>
-        
 	</div>
-<div class="moduletable advertorial-inner-left m193">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_native -->
-<div id="div-gpt-ad-1451666433618-native" style="text-align:center;"></div>
-<script type="text/javascript">
-googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-native');});
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="div-gpt-ad-1451666433618-native"></div>
+            </div>
 </div>
 </div>
-<div class="moduletable rectangle rect1">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_rect1 -->
-<div id="gpt_fi_rect1" style="width:300px;height:311px;display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 768) {
-	document.getElementById('gpt_fi_rect1').innerHTML = '<div id="div-gpt-ad-1451666433618-rect1"></div>';
-	document.getElementById('gpt_fi_rect1').style.display = "block";
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-rect1');});
-	//setInterval(function(){googletag.pubads().refresh([fi_rect1]);}, 60000);	
-}
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="gpt_fi_rect1"></div>
+            </div>
 </div>
 </div>
-<div class="moduletable related">
-            <h3 >Zum Thema</h3>        <ul class="relateditems related">
+<div>
+            <h3 >Zum Thema</h3>        <ul>
   <li>
     	<a href="/news/finanzplatz/74763-six-handel-umsatz-transaktionen-zuerich-madrid-november-2026" id="mod_related_items_74763">
     <img src="/images/cache/6fbe59d52e0af47988c1a8b3b2a548e5_w100_h60_cp_webp-q80.webp" alt="SIX-Börsen verzeichnen im November deutlich mehr Handelsumsatz" width="100" height="60" loading="lazy">    
@@ -636,632 +216,491 @@ if (width >= 768) {
   </li>
 </ul>
 </div>
-<div class="moduletable rectangle rect3">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_sky -->
-<div id="gpt_fi_sky" style="display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 1400) {
-	document.getElementById('gpt_fi_sky').innerHTML = '<div id="div-gpt-ad-1451666433618-sky"></div>';
-	document.getElementById('gpt_fi_sky').style.display = "block";
-	googletag.cmd.push(function() {
-		fi_sky = googletag.defineSlot('/17660003/fi_sky', [[300, 250], [300, 352], [300, 600]], 'div-gpt-ad-1451666433618-sky').addService(googletag.pubads());
-		googletag.display('div-gpt-ad-1451666433618-sky');
-	});
-	//setInterval(function(){googletag.pubads().refresh([fi_sky]);}, 60000);	
-}
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="gpt_fi_sky"></div>
+            </div>
 </div>
 </div>
-<div class="moduletable newsletter m127">
+<div>
             <h3 >Newsletter abonnieren</h3>        
-<div class="subscribe">
-<div class="subscribe-intro">Damit Sie sicher nichts verpassen: Täglich und kostenlos die wichtigsten News.</div>
+<div>
+<div>Damit Sie sicher nichts verpassen: Täglich und kostenlos die wichtigsten News.</div>
 <form id="subscribe" name="subscribe">
-<input type="button" value="finews.ch jetzt abonnieren" class="subscribebutton" onclick="window.location.href='/service/newsletter/user/modify';"/>
+<input type="button" value="finews.ch jetzt abonnieren"/>
 </form>
 </div>
 </div>
-<div class="moduletable rectangle rect2">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_rect2 -->
-<div id="gpt_fi_rect2" style="width:300px;height:311px;display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 768) {
-	document.getElementById('gpt_fi_rect2').innerHTML = '<div id="div-gpt-ad-1451666433618-rect2"></div>';
-	document.getElementById('gpt_fi_rect2').style.display = "block";
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-rect2');});
-	//setInterval(function(){googletag.pubads().refresh([fi_rect2]);}, 60000);
-}
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="gpt_fi_rect2"></div>
+            </div>
 </div>
 </div>
     </div>
-    <!--googleon: all-->
-    
-		
   </div>
-
 </div>
-
-<!--googleoff: all-->
-<div id="content-bottom" class="clearfix" data-nosnippet>
-  <!-- topstories -->
-<div class="mod-articles outer m330 articles-large-img">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title"><a href="/themen/backstage">Backstage</a></div>
-                	
-        <div class="topstory-container clearfix">
+<div id="content-bottom" data-nosnippet>
+<div>
+  <div>
+                    <div><a href="/themen/backstage">Backstage</a></div>
+        <div>
           <a href="/themen/high-end/74781-chris-k-franzen-mit-36-bin-ich-zum-ersten-mal-motorrad-gefahren-managing-director-buergenstock" id="teaser_article_74781">
-          <div class="topstory-element-image">
+          <div>
                     	<img src="/images/cache/7bbb0909007918108d22cda00683ad5f_w646_h388_cp_webp-q80.webp" alt="" width="646" height="388" loading="lazy">
                     </div>
-          <div class="topstory-element-text">
-            <h1 class="item-title">Chris K. Franzen: «Mit 36 bin ich zum ersten Mal Motorrad gefahren»</h1>
-		  	<span class="label">Mittwoch, 02. Dezember 2026 14:02          	 | Lynn Seelhofer</span>            
+          <div>
+            <h1>Chris K. Franzen: «Mit 36 bin ich zum ersten Mal Motorrad gefahren»</h1>
+		  	<span>Mittwoch, 02. Dezember 2026 14:02          	 | Lynn Seelhofer</span>            
           </div>
           </a>
                   </div>
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74656-jan-de-schepper-yuh-ceo-interview-backstage" id="teaser_article_74656">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/4670fecf263cce6aeb743d2797708260_w300_h180_cp_webp-q80.webp" alt="Yuh-Chef Jan De Schepper. (Bild: zVg)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Jan De Schepper: «Big Tech sollte ähnlich strengen Regeln unterliegen wie Banken»</h2>
-          <span class="label">Mittwoch, 25. November 2026 14:03</span>
+          <div>
+          <h2>Jan De Schepper: «Big Tech sollte ähnlich strengen Regeln unterliegen wie Banken»</h2>
+          <span>Mittwoch, 25. November 2026 14:03</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74549-gunnar-hauptmann-ceo-st-gallen-symposium-backstage-interview" id="teaser_article_74549">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/5fa0df4cb0fa16ec633d511e05d04e19_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Gunnar Hauptmann: «Everybody's Darling ist am Ende everybody's Depp»</h2>
-          <span class="label">Mittwoch, 18. November 2026 14:02</span>
+          <div>
+          <h2>Gunnar Hauptmann: «Everybody's Darling ist am Ende everybody's Depp»</h2>
+          <span>Mittwoch, 18. November 2026 14:02</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74436-oliver-schneider-wellington-management-head-of-office-backstage" id="teaser_article_74436">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/dcff1a12f6d200d1d0126b618639dc19_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Oliver Schneider: «Einmal mit Arnold Schwarzenegger zu Abend essen wäre ein Traum»</h2>
-          <span class="label">Mittwoch, 11. November 2026 14:03</span>
+          <div>
+          <h2>Oliver Schneider: «Einmal mit Arnold Schwarzenegger zu Abend essen wäre ein Traum»</h2>
+          <span>Mittwoch, 11. November 2026 14:03</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74298-daniela-haze-stoeckli-ich-bin-stolz-dass-ich-drei-eigene-unternehmen-gegruendet-habe" id="teaser_article_74298">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/86b4a28891ba9bbafa9da466c8205782_w300_h180_cp_webp-q80.webp" alt="Daniela Haze Stöckli (Bild: zVg)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Daniela Haze Stöckli: «Ich bin stolz, dass ich drei Firmen gegründet habe»</h2>
-          <span class="label">Mittwoch, 04. November 2026 13:04</span>
+          <div>
+          <h2>Daniela Haze Stöckli: «Ich bin stolz, dass ich drei Firmen gegründet habe»</h2>
+          <span>Mittwoch, 04. November 2026 13:04</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74208-joel-ellenberger-ich-will-einer-der-besten-koeche-des-landes-werden-backstage-interview-kuechenchef" id="teaser_article_74208">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/a9052563e0b3b7a98ee6a3d8e249d64c_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Joël Ellenberger: «Ich will einer der besten Köche des Landes werden»</h2>
-          <span class="label">Mittwoch, 28. Oktober 2026 14:03</span>
+          <div>
+          <h2>Joël Ellenberger: «Ich will einer der besten Köche des Landes werden»</h2>
+          <span>Mittwoch, 28. Oktober 2026 14:03</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74092-evelyne-pflugi-unser-research-ist-unglaublich-interessant-ceo-the-singularity-group" id="teaser_article_74092">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/c556584e0da2df4684e5aeb4ece2a7dd_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Evelyne Pflugi: «Unser Research ist unglaublich interessant»</h2>
-          <span class="label">Mittwoch, 21. Oktober 2026 14:02</span>
+          <div>
+          <h2>Evelyne Pflugi: «Unser Research ist unglaublich interessant»</h2>
+          <span>Mittwoch, 21. Oktober 2026 14:02</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/73966-finconnect-gruender-schnelles-geld-eher-langer-atem-larissa-zuellig-johannes-schickentanz" id="teaser_article_73966">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/0c2d217c1e1947479f56cc094a0e31bd_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">FinConnect-Gründer: «Schnelles Geld? Eher langer Atem»</h2>
-          <span class="label">Mittwoch, 14. Oktober 2026 14:03</span>
+          <div>
+          <h2>FinConnect-Gründer: «Schnelles Geld? Eher langer Atem»</h2>
+          <span>Mittwoch, 14. Oktober 2026 14:03</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/73879-raoul-wuergler-protokollschreiben-ist-eine-spannende-aufgabe-interview-backstage-afbs-2" id="teaser_article_73879">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/2687ab71f543aad283d120436c740382_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Raoul Würgler: «Protokollschreiben ist eine spannende Aufgabe» </h2>
-          <span class="label">Mittwoch, 07. Oktober 2026 14:02</span>
+          <div>
+          <h2>Raoul Würgler: «Protokollschreiben ist eine spannende Aufgabe» </h2>
+          <span>Mittwoch, 07. Oktober 2026 14:02</span>
           </div>
           </a>
         </div>
-        
-
-	
-<div class="articles-readmore"><a href="/themen/backstage">+ Weitere Artikel</a></div>
+<div><a href="/themen/backstage">+ Weitere Artikel</a></div>
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m337 articles-large-img">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title"><a href="/themen/high-end">High-End<span class="articles-divider">&#x7C;</span><span style="font-weight:100;">Exklusivität und Genuss</span></a></div>
-                	
-        <div class="topstory-container clearfix">
+</div>
+<div>
+  <div>
+                    <div><a href="/themen/high-end">High-End<span>&#x7C;</span><span>Exklusivität und Genuss</span></a></div>
+        <div>
           <a href="/themen/high-end/74774-carsten-k-rath-les-trois-rois-basel-grand-hotel-luxus-hotellerie-grosszuegigkeit" id="teaser_article_74774">
-          <div class="topstory-element-image">
+          <div>
                     	<img src="/images/cache/24bdea5bd0376aca8912517e9be1d6b4_w646_h388_cp_webp-q80.webp" alt="Roter Samt, opulente Stoffe und klassische Eleganz: Im River King Room lebt die grosse Tradition europäischer Grand Hotels weiter. (Bild: zVg)" width="646" height="388" loading="lazy">
                     </div>
-          <div class="topstory-element-text">
-            <h1 class="item-title">Das Geheimnis des Basler Grand Hotels</h1>
-		  	<span class="label">Mittwoch, 02. Dezember 2026 15:08          	 | Carsten K. Rath</span>            
+          <div>
+            <h1>Das Geheimnis des Basler Grand Hotels</h1>
+		  	<span>Mittwoch, 02. Dezember 2026 15:08          	 | Carsten K. Rath</span>            
           </div>
           </a>
                   </div>
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74781-chris-k-franzen-mit-36-bin-ich-zum-ersten-mal-motorrad-gefahren-managing-director-buergenstock" id="teaser_article_74781">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/7bbb0909007918108d22cda00683ad5f_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Chris K. Franzen: «Mit 36 bin ich zum ersten Mal Motorrad gefahren»</h2>
-          <span class="label">Mittwoch, 02. Dezember 2026 14:02</span>
+          <div>
+          <h2>Chris K. Franzen: «Mit 36 bin ich zum ersten Mal Motorrad gefahren»</h2>
+          <span>Mittwoch, 02. Dezember 2026 14:02</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74787-300-jahre-alte-silberne-schuessel-16-millionen-us-dollar-auktionsrekord-wall-street-bankier-j-p-morgan-spaeter-dem-industriellen-heinz-thyssen-bornemisza" id="teaser_article_74787">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/42c8c886f625737bfd652e5251dd2cda_w300_h180_cp_webp-q80.webp" alt="Vor der Versteigerung hatten die Experten das historische Stück auf vier bis sechs Millionen Pfund geschätzt. (Bild CHRISTIE'S IMAGES LTD. 2026)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">16 Millionen Dollar für die Suppenschüssel von J.P. Morgan</h2>
-          <span class="label">Mittwoch, 02. Dezember 2026 12:56</span>
+          <div>
+          <h2>16 Millionen Dollar für die Suppenschüssel von J.P. Morgan</h2>
+          <span>Mittwoch, 02. Dezember 2026 12:56</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74758-cresta-palace-celerina-cucina-itameshi-italien-japan-engadin-bardhyl-coli" id="teaser_article_74758">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/a76fc0afd7c0a358d77c822ef6c66d09_w300_h180_cp_webp-q80.webp" alt="Cacio e Pepe mit Stäbchen: die Udon-Variante der Cucina Itameshi. (Bild: Fiona Murtaj)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Gastronomie: Italien und Japan treffen sich im Engadin</h2>
-          <span class="label">Dienstag, 01. Dezember 2026 14:33</span>
+          <div>
+          <h2>Gastronomie: Italien und Japan treffen sich im Engadin</h2>
+          <span>Dienstag, 01. Dezember 2026 14:33</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74765-versteigerung-9-dezember-legendaeres-revenge-dress-prinzessin-diana-sothebys-schaetzpreis-millionenrekorde-fuer-ihre-garderobe" id="teaser_article_74765">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/e1253c339ea7c89ea29bd67dcd8d33a3_w300_h180_cp_webp-q80.webp" alt="Wohl zu teuer um es zu tragen. Das berühmte «Revenge Dress» von Princess Diana. (Bild Screenshot)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Wie viel bringt das berühmteste kleine Schwarze der Welt?</h2>
-          <span class="label">Dienstag, 01. Dezember 2026 14:33</span>
+          <div>
+          <h2>Wie viel bringt das berühmteste kleine Schwarze der Welt?</h2>
+          <span>Dienstag, 01. Dezember 2026 14:33</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74686-schweizer-importeur-von-luxusautos-erweitert-markenwelt-avatr-kamps-schmohl" id="teaser_article_74686">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/7ed2d1a90346219c58105d9f4f83b0af_w300_h180_cp_webp-q80.webp" alt="Ab Frühling 2027 in der Schweiz: Premium-SUV Avatr 07L. (Bild: Avatr)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Schweizer Importeur von Luxusautos erweitert Portfolio</h2>
-          <span class="label">Freitag, 27. November 2026 08:05</span>
+          <div>
+          <h2>Schweizer Importeur von Luxusautos erweitert Portfolio</h2>
+          <span>Freitag, 27. November 2026 08:05</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74656-jan-de-schepper-yuh-ceo-interview-backstage" id="teaser_article_74656">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/4670fecf263cce6aeb743d2797708260_w300_h180_cp_webp-q80.webp" alt="Yuh-Chef Jan De Schepper. (Bild: zVg)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Jan De Schepper: «Big Tech sollte ähnlich strengen Regeln unterliegen wie Banken»</h2>
-          <span class="label">Mittwoch, 25. November 2026 14:03</span>
+          <div>
+          <h2>Jan De Schepper: «Big Tech sollte ähnlich strengen Regeln unterliegen wie Banken»</h2>
+          <span>Mittwoch, 25. November 2026 14:03</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74666-101-soiree-augsburg-gewinner-rankings-101-best-hotels-germany-2027-bareiss-im-schwarzwald-ist-deutschlands-bestes-hotel-hamburg-hotel-vier-jahreszeiten-titel-als-hotelikone-des-jahres" id="teaser_article_74666">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/ee3fa7f618096d4788459569d6f01c7c_w300_h180_cp_webp-q80.webp" alt="Der Gesamtsieg geht an das Fünfsternehotel Bareiss in Baiersbronn im Schwarzwald. (Bild zVg)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Das sind Deutschlands beste Luxushotels</h2>
-          <span class="label">Mittwoch, 25. November 2026 12:27</span>
+          <div>
+          <h2>Das sind Deutschlands beste Luxushotels</h2>
+          <span>Mittwoch, 25. November 2026 12:27</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/high-end/74644-baurs-bar-natascha-galus-afterwork-tequila-low-abv-philipponnat" id="teaser_article_74644">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/2238cd3b30baca36c3b92211f5bd89a5_w300_h180_cp_webp-q80.webp" alt="Natascha Galus, Barchefin der Baur's Bar (Bild: Joey Timmann)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Vom Zauber des Afterwork-Drinks</h2>
-          <span class="label">Dienstag, 24. November 2026 14:48</span>
+          <div>
+          <h2>Vom Zauber des Afterwork-Drinks</h2>
+          <span>Dienstag, 24. November 2026 14:48</span>
           </div>
           </a>
         </div>
-        
-
-	
-<div class="articles-readmore"><a href="/themen/high-end">+ Weitere Artikel</a></div>
+<div><a href="/themen/high-end">+ Weitere Artikel</a></div>
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m108 article-small-img">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title">Neueste Artikel</div>
-                	
-	<div class="teaser-element">
+</div>
+<div>
+  <div>
+                    <div>Neueste Artikel</div>
+	<div>
 	  <a href="/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" id="teaser_article_74793">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/f4b0d97b643c66f58854002db0db42d3_w300_h180_cp_webp-q80.webp" alt="Die federführenden Banken bereiten sich auf das traditionelle «Emissionsfeuerwerk» im Januar vor. (Bild: Shutterstock)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h2>
-	  <span class="label">Mittwoch, 02. Dezember 2026 16:13</span>
+	  <div>
+	  <h2>Primärmarkt im November: Übersichtlich, um es höflich auszudrücken</h2>
+	  <span>Mittwoch, 02. Dezember 2026 16:13</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/banken/74802-banque-richelieu-switzerland-angebot-unternehmer-und-firmenkunden-andreas-poellen-richard-albrecht-klaus-burger" id="teaser_article_74802">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/091d06af164161aac194e980a53079a0_w300_h180_cp_webp-q80.webp" alt="Andreas Poellen ist neuer Head of Corporate Finance Advisory. (Bild zVg)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Banque Richelieu baut Corporate-Finance-Geschäft in der Schweiz auf</h2>
-	  <span class="label">Mittwoch, 02. Dezember 2026 15:52</span>
+	  <div>
+	  <h2>Banque Richelieu baut Corporate-Finance-Geschäft in der Schweiz auf</h2>
+	  <span>Mittwoch, 02. Dezember 2026 15:52</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/banken/74801-ubs-usa-finanzberater-morgan-stanley-ted-davies-chicago" id="teaser_article_74801">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/652ba1f95c758cfb0ba81bd179c7dc23_w300_h180_cp_webp-q80.webp" alt="(Bild: UBS)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">UBS holt in den USA Finanzberater von Morgan Stanley</h2>
-	  <span class="label">Mittwoch, 02. Dezember 2026 15:32</span>
+	  <div>
+	  <h2>UBS holt in den USA Finanzberater von Morgan Stanley</h2>
+	  <span>Mittwoch, 02. Dezember 2026 15:32</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/themen/high-end/74774-carsten-k-rath-les-trois-rois-basel-grand-hotel-luxus-hotellerie-grosszuegigkeit" id="teaser_article_74774">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/24bdea5bd0376aca8912517e9be1d6b4_w300_h180_cp_webp-q80.webp" alt="Roter Samt, opulente Stoffe und klassische Eleganz: Im River King Room lebt die grosse Tradition europäischer Grand Hotels weiter. (Bild: zVg)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Das Geheimnis des Basler Grand Hotels</h2>
-	  <span class="label">Mittwoch, 02. Dezember 2026 15:08</span>
+	  <div>
+	  <h2>Das Geheimnis des Basler Grand Hotels</h2>
+	  <span>Mittwoch, 02. Dezember 2026 15:08</span>
 	  </div>
 	  </a>
 	</div>
-
-
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m314 mostpopular">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title">Meistgelesen</div>
-                  <div class="popular-element">
+</div>
+<div>
+  <div>
+                    <div>Meistgelesen</div>
+                  <div>
 	<a href="/news/banken/74749-maerki-baumann-cyberangriff-datenabfluss-privatbank-zuerich-it-dienstleister" id="popular_article_74749">
-	<div class="popular-rank">1</div><div class="popular-title"><h2>Cyberangriff trifft Zürcher Privatbank Maerki Baumann</h2></div>
+	<div>1</div><div><h2>Cyberangriff trifft Zürcher Privatbank Maerki Baumann</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/finanzplatz/74671-schmidheiny-family-office-spectrum-cio-henrik-grethe" id="popular_article_74671">
-	<div class="popular-rank">2</div><div class="popular-title"><h2>Prominentes Family-Office holt neuen CIO</h2></div>
+	<div>2</div><div><h2>Prominentes Family-Office holt neuen CIO</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/finanzplatz/74698-reichenliste-bilanz-2026-banker" id="popular_article_74698">
-	<div class="popular-rank">3</div><div class="popular-title"><h2>Das sind die reichsten Banker der Schweiz 2026</h2></div>
+	<div>3</div><div><h2>Das sind die reichsten Banker der Schweiz 2026</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74720-lombard-odier-leitung-des-bereichs-technology-operations-ubs-credit-suisse-stephane-rey" id="popular_article_74720">
-	<div class="popular-rank">4</div><div class="popular-title"><h2>Lombard Odier holt Technologiechef von der UBS zurück</h2></div>
+	<div>4</div><div><h2>Lombard Odier holt Technologiechef von der UBS zurück</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74687-raiffeisen-strategie-2030-gabriel-brenna-anlagegeschaeft-vermoegensverwaltung-vorsorge-vz" id="popular_article_74687">
-	<div class="popular-rank">5</div><div class="popular-title"><h2>Gabriel Brennas Milliardenwette auf den Kulturwandel</h2></div>
+	<div>5</div><div><h2>Gabriel Brennas Milliardenwette auf den Kulturwandel</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/themen/high-end/74686-schweizer-importeur-von-luxusautos-erweitert-markenwelt-avatr-kamps-schmohl" id="popular_article_74686">
-	<div class="popular-rank">6</div><div class="popular-title"><h2>Schweizer Importeur von Luxusautos erweitert Portfolio</h2></div>
+	<div>6</div><div><h2>Schweizer Importeur von Luxusautos erweitert Portfolio</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74721-oddo-bhf-schweiz-roland-kempf-hannes-gallus-ceo" id="popular_article_74721">
-	<div class="popular-rank">7</div><div class="popular-title"><h2>Oddo BHF beruft erfahrenen Private Banker für Führungs-Duo in der Schweiz</h2></div>
+	<div>7</div><div><h2>Oddo BHF beruft erfahrenen Private Banker für Führungs-Duo in der Schweiz</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74773-avaloq-sicherheitsvorfall-softwareablage-cyberangriff" id="popular_article_74773">
-	<div class="popular-rank">8</div><div class="popular-title"><h2>Avaloq: Unbefugte dringen in Softwareablage ein</h2></div>
+	<div>8</div><div><h2>Avaloq: Unbefugte dringen in Softwareablage ein</h2></div>
 	</a>
   </div>
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m338 darkbox articles-small-img">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title"><a href="/news/finews-ch-tv">Mediathek<span class="articles-divider">&#x7C;</span><span style="font-weight:100;">Podcasts und Videos</span></a></div>
-                	
-	<div class="teaser-element">
+</div>
+<div>
+  <div>
+                    <div><a href="/news/finews-ch-tv">Mediathek<span>&#x7C;</span><span>Podcasts und Videos</span></a></div>
+	<div>
 	  <a href="/news/finanzplatz/74545-headhunter-reto-jauch-ubs-grossbank-finanzplatz-moeglicher-wegzug" id="teaser_article_74545">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/780c4fc68176c6cc3140b504aef4a78b_w300_h180_cp_webp-q80.webp" alt="Headhunter Reto Jauch (rechts) im Gespräch mit finews-CEO Dominik Buholzer. (Bilder: Screenshot)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Reto Jauch: «Der Schweiz droht ein Finanzplatz zweiter Klasse»</h2>
-	  <span class="label">Donnerstag, 19. November 2026 06:00</span>
+	  <div>
+	  <h2>Reto Jauch: «Der Schweiz droht ein Finanzplatz zweiter Klasse»</h2>
+	  <span>Donnerstag, 19. November 2026 06:00</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74475-blackrock-schweiz-dirk-klee-etf-boom-private-markets-ki-podcast" id="teaser_article_74475">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/612e9fddf0eb70ed6aa3324d4a0ff593_w300_h180_cp_webp-q80.webp" alt="Marco Strohmeier, Head of Wealth German-speaking Switzerland, (links) und Dirk Klee, Schweiz-Chef von Blackrock. (Bilder: zVg)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Blackrock-Schweiz-Chef: «Manchmal vermisse ich den Mut»</h2>
-	  <span class="label">Freitag, 13. November 2026 14:37</span>
+	  <div>
+	  <h2>Blackrock-Schweiz-Chef: «Manchmal vermisse ich den Mut»</h2>
+	  <span>Freitag, 13. November 2026 14:37</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74251-maverix-serge-nussbaumer-ki-banken-jobs-asset-management-bitcoin-podcast" id="teaser_article_74251">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/4d8c4a9322b5e8473b3a6d622d261fe1_w300_h180_cp_webp-q80.webp" alt="Serge Nussbaumer, Head Public Solutions bei Maverix, spricht im finews-Podcast über künstliche Intelligenz, die Zukunft des Schweizer Finanzplatzes und neue Anlagekonzepte. (Bild: finews)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Maverix-Experte: «Bei den Banken wird es zuerst zu Einschnitten kommen»</h2>
-	  <span class="label">Freitag, 30. Oktober 2026 10:02</span>
+	  <div>
+	  <h2>Maverix-Experte: «Bei den Banken wird es zuerst zu Einschnitten kommen»</h2>
+	  <span>Freitag, 30. Oktober 2026 10:02</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74129-birgit-olsen-bellevue-podcast-europa-small-caps-ki-hidden-champions" id="teaser_article_74129">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/8ea9cd808969c27852a572d515eaa399_w300_h180_cp_webp-q80.webp" alt="Birgit Olsen, Head Entrepreneur Investments bei Bellevue Asset Management, sieht in europäischen Small und Mid Caps erhebliche Chancen – insbesondere durch KI, Elektrifizierung und strukturelle Wachstumstrends. (Screenshot YouTube)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Birgit Olsen, Bellevue: «Europa wird unterschätzt und genau darin liegt die Chance»</h2>
-	  <span class="label">Freitag, 23. Oktober 2026 11:15</span>
+	  <div>
+	  <h2>Birgit Olsen, Bellevue: «Europa wird unterschätzt und genau darin liegt die Chance»</h2>
+	  <span>Freitag, 23. Oktober 2026 11:15</span>
 	  </div>
 	  </a>
 	</div>
-
-
-<div class="articles-readmore"><a href="/news/finews-ch-tv">+ Weitere Artikel</a></div>
+<div><a href="/news/finews-ch-tv">+ Weitere Artikel</a></div>
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m316 hp-right articles-large-img-halfpagead">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title"><a href="/themen/finews-life">Leben und Karriere<span class="articles-divider">&#x7C;</span><span style="font-weight:100;">Besser leben, besser arbeiten</span></a></div>
-                <!-- float right or left -->
-<div class="halfpage-banner-right clearfix">
-<div class="moduletable skyscraper halfpage top-left">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_skyb -->
-<div id="gpt_fi_skyb" style="text-align:center;display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width >= 1024) {
-	document.getElementById('gpt_fi_skyb').innerHTML = '<div id="div-gpt-ad-1451666433618-skyb"></div>';
-	document.getElementById('gpt_fi_skyb').style.display = "block";
-	googletag.cmd.push(function() {
-		fi_skyb = googletag.defineSlot('/17660003/fi_skyb', [[160, 600], [300, 600]], 'div-gpt-ad-1451666433618-skyb').addService(googletag.pubads());
-		googletag.display('div-gpt-ad-1451666433618-skyb');
-	});
-	//setInterval(function(){googletag.pubads().refresh([fi_skyb]);}, 60000);
-}
-</script>            </div>
-
+</div>
+<div>
+  <div>
+                    <div><a href="/themen/finews-life">Leben und Karriere<span>&#x7C;</span><span>Besser leben, besser arbeiten</span></a></div>
+<div>
+<div>
+        <div>
+    <div>
+<div id="gpt_fi_skyb"></div>
+            </div>
 </div>
 </div>
 </div>
-	
-        <div class="topstory-container clearfix">
+        <div>
           <a href="/themen/leben-karriere/74708-veuve-clicquot-bold-conversations-zuerich-bea-petri-babette-keller-liechti-unternehmerinnen" id="teaser_article_74708">
-          <div class="topstory-element-image">
+          <div>
                     	<img src="/images/cache/b8e78697fe23e5afb61d53f79c920f73_w646_h388_cp_webp-q80.webp" alt="«Bold Conversations» im Terrasse. Am Mikrofon spricht Babette Keller Liechti (r.). (Bild: Remy Steiner Photography)" width="646" height="388" loading="lazy">
                     </div>
-          <div class="topstory-element-text">
-            <h1 class="item-title">Champagner und Liebe: Funken des Unternehmertums</h1>
-		  	<span class="label">Montag, 30. November 2026 14:05          	 | Florian Schwab</span>            
+          <div>
+            <h1>Champagner und Liebe: Funken des Unternehmertums</h1>
+		  	<span>Montag, 30. November 2026 14:05          	 | Florian Schwab</span>            
           </div>
           </a>
                   </div>
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/leben-karriere/74659-jti-dagmersellen-fabrik-besuch-tabakerhitzer-ploom-nikotin-reduced-risk" id="teaser_article_74659">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/9e1470bcbe91891fd36f35a8186a0df4_w300_h180_cp_webp-q80.webp" alt="" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Im Zukunftslabor des Glücksmoments</h2>
-          <span class="label">Mittwoch, 25. November 2026 16:23</span>
+          <div>
+          <h2>Im Zukunftslabor des Glücksmoments</h2>
+          <span>Mittwoch, 25. November 2026 16:23</span>
           </div>
           </a>
         </div>
-        
-
-	        
-        <div class="teaser-element">
+        <div>
           <a href="/themen/leben-karriere/74401-pkz-business-styleguide-stilvolle-begleiter-maentel-jacken-business-dresscode" id="teaser_article_74401">
-          <div class="teaser-element-image">
+          <div>
 		  			<img src="/images/cache/6998f43c9e3fd8ff2b592c2350533d9e_w300_h180_cp_webp-q80.webp" alt="Oberbekleidung setzt den Rahmen für den Business-Look. (Bild: PKZ)" width="300" height="180" loading="lazy">
 		            </div>
-          <div class="teaser-element-text">
-          <h2 class="item-title">Stilvolle Begleiter: Mäntel und Jacken</h2>
-          <span class="label">Donnerstag, 12. November 2026 16:29</span>
+          <div>
+          <h2>Stilvolle Begleiter: Mäntel und Jacken</h2>
+          <span>Donnerstag, 12. November 2026 16:29</span>
           </div>
           </a>
         </div>
-        
-
-	
-<div class="articles-readmore"><a href="/themen/finews-life">+ Weitere Artikel</a></div>
+<div><a href="/themen/finews-life">+ Weitere Artikel</a></div>
   </div>
-</div><!-- topstories -->
-<div class="mod-articles outer m317 articles-small-img">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title"><a href="/themen/fintech">Fintech<span class="articles-divider">&#x7C;</span><span style="font-weight:100;">Innovative Finanztechnologien</span></a></div>
-                	
-	<div class="teaser-element">
+</div>
+<div>
+  <div>
+                    <div><a href="/themen/fintech">Fintech<span>&#x7C;</span><span>Innovative Finanztechnologien</span></a></div>
+	<div>
 	  <a href="/news/finanzplatz/74640-ki-trends-2027-entscheidungsmodelle-weltmodelle-ki-fabriken-finanzbranche" id="teaser_article_74640">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/3f0d55a7f349da78aa27ea9e8e6d99a4_w300_h180_cp_webp-q80.webp" alt="Andreas K. Janoschek, Gründer von Gerevest.AI in Genf. (Bild: zVg)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Entscheidungsmodelle, Weltmodelle und KI-Fabriken: Was uns 2027 erwartet</h2>
-	  <span class="label">Mittwoch, 25. November 2026 10:10</span>
+	  <div>
+	  <h2>Entscheidungsmodelle, Weltmodelle und KI-Fabriken: Was uns 2027 erwartet</h2>
+	  <span>Mittwoch, 25. November 2026 10:10</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74633-bitcoin-fintech-relai-erweitert-app-mehrere-sparplaene-parallel-bis-zu-fuenf-separate-bitcoin-spartoepfe" id="teaser_article_74633">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/fb642957450f5ef807a55e3d4cfaf622_w300_h180_cp_webp-q80.webp" alt="Relai wurde 2020 von Julian Liniger (links) und Adem Bilican gegründet. (Bild zVg)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Relai baut Bitcoin-Sparangebot aus</h2>
-	  <span class="label">Dienstag, 24. November 2026 09:36</span>
+	  <div>
+	  <h2>Relai baut Bitcoin-Sparangebot aus</h2>
+	  <span>Dienstag, 24. November 2026 09:36</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74586-tether-scrypt-investition-beteiligung-stablecoins-digitalassets-krypto" id="teaser_article_74586">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/29f1e27b170e3176dd7d817bc7e259c5_w300_h180_cp_webp-q80.webp" alt="(Bild: Shutterstock)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Stablecoin-Riese Tether beteiligt sich an Schweizer Fintech</h2>
-	  <span class="label">Donnerstag, 19. November 2026 16:16</span>
+	  <div>
+	  <h2>Stablecoin-Riese Tether beteiligt sich an Schweizer Fintech</h2>
+	  <span>Donnerstag, 19. November 2026 16:16</span>
 	  </div>
 	  </a>
 	</div>
-
-	
-	<div class="teaser-element">
+	<div>
 	  <a href="/news/finanzplatz/74490-smart-wealth-vertrieb-bulgarien-compass-invest-partnerschaft" id="teaser_article_74490">
-	  <div class="teaser-element-image">
+	  <div>
 	  		<img src="/images/cache/a7e51873a16e04c0bb559a344fc1a2d0_w300_h180_cp_webp-q80.webp" alt="(Bild: Shutterstock)" width="300" height="180" loading="lazy">
 	  	  </div>
-	  <div class="teaser-element-text">
-	  <h2 class="item-title">Smart Wealth findet Vertriebspartner in Bulgarien</h2>
-	  <span class="label">Montag, 16. November 2026 12:27</span>
+	  <div>
+	  <h2>Smart Wealth findet Vertriebspartner in Bulgarien</h2>
+	  <span>Montag, 16. November 2026 12:27</span>
 	  </div>
 	  </a>
 	</div>
-
-
-<div class="articles-readmore"><a href="/themen/fintech">+ Weitere Artikel</a></div>
+<div><a href="/themen/fintech">+ Weitere Artikel</a></div>
   </div>
 </div></div>
-<!--googleon: all-->
       </div>
-      
     </div>
-
   </div>
-  
   <div id="mobile-middle" data-nosnippet>
-        <div class="moduletable related">
-            <h3 >Zum Thema</h3>        <ul class="relateditems related">
+        <div>
+            <h3 >Zum Thema</h3>        <ul>
   <li>
     	<a href="/news/finanzplatz/74763-six-handel-umsatz-transaktionen-zuerich-madrid-november-2026" id="mod_related_items_74763">
     <img src="/images/cache/6fbe59d52e0af47988c1a8b3b2a548e5_w100_h60_cp_webp-q80.webp" alt="SIX-Börsen verzeichnen im November deutlich mehr Handelsumsatz" width="100" height="60" loading="lazy">    
@@ -1294,55 +733,30 @@ if (width >= 1024) {
   </li>
 </ul>
 </div>
-<div class="moduletable m160">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_native -->
-<div id="div-gpt-ad-1451666433618-native" style="text-align:center;"></div>
-<script type="text/javascript">
-googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-native');});
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="div-gpt-ad-1451666433618-native"></div>
+            </div>
 </div>
 </div>
-<div class="moduletable">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_mob_mid -->
-<div id="div-gpt-ad-1451666433618-mob-mid" style="text-align:center;min-height:290px;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width < 1024) {
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-mob-mid');});
-	//setInterval(function(){googletag.pubads().refresh([fi_mob_mid]);}, 60000);
-}
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="div-gpt-ad-1451666433618-mob-mid"></div>
+            </div>
 </div>
 </div>
-<div class="moduletable whatsapp">
-        
-<h3 style="font-size: 1.4em;">finews auf WhatsApp folgen</h3>
-<div class="subscribe">
-<div class="subscribe-intro">Abonnieren Sie den WhatsApp-Kanal von <em>finews.ch</em> und erhalten Sie regelmässig Updates mit unseren News und Hintergrundgeschichten direkt auf Ihr Mobiltelefon.</div>
-<form action="https://whatsapp.com/channel/0029VaeozjW8V0tiQ39JY109" method="get"><input type="submit" value="Jetzt kostenlos abonnieren" class="subscribebutton"></form></div>
-<script type="text/javascript">
-function countview(mod) {
-  var width=window.innerWidth||document.documentElement.clientWidth;
-  if(width < 1024 && mod == 'wamod'){genericevent('Module Views','Whatsapp Channel',window.location.pathname,true);}
-}
-</script>
-<img src="/templates/finews/images/trans.gif" width="1" height="1" alt="pixel" style="height:1px;width:1px;position:absolute;" onload="countview('wamod')"></div>
-
+<div>
+<h3>finews auf WhatsApp folgen</h3>
+<div>
+<div>Abonnieren Sie den WhatsApp-Kanal von <em>finews.ch</em> und erhalten Sie regelmässig Updates mit unseren News und Hintergrundgeschichten direkt auf Ihr Mobiltelefon.</div>
+<form action="https://whatsapp.com/channel/0029VaeozjW8V0tiQ39JY109" method="get"><input type="submit" value="Jetzt kostenlos abonnieren"></form></div>
+<img src="/templates/finews/images/trans.gif" width="1" height="1" alt="pixel"></div>
       </div>
-  
-  <!-- bottom banner -->
-  
     <div id="mobile-bottom" data-nosnippet>
-        <div class="moduletable latest">
-            <h3 >Leben und Karriere</h3>        <ul class="latestnews latest">
+        <div>
+            <h3 >Leben und Karriere</h3>        <ul>
   <li>
     	<a href="/themen/leben-karriere/74708-veuve-clicquot-bold-conversations-zuerich-bea-petri-babette-keller-liechti-unternehmerinnen" id="mod_latest_items_74708">
     <img src="/images/cache/b8e78697fe23e5afb61d53f79c920f73_w100_h60_cp_webp-q80.webp" alt="Champagner und Liebe: Funken des Unternehmertums" width="100" height="60" loading="lazy">    
@@ -1375,38 +789,37 @@ function countview(mod) {
   </li>
 </ul>
 </div>
-<!-- topstories -->
-<div class="mod-articles outer m329 mostpopular">
-  <div class="mod-articles inner clearfix">
-                    <div class="articles-title">Meistgelesen</div>
-                  <div class="popular-element">
+<div>
+  <div>
+                    <div>Meistgelesen</div>
+                  <div>
 	<a href="/news/banken/74749-maerki-baumann-cyberangriff-datenabfluss-privatbank-zuerich-it-dienstleister" id="popular_article_74749">
-	<div class="popular-rank">1</div><div class="popular-title"><h2>Cyberangriff trifft Zürcher Privatbank Maerki Baumann</h2></div>
+	<div>1</div><div><h2>Cyberangriff trifft Zürcher Privatbank Maerki Baumann</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/finanzplatz/74671-schmidheiny-family-office-spectrum-cio-henrik-grethe" id="popular_article_74671">
-	<div class="popular-rank">2</div><div class="popular-title"><h2>Prominentes Family-Office holt neuen CIO</h2></div>
+	<div>2</div><div><h2>Prominentes Family-Office holt neuen CIO</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/finanzplatz/74698-reichenliste-bilanz-2026-banker" id="popular_article_74698">
-	<div class="popular-rank">3</div><div class="popular-title"><h2>Das sind die reichsten Banker der Schweiz 2026</h2></div>
+	<div>3</div><div><h2>Das sind die reichsten Banker der Schweiz 2026</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74720-lombard-odier-leitung-des-bereichs-technology-operations-ubs-credit-suisse-stephane-rey" id="popular_article_74720">
-	<div class="popular-rank">4</div><div class="popular-title"><h2>Lombard Odier holt Technologiechef von der UBS zurück</h2></div>
+	<div>4</div><div><h2>Lombard Odier holt Technologiechef von der UBS zurück</h2></div>
 	</a>
   </div>
-  <div class="popular-element">
+  <div>
 	<a href="/news/banken/74687-raiffeisen-strategie-2030-gabriel-brenna-anlagegeschaeft-vermoegensverwaltung-vorsorge-vz" id="popular_article_74687">
-	<div class="popular-rank">5</div><div class="popular-title"><h2>Gabriel Brennas Milliardenwette auf den Kulturwandel</h2></div>
+	<div>5</div><div><h2>Gabriel Brennas Milliardenwette auf den Kulturwandel</h2></div>
 	</a>
   </div>
   </div>
-</div><div class="moduletable latest">
-            <h3 >Neueste Artikel</h3>        <ul class="latestnews latest">
+</div><div>
+            <h3 >Neueste Artikel</h3>        <ul>
   <li>
     	<a href="/news/finanzplatz/74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk" id="mod_latest_items_74793">
     <img src="/images/cache/f4b0d97b643c66f58854002db0db42d3_w100_h60_cp_webp-q80.webp" alt="Primärmarkt im November: Übersichtlich, um es höflich auszudrücken" width="100" height="60" loading="lazy">    
@@ -1439,17 +852,17 @@ function countview(mod) {
   </li>
 </ul>
 </div>
-<div class="moduletable newsletter m181">
+<div>
             <h3 >Newsletter abonnieren</h3>        
-<div class="subscribe">
-<div class="subscribe-intro">Damit Sie sicher nichts verpassen: Täglich und kostenlos die wichtigsten News.</div>
+<div>
+<div>Damit Sie sicher nichts verpassen: Täglich und kostenlos die wichtigsten News.</div>
 <form id="subscribe" name="subscribe">
-<input type="button" value="finews.ch jetzt abonnieren" class="subscribebutton" onclick="window.location.href='/service/newsletter/user/modify';"/>
+<input type="button" value="finews.ch jetzt abonnieren"/>
 </form>
 </div>
 </div>
-<div class="moduletable latest">
-            <h3 >High-End</h3>        <ul class="latestnews latest">
+<div>
+            <h3 >High-End</h3>        <ul>
   <li>
     	<a href="/themen/high-end/74774-carsten-k-rath-les-trois-rois-basel-grand-hotel-luxus-hotellerie-grosszuegigkeit" id="mod_latest_items_74774">
     <img src="/images/cache/24bdea5bd0376aca8912517e9be1d6b4_w100_h60_cp_webp-q80.webp" alt="Das Geheimnis des Basler Grand Hotels" width="100" height="60" loading="lazy">    
@@ -1482,279 +895,116 @@ function countview(mod) {
   </li>
 </ul>
 </div>
-<div class="moduletable">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_mob_foot -->
-<div id="gpt_mob_foot" style="text-align:center;display:none;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width < 1024) {
-	document.getElementById('gpt_mob_foot').innerHTML = '<div id="div-gpt-ad-1451666433618-mob-foot"></div>';
-	document.getElementById('gpt_mob_foot').style.display = "block";
-	googletag.cmd.push(function() {googletag.display('div-gpt-ad-1451666433618-mob-foot');});
-	//setInterval(function(){googletag.pubads().refresh([fi_mob_foot]);}, 60000);
-}
-</script>            </div>
-
+<div>
+        <div>
+    <div>
+<div id="gpt_mob_foot"></div>
+            </div>
 </div>
 </div>
-
       </div>
-    
-  <!-- navigation bottom -->
-  
-  <div class="navigation-bar bottomnav clearfix">
-    <div class="navigation-container clearfix">
+  <div>
+    <div>
       <div id="navigation-bottom">
         <div id="navigation-bottom-links">
           <a id="footer_datenschutz" href="/ueber-uns/datenschutz">Datenschutz</a><a id="footer_disclaimer" href="/ueber-uns/disclaimer">Disclaimer</a><a id="footer_impressum" href="/ueber-uns/impressum">Impressum</a>        </div>
       </div>
     </div>
   </div>
-  
-  <!-- bottom -->
-  
-  <div id="bottom" class="clearfix">
-    <div class="bottom-outer clearfix">
-      <div class="bottom-inner clearfix">
-
+  <div id="bottom">
+    <div>
+      <div>
         <div id="bottom-logos">
-		              <span><a href="https://www.finews.ch" rel="noopener noreferrer" class="active">finews.ch</a></span>
+		              <span><a href="https://www.finews.ch" rel="noopener noreferrer">finews.ch</a></span>
             <span><a href="https://www.finews.com" target="_blank" rel="noopener noreferrer">finews.com</a></span>
             <span><a href="https://www.finews.asia" target="_blank" rel="noopener noreferrer">finews.asia</a></span>
             <div id="partner-logos">
-            <span style="font-family:'Roboto',sans-serif;font-size:1em;font-weight:600;color:#000;line-height:1.375em;padding: 30px 0 15px 0;">Partner:</span>
+            <span>Partner:</span>
             <a href="https://sphere.swiss/" target="_blank"><img src="/images/banners/2026/Sphere/sphere-logo-120.png" width="120" height="33" alt="Logo Sphere" loading="lazy"></a>
             </div>
                   </div>
-      
-        
         <div id="social-bar">
-          <span class="title">Follow us</span>
+          <span>Follow us</span>
           <ul>
-                        <li class="first"><a href="https://www.linkedin.com/showcase/nachrichten" title="Follow us on LinkedIn" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/linkedin.png) no-repeat;background:url(/templates/finews/images/linkedin.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>
+                        <li><a href="https://www.linkedin.com/showcase/nachrichten" title="Follow us on LinkedIn" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>
             <li><a href="https://x.com/finews_ch" title="Follow us on X" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/x.png) no-repeat;background:url(/templates/finews/images/x.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
             <li><a href="https://www.facebook.com/finews.ch" title="Follow us on Facebook" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/facebook.png) no-repeat;background:url(/templates/finews/images/facebook.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
-            <li class="last"><a href="https://bsky.app/profile/finews.ch" title="Follow us on Bluesky" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/bluesky.png) no-repeat;background:url(/templates/finews/images/bluesky.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
-            <li class="first"><a href="https://www.xing.com/news/pages/189" title="Follow us on Xing" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/xing.png) no-repeat;background:url(/templates/finews/images/xing.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
+            <li><a href="https://bsky.app/profile/finews.ch" title="Follow us on Bluesky" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>            
+            <li><a href="https://www.xing.com/news/pages/189" title="Follow us on Xing" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>            
             <li><a href="https://www.instagram.com/finews.ch" title="Follow us on Instagram" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/instagram.png) no-repeat;background:url(/templates/finews/images/instagram.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
             <li><a href="https://www.threads.net/@finews.ch" title="Follow us on Threads" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/threads.png) no-repeat;background:url(/templates/finews/images/threads.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
-            <li class="last"><a href="https://www.whatsapp.com/channel/0029VaeozjW8V0tiQ39JY109" title="Follow us on Whatsapp" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/whatsapp.png) no-repeat;background:url(/templates/finews/images/whatsapp.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
-            <li class="first"><a href="https://news.google.com/publications/CAAqIggKIhxDQklTRHdnTWFnc0tDV1pwYm1WM2N5NWphQ2dBUAE?ceid=CH:de&oc=3" title="Follow us on Google News" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/googlenews.png) no-repeat;background:url(/templates/finews/images/googlenews.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
+            <li><a href="https://www.whatsapp.com/channel/0029VaeozjW8V0tiQ39JY109" title="Follow us on Whatsapp" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>            
+            <li><a href="https://news.google.com/publications/CAAqIggKIhxDQklTRHdnTWFnc0tDV1pwYm1WM2N5NWphQ2dBUAE?ceid=CH:de&oc=3" title="Follow us on Google News" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>            
             <li><a href="https://www.youtube.com/finews" title="Follow us on Youtube" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/youtube.png) no-repeat;background:url(/templates/finews/images/youtube.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
             <li><a href="https://open.spotify.com/show/2TO4iYohR8v5DxQEj3YGu1" title="Follow us on Spotify" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/spotify.png) no-repeat;background:url(/templates/finews/images/spotify.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
-            <li class="last"><a href="https://podcasts.apple.com/ch/podcast/finews-podcast/id1762372652" title="Follow us on Apple Podcasts" target="_blank" rel="noopener noreferrer">
-            <span class="icon" style="background:url(/templates/finews/images/podcast.png) no-repeat;background:url(/templates/finews/images/podcast.svg) no-repeat,linear-gradient(transparent,transparent);background-size:26px 26px,auto;"></span></a></li>            
+            <span></span></a></li>            
+            <li><a href="https://podcasts.apple.com/ch/podcast/finews-podcast/id1762372652" title="Follow us on Apple Podcasts" target="_blank" rel="noopener noreferrer">
+            <span></span></a></li>            
                       </ul>
-          <div class="onesignal-customlink-container"></div>
+          <div></div>
         </div>
       </div>
     </div>
   </div>
 </div>
-	    <div class="moduletable specialads">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_mob_inread2 -->
-<div id="div-gpt-ad-1451666433618-mob-inread2" style="text-align:center;"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-if (width < 768) {
-	googletag.cmd.push(function() {
-		googletag.defineSlot('/17660003/fi_mob_inread2', [[1, 1], [300, 270], [320, 180], [400, 300]], 'div-gpt-ad-1451666433618-mob-inread2').addService(googletag.pubads());
-		googletag.pubads().enableVideoAds();
-		googletag.display('div-gpt-ad-1451666433618-mob-inread2');
-	});
-	// move article inread banner into article after 3rd paragraph if exists
-//	jQuery.each(jQuery('.article-body p'), function (index, paragraph) {
-//		if (index == 2) { //third element
-//			jQuery(paragraph).after(jQuery('#div-gpt-ad-1451666433618-mob-inread2'));
-//		}
-//	});
-}
-</script>            </div>
-
+	    <div>
+        <div>
+    <div>
+<div id="div-gpt-ad-1451666433618-mob-inread2"></div>
+            </div>
 </div>
 </div>
-
-            <div class="moduletable specialads">
-        <div class="mod-banners bannergroup">
-
-    <div class="mod-banners__item banneritem">
-                                        <!-- /17660003/fi_mob_head -->
+            <div>
+        <div>
+    <div>
 <div id="div-gpt-ad-1451666433618-mob-head"></div>
-<script type="text/javascript">
-var width = window.innerWidth || document.documentElement.clientWidth;
-//if (width < 768) {
-if (width < 1024) {
-	googletag.cmd.push(function() {
-		googletag.defineOutOfPageSlot('/17660003/fi_mob_head', 'div-gpt-ad-1451666433618-mob-head').addService(googletag.pubads());
-		googletag.display('div-gpt-ad-1451666433618-mob-head');
-	});
-}
-</script>            </div>
-
+            </div>
 </div>
 </div>
-
-    	    <script async src="https://widget.gspeech.io/d9f4446f4c6fe9779814183ee489a29c"></script>
-    <script>
-const site = 'finews.ch';
-console.log('Site: finews.ch');
-</script>
-  <!-- Coding By JV Codes - youtube.com/@jvcodes -->
-  <!-- Chatbot Toggler -->
   <button id="chatbot-toggler">
-    <span class="material-symbols-rounded">mode_comment</span>
-    <span class="material-symbols-rounded">close</span>
+    <span>mode_comment</span>
+    <span>close</span>
   </button>
-
-  <div class="chatbot-popup">
-    <!-- Chatbot Header -->
-    <div class="chat-header">
-      <div class="header-info">
-        <img class="chatbot-logo" src="/templates/finews/html/ai_chatbot/finews-icon-48.png" alt="Chatbot Logo" width="50" height="50"></img>
-        <h2 class="logo-text">Chatbot</h2>
+  <div>
+    <div>
+      <div>
+        <img src="/templates/finews/html/ai_chatbot/finews-icon-48.png" alt="Chatbot Logo" width="50" height="50"></img>
+        <h2>Chatbot</h2>
       </div>
-      <button id="close-chatbot" class="material-symbols-rounded">keyboard_arrow_down</button>
+      <button id="close-chatbot">keyboard_arrow_down</button>
     </div>
-
-    <!-- Chatbot Body -->
-    <div class="chat-body">
-      <div class="message bot-message">
-        <img class="bot-avatar" src="/templates/finews/html/ai_chatbot/chatbot.png" alt="Chatbot Logo" width="50" height="50"></img>
-        <!-- prettier-ignore -->
-        <div class="message-text">Hallo<br />Wie kann ich Ihnen helfen?</div>
+    <div>
+      <div>
+        <img src="/templates/finews/html/ai_chatbot/chatbot.png" alt="Chatbot Logo" width="50" height="50"></img>
+        <div>Hallo<br />Wie kann ich Ihnen helfen?</div>
       </div>
     </div>
-
-    <!-- Chatbot Footer -->
-    <div class="chat-footer">
-      <form action="#" class="chat-form">
-        <textarea placeholder="Ihre Frage..." class="message-input" required></textarea>
-        <div class="chat-controls">
-          <button type="button" id="emoji-picker" class="material-symbols-rounded">sentiment_satisfied</button>
-          <div class="file-upload-wrapper">
+    <div>
+      <form action="#">
+        <textarea placeholder="Ihre Frage..." required></textarea>
+        <div>
+          <button type="button" id="emoji-picker">sentiment_satisfied</button>
+          <div>
             <input type="file" accept="image/*" id="file-input" hidden />
-            <img src="#" class="directview" />
-            <button type="button" id="file-upload" class="material-symbols-rounded">attach_file</button>
-            <button type="button" id="file-cancel" class="material-symbols-rounded">close</button>
+            <img src="#" />
+            <button type="button" id="file-upload">attach_file</button>
+            <button type="button" id="file-cancel">close</button>
           </div>
-          <button type="submit" id="send-message" class="material-symbols-rounded">arrow_upward</button>
+          <button type="submit" id="send-message">arrow_upward</button>
         </div>
       </form>
     </div>
   </div>
-<!-- Linking custom script -->
-<script src="/templates/finews/html/ai_chatbot/script.js?20250318134600"></script><script>
-	var testAd = document.createElement('div');
-	testAd.innerHTML = ' ';
-	testAd.id = 'div-gpt-ad';
-	testAd.className = 'adsbox';
-	testAd.setAttribute('style','position:absolute;bottom:0;width:1px;height:1px;');
-	document.body.appendChild(testAd);
-	</script>
-<script>
-window.addEventListener('load', function() {
-	if (window.google_tag_manager) {
-		// if gtm loaded
-		console.log('Google Tag Manager loaded');
-		(function() {
-			// waiting for consent response, check every 1s
-			var cnt = 0;
-			var consentSetInterval = setInterval(function(){
-				cnt += 1;
-				// bail if no consent response after 60 seconds
-				if(cnt === 60)
-					clearInterval(consentSetInterval);
-				// check if window.__tcfapi has been set
-				if(typeof window.__tcfapi !== 'undefined') {
-					window.__tcfapi('addEventListener', 2, function(tcData,listenerSuccess) {
-						if (listenerSuccess) {
-							if(tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete') {
-								setTimeout(function() {
-									if(Object.keys(window.google_tag_manager || []).filter(e => {return e.substring(0,2) == 'G-'}).length > 0) {
-																															if (tcData.gdprApplies) {
-												window.dataLayer = window.dataLayer || [];
-												dataLayer.push({'event':'eventTracking','category':'Consent GPDR','action':'approved','noninteraction':true});
-											} else {
-												window.dataLayer = window.dataLayer || [];
-												dataLayer.push({'event':'eventTracking','category':'Consent GPDR','action':'not required','noninteraction':true});
-											}
-																					console.log('Google Analytics loaded');
-																			} else {
-										if (tcData.gdprApplies) {
-																						var img = document.createElement('img');
-											img.setAttribute('style','display:none;');
-											img.src = '/templates/finews/html/gasend.php?status=noconsent&url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=';
-											document.body.appendChild(img);
-											img.remove();
-											//document.cookie = "euconsent-v2=; expires=Thu, 01-Jan-1970 00:00:01 GMT; domain=.www.finews.ch; path=/";
-											//document.cookie = "addtl_consent=; expires=Thu, 01-Jan-1970 00:00:01 GMT; domain=.www.finews.ch; path=/";
-											//document.cookie = "IABGPP_HDR_GppString=; expires=Thu, 01-Jan-1970 00:00:01 GMT; domain=.www.finews.ch; path=/";
-										} else {
-																						var img = document.createElement('img');
-											img.setAttribute('style','display:none;');
-											img.src = '/templates/finews/html/gasend.php?status=nogdpr&url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=';
-											document.body.appendChild(img);
-											img.remove();
-										}
-										console.log('Google Analytics not loaded');
-									}
-									if(typeof window._paq !== 'undefined') {
-										console.log('Matomo loaded');
-									} else {
-										console.log('Matomo not loaded');
-										img.src = '/templates/finews/html/gasend.php?status=nomo&url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=';
-									}
-								}, 2000);
-							}
-						}
-					});
-					clearInterval(consentSetInterval);					
-				}
-				cnt++;
-			},1000);
-		})();
-	} else {
-				var img = document.createElement('img');
-		img.setAttribute('style','display:none;');
-		img.src = '/templates/finews/html/gasend.php?url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=';
-		document.body.appendChild(img);
-		img.remove();
-		console.log('Google Tag Manager not loaded');
-	}
-	if (testAd.offsetHeight === 0) {
-				var img = document.createElement('img');
-		img.setAttribute('style','display:none;');
-		img.src = '/templates/finews/html/gasend.php?status=adbl&url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=';
-		document.body.appendChild(img);
-		img.remove();
-		testAd.remove();
-		console.log('Adblocker detected');
-	}
-}, false);
-</script>
-<noscript><img src="/templates/finews/html/gasend.php?status=nojs&url=%2Fnews%2Ffinanzplatz%2F74793-primaermarkt-november-emissiongeschaeft-spreadausweitung-sekundaermarkt-six-emissionsfeuerwerk&title=Prim%C3%A4rmarkt+im+November%3A+%C3%9Cbersichtlich%2C+um+es+h%C3%B6flich+auszudr%C3%BCcken&ref=" width="1" height="1" alt="" style="position:absolute;bottom:0;width:1px;height:1px;"></noscript><script>
-console.log("Device Joomla: mobile");
-</script>
-<script>
-console.log("Device Session: mobile");
-</script>
-<img src="https://pl02.owen.prolitteris.ch/na/vzm.886815-74793" height="1" width="1" border="0" style="position:absolute;bottom:0;" class="directview">
+<img src="https://pl02.owen.prolitteris.ch/na/vzm.886815-74793" height="1" width="1" border="0">
 </body>
 </html>

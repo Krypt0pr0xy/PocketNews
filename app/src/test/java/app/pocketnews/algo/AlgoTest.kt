@@ -171,3 +171,29 @@ class BlindspotRateTest {
         assertTrue("blindspots $n: " + st.filter { it.blindspot != null }.map { it.shortTitle }, n in 1..8)
     }
 }
+
+class SafetyTest {
+    @Test fun onlyWebLinksFromFeeds() {
+        val xml = """<rss><channel>
+            <item><title>Gefährlicher Link im Feed</title><link>javascript:alert(1)</link><description>Text der Meldung hier.</description></item>
+            <item><title>Datei-Link im Feed hier</title><link>file:///data/data/app.pocketnews/files/settings.json</link></item>
+            <item><title>Intent-Link im Feed hier</title><link>intent://x#Intent;end</link></item>
+            <item><title>Normale Meldung im Feed</title><link>https://www.srf.ch/news/a</link><enclosure url="content://evil/img" type="image/jpeg"/></item>
+        </channel></rss>"""
+        val a = FeedParser.parse(xml, "srf", Feed("x"))
+        assertEquals(listOf("https://www.srf.ch/news/a"), a.map { it.url })
+        assertEquals(null, a.single().imageUrl)
+    }
+    @Test fun httpRefusesNonWebUrls() {
+        for (u in listOf("file:///etc/passwd", "content://x", "ftp://x/y", "jar:file:/x!/y")) {
+            assertTrue(u, runCatching { app.pocketnews.net.Http.get(u) }.isFailure)
+        }
+        assertTrue(app.pocketnews.net.Http.isWebUrl("https://www.nzz.ch/a"))
+    }
+    @Test fun xmlEntitiesAreNotResolved() {
+        val xml = """<?xml version="1.0"?><!DOCTYPE r [<!ENTITY x SYSTEM "file:///etc/passwd">]>
+            <rss><channel><item><title>Titel mit Entity &x; drin</title><link>https://a.ch/b</link></item></channel></rss>"""
+        val a = FeedParser.parse(xml, "srf", Feed("x"))
+        assertTrue(a.none { "root:" in it.title })
+    }
+}
