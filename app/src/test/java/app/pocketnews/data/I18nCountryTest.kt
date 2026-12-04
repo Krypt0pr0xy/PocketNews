@@ -18,7 +18,7 @@ class I18nTest {
     @Test fun allKeysTranslated() {
         val keys = LinkedHashSet<String>()
         val call = Regex("""\btr\(\s*"((?:[^"\\]|\\.)*)"""")
-        File("src/main/java").walkTopDown().filter { it.extension == "kt" && !it.name.startsWith("I18n") }.forEach { f ->
+        File("../shared/src/commonMain/kotlin").walkTopDown().filter { it.extension == "kt" && !it.name.startsWith("I18n") }.forEach { f ->
             call.findAll(f.readText()).forEach { keys += it.groupValues[1].replace("\\\"", "\"").replace("\\$", "$") }
         }
         keys += Category.entries.map { it.label } + Leaning.entries.map { it.label } + Country.entries.map { it.label } +
@@ -81,13 +81,13 @@ class CountryTest {
     @Test fun localeDecidesCountryAndLanguage() {
         val old = Settings.systemLocale
         try {
-            Settings.systemLocale = { java.util.Locale("it", "IT") }
+            Settings.systemLocale = { app.pocketnews.SysLocale("it", "IT") }
             assertEquals(Country.IT, Settings().home); assertEquals("it", Settings().lang); assertEquals(setOf("it"), Settings().langs)
-            Settings.systemLocale = { java.util.Locale("fr", "CH") }
+            Settings.systemLocale = { app.pocketnews.SysLocale("fr", "CH") }
             assertEquals(Country.CH, Settings().home); assertEquals(setOf("fr"), Settings().langs)
-            Settings.systemLocale = { java.util.Locale("en", "GB") }
+            Settings.systemLocale = { app.pocketnews.SysLocale("en", "GB") }
             assertEquals(Country.UK, Settings().home)
-            Settings.systemLocale = { java.util.Locale("ja", "JP") }
+            Settings.systemLocale = { app.pocketnews.SysLocale("ja", "JP") }
             assertEquals("en", Settings().lang)
         } finally { Settings.systemLocale = old }
     }

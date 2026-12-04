@@ -18,6 +18,7 @@ import app.pocketnews.data.NewsService
 import app.pocketnews.data.Settings
 import app.pocketnews.data.Store
 import app.pocketnews.ui.AppTheme
+import app.pocketnews.data.ThemeStyle
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -45,7 +46,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], application = android.app.Application::class)
 class LayoutAuditTest(private val screen: Cfg) {
 
-    data class Cfg(val name: String, val qualifiers: String, val fontScale: Float, val dark: Boolean, val lang: String = "de") {
+    data class Cfg(val name: String, val qualifiers: String, val fontScale: Float, val dark: Boolean, val lang: String = "de", val style: ThemeStyle = ThemeStyle.KONTRAST) {
         override fun toString() = name
     }
 
@@ -53,13 +54,16 @@ class LayoutAuditTest(private val screen: Cfg) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun screens() = listOf(
-            Cfg("small-de", "w320dp-h640dp-mdpi", 1f, true, "de"),
-            Cfg("small-largefont-fr", "w320dp-h640dp-mdpi", 1.3f, true, "fr"),
+            Cfg("small-de", "w320dp-h640dp-mdpi", 1f, true, "de", ThemeStyle.TERMINAL),
+            Cfg("small-largefont-fr", "w320dp-h640dp-mdpi", 1.3f, true, "fr", ThemeStyle.FEUILLETON),
             Cfg("phone-de", "w393dp-h851dp-xxhdpi", 1f, true, "de"),
-            Cfg("phone-light-en", "w393dp-h851dp-xxhdpi", 1f, false, "en"),
-            Cfg("phone-largefont-it", "w411dp-h891dp-xxhdpi", 1.3f, true, "it"),
-            Cfg("landscape-fr", "w851dp-h393dp-land-xxhdpi", 1f, true, "fr"),
-            Cfg("tablet-it", "w800dp-h1280dp-mdpi", 1f, false, "it"),
+            Cfg("phone-light-en", "w393dp-h851dp-xxhdpi", 1f, false, "en", ThemeStyle.MAGAZIN),
+            Cfg("phone-largefont-it", "w411dp-h891dp-xxhdpi", 1.3f, true, "it", ThemeStyle.TERMINAL),
+            Cfg("landscape-fr", "w851dp-h393dp-land-xxhdpi", 1f, true, "fr", ThemeStyle.FEUILLETON),
+            Cfg("small-largefont-de-kontrast", "w320dp-h640dp-mdpi", 1.3f, false, "de", ThemeStyle.KONTRAST),
+            Cfg("small-largefont-de-magazin", "w320dp-h640dp-mdpi", 1.3f, true, "de", ThemeStyle.MAGAZIN),
+            Cfg("small-largefont-de-terminal", "w320dp-h640dp-mdpi", 1.3f, false, "de", ThemeStyle.TERMINAL),
+            Cfg("tablet-it", "w800dp-h1280dp-mdpi", 1f, false, "it", ThemeStyle.MAGAZIN),
         )
     }
 
@@ -95,7 +99,7 @@ class LayoutAuditTest(private val screen: Cfg) {
         val smi = app.pocketnews.data.Markets.parse(Fixtures.read("yahoo_smi.json"), app.pocketnews.data.Instrument("^SSMI", "SMI", true))!!
         a.setQuotesForTest(listOf(smi, smi.copy(symbol = "^GDAXI", name = "DAX", changePct = -0.7), smi.copy(symbol = "EURCHF=X", name = "EUR/CHF", price = 0.9202, changePct = 0.1),
             smi.copy(symbol = "BZ=F", name = "Öl (Brent)", price = 61.2, changePct = -2.4), smi.copy(symbol = "BTC-USD", name = "Bitcoin", price = 59670.0, changePct = 0.6)))
-        compose.setContent { AppTheme(dark = screen.dark) { Main(a) } }
+        compose.setContent { AppTheme(dark = screen.dark, style = screen.style) { Main(a) } }
         compose.waitForIdle()
 
         visit("home") { }

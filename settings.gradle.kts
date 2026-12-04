@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "PocketNews"
-include(":app")
+include(":app", ":shared")

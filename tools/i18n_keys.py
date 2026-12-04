@@ -2,7 +2,7 @@
 """Lists all UI text keys: tr("…") calls plus enum labels (Category, Leaning, Country, ThemeMode, Blindspot)
 and translatable data names. Usage: tools/i18n_keys.py  (prints one key per line)"""
 import re, glob, os
-root = os.path.join(os.path.dirname(__file__), '..', 'app', 'src', 'main', 'java')
+root = os.path.join(os.path.dirname(__file__), '..', 'shared', 'src', 'commonMain', 'kotlin')
 keys = []
 def add(k):
     if k not in keys: keys.append(k)

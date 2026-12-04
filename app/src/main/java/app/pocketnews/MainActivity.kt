@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                 app.pocketnews.data.ThemeMode.DARK -> true
                 app.pocketnews.data.ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
             }
-            AppTheme(dark = dark) { Main(a) }
+            AppTheme(dark = dark, style = a.settings.style) { Main(a) }
         }
         handle(intent)
     }

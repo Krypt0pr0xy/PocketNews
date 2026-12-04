@@ -7,7 +7,7 @@ import app.pocketnews.net.FeedParser
 
 /** Real feeds captured on 2026-12-02 ~18:40 CET (src/test/resources/feeds). */
 object Fixtures {
-    init { app.pocketnews.data.Settings.systemLocale = { java.util.Locale("de", "CH") } }
+    init { app.pocketnews.data.Settings.systemLocale = { app.pocketnews.SysLocale("de", "CH") } }
     /** Swiss reader, German app and news (the 1.0 default). */
     val de = app.pocketnews.data.Settings(country = app.pocketnews.data.Country.CH, uiLang = "de", newsLangs = setOf("de"))
 

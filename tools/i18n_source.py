@@ -156,4 +156,9 @@ T.update({
 "{0} entfernen": ("Remove {0}", "Retirer {0}", "Rimuovi {0}"),
 "Täglich prüfen um": ("Check daily at", "Vérifier chaque jour à", "Controlla ogni giorno alle"),
 "Die App lädt die News dann automatisch im Hintergrund (Internet nötig, Android kann es um einige Minuten verschieben).": ("The app then loads the news automatically in the background (internet needed; Android may delay it by a few minutes).", "L’app charge alors les infos automatiquement en arrière-plan (Internet requis ; Android peut décaler de quelques minutes).", "L’app carica allora le notizie automaticamente in background (serve Internet; Android può ritardare di qualche minuto)."),
+"Design": ("Design", "Design", "Design"),
+"Kontrast": ("Contrast", "Contraste", "Contrasto"),
+"Feuilleton": ("Feuilleton", "Feuilleton", "Feuilleton"),
+"Magazin": ("Magazine", "Magazine", "Rivista"),
+"Terminal": ("Terminal", "Terminal", "Terminale"),
 })

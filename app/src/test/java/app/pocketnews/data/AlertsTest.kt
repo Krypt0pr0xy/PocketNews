@@ -33,7 +33,7 @@ class AlertsTest {
 
     @Test fun reportedOnlyOnce() {
         val first = Alerts.newHits(stories, listOf("Clooney"), emptySet())
-        val seen = Alerts.Seen(tmp.root)
+        val seen = Alerts.Seen(KFile(tmp.root.path))
         seen.add(first.values.flatten().flatMap { s -> listOf(s.id) + s.articles.map { it.url } }, Fixtures.NOW)
         // the same articles in a re-clustered story (other id) are not reported again
         val again = stories.map { it.copy(id = it.id + "x") }

@@ -11,3 +11,7 @@ releases/*.idsig
 # signing key and passwords: never commit, keep a backup
 keystore/
 keystore.properties
+iosApp/PocketNews.xcodeproj/
+iosApp/build/
+iosApp/Payload/
+*.ipa
