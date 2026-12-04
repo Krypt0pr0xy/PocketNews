@@ -1,6 +1,6 @@
 # So packt PocketNews die News zusammen
 
-1. **Laden**: alle aktiven Feeds parallel (RSS/Atom, jsoup). Fällt eine Quelle aus, bleiben ihre letzten Artikel.
+1. **Laden**: alle aktiven Feeds parallel (RSS/Atom, Ksoup). Fällt eine Quelle aus, bleiben ihre letzten Artikel.
 2. **Filtern**: nur letzte 12–48 h; Werbung, Newsletter, Briefings, Podcasts raus; Duplikate (gleiche URL/Titel) raus.
 3. **Vektoren**: Titel (doppelt) + Teaser → Wortstämme ohne Stoppwörter → TF-IDF.
 4. **Bündeln**: jeder Artikel kommt zur ähnlichsten Meldung (Kosinus ≥ 0.30, max. 48 h Abstand),

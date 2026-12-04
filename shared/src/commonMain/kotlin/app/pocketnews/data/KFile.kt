@@ -12,8 +12,6 @@ class KFile(val path: Path) {
 
     private val fs get() = FileSystem.SYSTEM
     val name: String get() = path.name
-    val parentFile: KFile? get() = path.parent?.let { KFile(it) }
-
     fun exists() = fs.exists(path)
     fun mkdirs(): Boolean = runCatching { fs.createDirectories(path); true }.getOrDefault(false)
     fun readText(): String = fs.read(path) { readUtf8() }

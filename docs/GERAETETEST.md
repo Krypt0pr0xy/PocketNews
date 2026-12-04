@@ -15,3 +15,4 @@
 - [ ] Suche: Stichwort, Ort, Quelle; findet auch Meldungen von gestern
 - [ ] Filter „Blindspot“ (nur wenn vorhanden), „Fortsetzungen“ ab dem 2. Tag; Detail „Neu seit …“ und „Bisher“
 - [ ] Widget hinzufügen: Top 5, Antippen öffnet die Meldung, Zeit oben rechts aktualisiert sich
+- [ ] Einstellungen → Design: alle vier Designs hell und dunkel durchschalten

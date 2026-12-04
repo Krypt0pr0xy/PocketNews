@@ -20,3 +20,7 @@
 - 1.3.0 (02.12.2026): Stichwort-Alarm – Begriffe/Wortteile in den Einstellungen; tägliche Hintergrund-Aktualisierung zur
   gewählten Zeit (z. B. 06:00) mit Benachrichtigung bei neuen Treffern (jede Meldung nur einmal, 7 Tage gemerkt);
   🔔-Tag und Filter „Meine Stichworte“ in der Liste; Hintergrundlauf aktualisiert auch Archiv und Widget. 68 Tests.
+- 1.4.0 (04.12.2026): iPhone-Version per Kotlin Multiplatform – gemeinsamer Code inkl. Oberfläche (Compose Multiplatform),
+  iOS-Hintergrundabruf und Benachrichtigungen, CI-Build einer unsignierten .ipa (GitHub Actions).
+- 2.0.0 (04.12.2026): Vier Designs (Kontrast, Feuilleton, Magazin, Terminal) mit eigenen Farben, Schriften, Listen- und
+  Tag-Stil; Layout-Audit für alle Designs; Code-Cleanup, Sicherheits-/Datenschutz-Check (keine Cookies auf iOS). 72 Tests.

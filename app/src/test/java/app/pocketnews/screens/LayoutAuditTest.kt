@@ -15,7 +15,6 @@ import app.pocketnews.Main
 import app.pocketnews.Screen
 import app.pocketnews.algo.Fixtures
 import app.pocketnews.data.NewsService
-import app.pocketnews.data.Settings
 import app.pocketnews.data.Store
 import app.pocketnews.ui.AppTheme
 import app.pocketnews.data.ThemeStyle

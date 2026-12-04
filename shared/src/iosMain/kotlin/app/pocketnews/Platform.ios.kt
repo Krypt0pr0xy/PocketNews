@@ -15,6 +15,7 @@ import platform.Foundation.NSString
 import platform.Foundation.NSTimeZone
 import platform.Foundation.NSURL
 import platform.Foundation.NSURLSession
+import platform.Foundation.NSURLSessionConfiguration
 import platform.Foundation.countryCode
 import platform.Foundation.create
 import platform.Foundation.currentLocale
@@ -53,6 +54,9 @@ actual val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
  * NSURLSession follows redirects itself and only to http(s); App Transport Security allows only https.
  */
 @OptIn(ExperimentalForeignApi::class)
+/** No cookies, cache or credentials kept between requests (privacy, like the Android transport). */
+private val session: NSURLSession by lazy { NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.ephemeralSessionConfiguration) }
+
 actual fun httpOnce(url: String, timeoutMs: Int, maxBytes: Int, userAgent: String, acceptLanguage: String): RawResponse {
     val nsUrl = NSURL.URLWithString(url) ?: throw okio.IOException("bad URL")
     val req = NSMutableURLRequest(uRL = nsUrl)
@@ -62,7 +66,7 @@ actual fun httpOnce(url: String, timeoutMs: Int, maxBytes: Int, userAgent: Strin
     val sem = dispatch_semaphore_create(0)
     var result: RawResponse? = null
     var error: String? = null
-    val task = NSURLSession.sharedSession.dataTaskWithRequest(req) { data, response, err ->
+    val task = session.dataTaskWithRequest(req) { data, response, err ->
         val http = response as? NSHTTPURLResponse
         if (http == null) {
             error = err?.localizedDescription ?: "no response"

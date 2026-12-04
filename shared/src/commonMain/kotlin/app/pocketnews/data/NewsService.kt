@@ -10,7 +10,6 @@ import app.pocketnews.algo.Vec
 import app.pocketnews.net.ArticleExtractor
 import app.pocketnews.net.FeedParser
 import app.pocketnews.net.Http
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope

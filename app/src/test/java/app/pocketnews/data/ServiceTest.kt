@@ -57,7 +57,7 @@ class ServiceTest {
     @Test fun settingsAndReadRoundTrip() {
         val store = Store(tmp.root)
         val s = Fixtures.de.copy(sourceOverrides = mapOf("woz" to false, "rts" to true), maxAgeHours = 24, dailyNotification = true, notifyHour = 6, hideSingleSource = true,
-            hiddenCategories = setOf(Category.SPORT), theme = ThemeMode.DARK, uiLang = "fr", country = Country.FR, newsLangs = setOf("fr", "de"))
+            hiddenCategories = setOf(Category.SPORT), theme = ThemeMode.DARK, style = app.pocketnews.data.ThemeStyle.TERMINAL, uiLang = "fr", country = Country.FR, newsLangs = setOf("fr", "de"))
         store.saveSettings(s)
         assertEquals(s, store.loadSettings())
         store.saveRead(mapOf("a" to Fixtures.NOW, "old" to Fixtures.NOW - 8 * 86_400_000L), Fixtures.NOW)
@@ -69,6 +69,7 @@ class ServiceTest {
         val m = Store(old).loadSettings()
         assertEquals(mapOf("woz" to false, "bbc" to false), m.sourceOverrides)
         assertEquals(24, m.maxAgeHours)
+        assertEquals(app.pocketnews.data.ThemeStyle.KONTRAST, m.style)
     }
 }
 

@@ -8,7 +8,6 @@ import app.pocketnews.data.Settings
 import app.pocketnews.data.Store
 import app.pocketnews.data.ThemeMode
 import app.pocketnews.ui.AppTheme
-import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

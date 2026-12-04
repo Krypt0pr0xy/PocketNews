@@ -5,7 +5,7 @@ import app.pocketnews.httpOnce
 
 /** Minimal HTTP GET (platform transport, follows redirects incl. http->https, gzip, size limit). */
 object Http {
-    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/1.4"
+    const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36 PocketNews/2.0"
 
     class Response(val code: Int, val body: ByteArray, val contentType: String?) {
         fun text(): String = decode(body, contentType)
@@ -16,7 +16,7 @@ object Http {
         url != null && url.length < 2048 && (url.startsWith("https://", true) || url.startsWith("http://", true)) && url.none { it.isWhitespace() }
 
     /** Plain app name: some sites block browser-like user agents of apps (Guardian, Yahoo). */
-    const val APP_UA = "PocketNews/1.4"
+    const val APP_UA = "PocketNews/2.0"
 
     private const val ACCEPT_LANGUAGE = "de-CH,de;q=0.9,en;q=0.5"
 

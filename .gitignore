@@ -15,3 +15,5 @@ iosApp/PocketNews.xcodeproj/
 iosApp/build/
 iosApp/Payload/
 *.ipa
+__pycache__/
+*.pyc

@@ -37,7 +37,6 @@ class JSONObject private constructor(private val m: LinkedHashMap<String, Any>) 
     fun optBoolean(key: String, def: Boolean = false): Boolean = bool(m[key]) ?: def
     fun getLong(key: String): Long = num(m[key])?.toLong() ?: throw JSONException("no number $key")
     fun optLong(key: String, def: Long = 0L): Long = num(m[key])?.toLong() ?: def
-    fun getInt(key: String): Int = num(m[key])?.toInt() ?: throw JSONException("no number $key")
     fun optInt(key: String, def: Int = 0): Int = num(m[key])?.toInt() ?: def
     fun getDouble(key: String): Double = num(m[key])?.toDouble() ?: throw JSONException("no number $key")
     fun optDouble(key: String, def: Double = Double.NaN): Double = num(m[key])?.toDouble() ?: def

@@ -40,16 +40,19 @@ class ThemePreviewTest {
         val s = stories.first()
         a.setDetailForTest(s.id, service.detailFromTexts(s, s.articles.take(3).map { it to null }))
         a.read[stories[2].id] = Fixtures.NOW
+        val smi = app.pocketnews.data.Markets.parse(Fixtures.read("yahoo_smi.json"), app.pocketnews.data.Instrument("^SSMI", "SMI", true))!!
+        a.setQuotesForTest(listOf(smi, smi.copy(symbol = "^GDAXI", name = "DAX", changePct = -0.7), smi.copy(symbol = "EURCHF=X", name = "EUR/CHF", price = 0.9202, changePct = 0.1),
+            smi.copy(symbol = "BTC-USD", name = "Bitcoin", price = 59670.0, changePct = 0.6)))
         val style = mutableStateOf(ThemeStyle.KONTRAST)
         val dark = mutableStateOf(false)
         compose.setContent { AppTheme(dark = dark.value, style = style.value) { Main(a) } }
         for (st in ThemeStyle.entries) for (d in listOf(false, true)) {
             style.value = st; dark.value = d
-            for (page in listOf("home", "detail")) {
-                if (page == "detail") a.open(s)
+            for (page in listOf("home", "detail", "report", "settings")) {
+                when (page) { "detail" -> a.open(s); "report" -> a.go(app.pocketnews.Screen.REPORT); "settings" -> a.go(app.pocketnews.Screen.SETTINGS) }
                 compose.waitForIdle(); compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
                 compose.onRoot().captureRoboImage("build/theme-preview/${st.name.lowercase()}-${if (d) "dark" else "light"}-$page.png", RoborazziOptions(taskType = RoborazziTaskType.Record))
-                if (page == "detail") a.back()
+                if (page != "home") a.back()
             }
         }
     }

@@ -51,7 +51,6 @@ object Text {
 
     /** Stop words of [lang] (German is the default). */
     fun stop(lang: String = "de"): Set<String> = STOPS[lang] ?: STOP_DE
-    val STOP: Set<String> get() = STOP_DE
 
     private val WORD = Regex("[\\p{L}\\p{Nd}][\\p{L}\\p{Nd}\\-’']*")
 

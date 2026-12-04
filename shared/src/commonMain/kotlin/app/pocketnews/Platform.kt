@@ -23,4 +23,4 @@ class RawResponse(val code: Int, val body: ByteArray, val contentType: String?, 
 
 expect fun httpOnce(url: String, timeoutMs: Int, maxBytes: Int, userAgent: String, acceptLanguage: String): RawResponse
 
-const val APP_VERSION = "1.4.0"
+const val APP_VERSION = "2.0.0"

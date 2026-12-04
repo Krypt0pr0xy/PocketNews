@@ -1,8 +1,8 @@
 package app.pocketnews
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 
 /**
  * UI translations. Keys are the German texts (as in the code); `{0}`, `{1}` are placeholders.
