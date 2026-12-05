@@ -162,5 +162,15 @@ object I18nEn {
         "Feuilleton" to "Feuilleton",
         "Magazin" to "Magazine",
         "Terminal" to "Terminal",
+        "Suche Update …" to "Checking for update …",
+        "Nach Updates suchen" to "Check for updates",
+        "Update verfügbar" to "Update available",
+        "Version {0} ist verfügbar." to "Version {0} is available.",
+        "Installieren" to "Install",
+        "Später" to "Later",
+        "Update wird geladen" to "Downloading update",
+        "Kein Update" to "No update",
+        "Die installierte Version ist aktuell." to "The installed version is up to date.",
+        "Update fehlgeschlagen" to "Update failed",
     )
 }

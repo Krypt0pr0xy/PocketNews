@@ -248,6 +248,7 @@ fun SettingsScreen(a: AppState) {
                     }
                 }
                 Header(tr("Über"))
+                app.pocketnews.PlatformUi.settingsUpdate?.invoke()
                 Text(
                     "PocketNews ${app.pocketnews.APP_VERSION}. " + tr("Liest die öffentlichen RSS-Feeds der Medien, bündelt gleiche Meldungen verschiedener Quellen und fasst sie direkt auf dem Gerät zusammen (ohne KI-Dienst, ohne Konto, ohne Tracking)."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 24.dp),

@@ -14,6 +14,10 @@ val signing = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
+// -PselfUpdate (scripts/publish-apk.sh): build that updates itself from the "apk" branch on GitHub
+// (adds REQUEST_INSTALL_PACKAGES, see update/Updater.kt).
+val selfUpdate = providers.gradleProperty("selfUpdate").map { it != "false" }.getOrElse(false)
+
 android {
     namespace = "app.pocketnews"
     compileSdk = 35
@@ -23,8 +27,8 @@ android {
         minSdk = 28
         targetSdk = 35
         // versionCode = major * 10000 + minor * 100 + patch
-        versionCode = 20000
-        versionName = "2.0.0"
+        versionCode = 20100
+        versionName = "2.1.0"
     }
 
     signingConfigs {
@@ -46,6 +50,9 @@ android {
             signingConfig = if (signing.isNotEmpty()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
+
+    if (selfUpdate) sourceSets["release"].manifest.srcFile("src/selfupdate/AndroidManifest.xml")
+    defaultConfig.manifestPlaceholders["buildId"] = providers.gradleProperty("buildId").getOrElse("0")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

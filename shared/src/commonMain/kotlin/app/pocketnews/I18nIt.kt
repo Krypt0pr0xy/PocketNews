@@ -162,5 +162,15 @@ object I18nIt {
         "Feuilleton" to "Feuilleton",
         "Magazin" to "Rivista",
         "Terminal" to "Terminale",
+        "Suche Update …" to "Ricerca aggiornamento …",
+        "Nach Updates suchen" to "Cerca aggiornamenti",
+        "Update verfügbar" to "Aggiornamento disponibile",
+        "Version {0} ist verfügbar." to "La versione {0} è disponibile.",
+        "Installieren" to "Installa",
+        "Später" to "Più tardi",
+        "Update wird geladen" to "Download aggiornamento",
+        "Kein Update" to "Nessun aggiornamento",
+        "Die installierte Version ist aktuell." to "La versione installata è aggiornata.",
+        "Update fehlgeschlagen" to "Aggiornamento non riuscito",
     )
 }

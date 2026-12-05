@@ -18,8 +18,15 @@ fun Main(a: AppState) {
         Screen.SAVED -> SavedScreen(a)
         Screen.REPORT -> app.pocketnews.ui.ReportScreen(a)
     }
+    PlatformUi.startup?.invoke()
 }
 
 /** System back (Android back button / gesture; iOS: no-op, the screens have back arrows). */
 @Composable
 expect fun PlatformBackHandler(enabled: Boolean, onBack: () -> Unit)
+
+/** Hooks only some platforms fill (Android self-updating builds: update check at start and in settings). */
+object PlatformUi {
+    var startup: (@Composable () -> Unit)? = null
+    var settingsUpdate: (@Composable () -> Unit)? = null
+}

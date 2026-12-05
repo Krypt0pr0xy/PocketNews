@@ -41,6 +41,8 @@ class MainActivity : ComponentActivity() {
             ) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         a.onStoriesChanged = { NewsWidget.updateAll(applicationContext) }
+        PlatformUi.startup = { app.pocketnews.update.UpdateCheck(auto = true) }
+        PlatformUi.settingsUpdate = { app.pocketnews.update.UpdateCheck(auto = false) }
         setContent {
             val dark = when (a.settings.theme) {
                 app.pocketnews.data.ThemeMode.LIGHT -> false

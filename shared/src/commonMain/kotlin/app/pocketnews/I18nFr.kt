@@ -162,5 +162,15 @@ object I18nFr {
         "Feuilleton" to "Feuilleton",
         "Magazin" to "Magazine",
         "Terminal" to "Terminal",
+        "Suche Update …" to "Recherche de mise à jour …",
+        "Nach Updates suchen" to "Rechercher des mises à jour",
+        "Update verfügbar" to "Mise à jour disponible",
+        "Version {0} ist verfügbar." to "La version {0} est disponible.",
+        "Installieren" to "Installer",
+        "Später" to "Plus tard",
+        "Update wird geladen" to "Téléchargement de la mise à jour",
+        "Kein Update" to "Pas de mise à jour",
+        "Die installierte Version ist aktuell." to "La version installée est à jour.",
+        "Update fehlgeschlagen" to "Échec de la mise à jour",
     )
 }
