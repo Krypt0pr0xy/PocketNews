@@ -48,8 +48,8 @@ class ThemePreviewTest {
         compose.setContent { AppTheme(dark = dark.value, style = style.value) { Main(a) } }
         for (st in ThemeStyle.entries) for (d in listOf(false, true)) {
             style.value = st; dark.value = d
-            for (page in listOf("home", "detail", "report", "settings")) {
-                when (page) { "detail" -> a.open(s); "report" -> a.go(app.pocketnews.Screen.REPORT); "settings" -> a.go(app.pocketnews.Screen.SETTINGS) }
+            for (page in listOf("home", "detail", "report", "search", "settings")) {
+                when (page) { "detail" -> a.open(s); "report" -> a.go(app.pocketnews.Screen.REPORT); "settings" -> a.go(app.pocketnews.Screen.SETTINGS); "search" -> { a.go(app.pocketnews.Screen.SEARCH); a.search("Ukraine") } }
                 compose.waitForIdle(); compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
                 compose.onRoot().captureRoboImage("build/theme-preview/${st.name.lowercase()}-${if (d) "dark" else "light"}-$page.png", RoborazziOptions(taskType = RoborazziTaskType.Record))
                 if (page != "home") a.back()
